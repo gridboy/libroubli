@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -7,11 +7,12 @@ name = "libroubli"
 version = "0.1.0"
 description = "Envoie des demandes d'effacement RGPD/CCPA aux courtiers en données"
 requires-python = ">=3.11"
-license = {text = "EUPL-1.2"}
-dependencies = ["PyYAML", "jsonschema", "Jinja2", "tldextract"]
+license = "EUPL-1.2"
+license-files = ["LICENSE"]
+dependencies = ["PyYAML", "Jinja2", "tldextract"]
 
 [project.optional-dependencies]
-test = ["pytest"]
+test = ["pytest", "jsonschema"]
 
 [project.scripts]
 libroubli = "libroubli.cli:main"
