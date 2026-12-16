@@ -2,7 +2,17 @@ name: ci
 
 on:
   push:
+    branches: [main]
+    paths-ignore: ["**.md", "docs/**"]
   pull_request:
+    paths-ignore: ["**.md", "docs/**"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   test:
@@ -11,13 +21,49 @@ jobs:
       matrix:
         python-version: ["3.11", "3.13"]
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: ${{ matrix.python-version }}
+          cache: pip
+          cache-dependency-path: |
+            outil/pyproject.toml
+            registre/requirements.txt
       - name: Installer les dépendances
-        run: pip install -r registre/requirements.txt "./outil[test]"
+        run: pip install -r registre/requirements.txt "./outil[test]" pip-audit
       - name: Valider le registre
         run: python registre/outils/valider.py registre
       - name: Tests
         run: pytest outil/tests registre/tests
+      - name: Failles connues des dépendances
+        run: pip-audit --skip-editable
+
+  adresses:
+    # Une PR qui ajoute ou change une adresse de contact enverrait l'identité
+    # des utilisateurs à cette adresse : la CI la montre au relecteur.
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+      - name: Lister les adresses ajoutées ou modifiées
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          changements=$(git diff "$BASE"...HEAD -U0 -- registre/courtiers registre/groupes \
+            | grep -E '^(\+\+\+ |[+-]email:)' || true)
+          {
+            echo "## Adresses de contact modifiées"
+            if echo "$changements" | grep -q '^[+-]email:'; then
+              echo '```diff'
+              echo "$changements"
+              echo '```'
+              echo "Vérifiez chaque adresse ajoutée auprès de la source officielle du courtier."
+            else
+              echo "Aucune adresse ajoutée ni modifiée."
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+          echo "$changements" | grep '^+email:' | while read -r ligne; do
+            echo "::warning title=Adresse de contact ajoutée::${ligne#+email: }"
+          done
