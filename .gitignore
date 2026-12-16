@@ -9,4 +9,3 @@ rapport.md
 .venv/
 *.egg-info/
 build/
-*.egg-info/

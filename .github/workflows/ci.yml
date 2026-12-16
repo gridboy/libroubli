@@ -36,7 +36,10 @@ jobs:
       - name: Tests
         run: pytest outil/tests registre/tests
       - name: Failles connues des dépendances
-        run: pip-audit --skip-editable
+        # Audite les dépendances du projet, pas les outils préinstallés du runner.
+        run: |
+          pip-audit -r registre/requirements.txt
+          pip-audit ./outil
 
   adresses:
     # Une PR qui ajoute ou change une adresse de contact enverrait l'identité
