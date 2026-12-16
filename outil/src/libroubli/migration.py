@@ -8,7 +8,7 @@ from urllib.parse import urlsplit
 
 from libroubli.domaines import domaine_de
 from libroubli.juridiction import choisir
-from libroubli.profil import Profil, ProfilInvalide, sauver_profil
+from libroubli.profil import Profil, ProfilInvalide, preparer_dossier, sauver_profil
 from libroubli.registre import Courtier, Registre
 from libroubli.stockage import Stockage
 
@@ -90,7 +90,7 @@ def migrer(identite: Path, suivi: Path, sites: Path, registre: Registre,
         choix = choisir(profil, courtier, registre)
         historique.append((courtier.id, choix.loi_id, statut, envoi,
                            envoi + timedelta(days=choix.delai_jours), relance))
-    donnees.mkdir(parents=True, exist_ok=True)
+    preparer_dossier(donnees)
     sauver_profil(profil, donnees / "profil.json")
     with Stockage(donnees / "libroubli.sqlite") as st:
         for h in historique:

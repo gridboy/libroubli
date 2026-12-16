@@ -145,3 +145,22 @@ def test_email_de_groupe_messagerie_gratuite_refuse(tmp_path):
     racine = registre(tmp_path)
     ecrire(racine / "groupes" / "g.yaml", {"id": "g", "nom": "G", "email": "g@gmail.com"})
     assert any("groupes/g.yaml" in e and "messagerie gratuite" in e for e in valider(racine))
+
+
+@pytest.mark.parametrize("email", [
+    "privacy@courtier.com,pirate@evil.com",
+    "privacy@courtier.com;pirate@evil.com",
+    "privacy@courtier.com?bcc=pirate@evil.com",
+    "Privacy <privacy@courtier.com>",
+    "privacy@courtier",
+    "privacy courtier@courtier.com",
+])
+def test_email_unique_et_valide_exige(tmp_path, email):
+    assert valider(registre(tmp_path, {**FICHE, "email": email})) != []
+
+
+def test_email_de_groupe_unique_exige(tmp_path):
+    racine = registre(tmp_path)
+    ecrire(racine / "groupes" / "g.yaml",
+           {"id": "g", "nom": "G", "email": "a@g.example,b@evil.example"})
+    assert any("groupes/g.yaml" in e for e in valider(racine))

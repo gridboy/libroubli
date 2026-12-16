@@ -1,6 +1,7 @@
 """Chargement du registre ouvert (courtiers, lois, autorités, modèles)."""
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -54,9 +55,17 @@ class Registre:
         return self.racine / "modeles" / loi_id / langue / f"{type_}.txt.j2"
 
 
+# Le chargeur en C lit les 498 fiches trois fois plus vite que le chargeur Python.
+_CHARGEUR_YAML = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
+
+# Une seule adresse, sans virgule ni paramètre : une fiche piégée ne doit pas
+# ajouter un destinataire au brouillon.
+EMAIL_VALIDE = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}")
+
+
 def _fiches(dossier: Path):
     for chemin in sorted(dossier.glob("*.yaml")):
-        yield yaml.safe_load(chemin.read_text(encoding="utf-8"))
+        yield yaml.load(chemin.read_text(encoding="utf-8"), Loader=_CHARGEUR_YAML)
 
 
 def _vise_ue(valeur) -> str:
@@ -66,6 +75,9 @@ def _vise_ue(valeur) -> str:
 
 
 def _courtier(d: dict) -> Courtier:
+    email = d.get("email")
+    if email is not None and not EMAIL_VALIDE.fullmatch(email):
+        raise ValueError(f"Fiche {d['id']} : adresse email invalide ou multiple")
     return Courtier(
         id=d["id"], nom=d["nom"], domaines=tuple(d["domaines"]), pays=d["pays"],
         categorie=d["categorie"], methode=d["methode"], email=d.get("email"),

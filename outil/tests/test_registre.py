@@ -66,3 +66,19 @@ def test_registre_reel():
     reg = charger_registre(REGISTRE_REEL)
     assert len(reg.courtiers) >= 490
     assert {"rgpd", "ccpa", "volontaire"} <= set(reg.lois)
+
+
+def test_charger_refuse_email_multiple(registre_test):
+    fiche = registre_test / "courtiers" / "fr-exemple.yaml"
+    d = yaml.safe_load(fiche.read_text(encoding="utf-8"))
+    d["email"] = "dpo@fr.example,pirate@evil.example"
+    fiche.write_text(yaml.safe_dump(d, allow_unicode=True), encoding="utf-8")
+    with pytest.raises(ValueError, match="fr-exemple") as exc:
+        charger_registre(registre_test)
+    assert "pirate" not in str(exc.value)
+
+
+def test_chargeur_yaml_c_si_disponible():
+    from libroubli import registre as module
+    attendu = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
+    assert module._CHARGEUR_YAML is attendu

@@ -7,7 +7,8 @@ from dataclasses import dataclass
 from datetime import date
 from typing import Iterable, Literal
 
-from jinja2 import Environment, FileSystemLoader, StrictUndefined
+from jinja2 import FileSystemLoader, StrictUndefined
+from jinja2.sandbox import SandboxedEnvironment
 
 from libroubli.juridiction import Choix, choisir
 from libroubli.profil import Profil
@@ -71,7 +72,8 @@ def rediger(profil: Profil, groupe: list[Courtier], registre: Registre,
     else:
         date_txt = date_envoi.isoformat()
     identifiants = sorted({i for c in groupe for i in c.identifiants_requis})
-    env = Environment(loader=FileSystemLoader(registre.racine / "modeles"),
+    # Bac à sable : un modèle venu d'une contribution n'accède ni à Python ni au système.
+    env = SandboxedEnvironment(loader=FileSystemLoader(registre.racine / "modeles"),
                       undefined=StrictUndefined, keep_trailing_newline=True)
     corps = env.get_template(f"{choix.loi_id}/{choix.langue}/{type_}.txt.j2").render(
         profil=profil, courtiers=groupe,

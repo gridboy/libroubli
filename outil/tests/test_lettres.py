@@ -217,3 +217,13 @@ def test_ccpa_relance_cite_la_reference(registre):
     lettre = rediger(_profil(pays_residence="US", etat_residence="CA"), [c], registre,
                      type_="relance", date_envoi=date(2026, 10, 1), ref="cafe0001")
     assert lettre.corps.count("cafe0001") == 2
+
+
+def test_modele_rendu_en_bac_a_sable(registre, registre_test):
+    from jinja2.exceptions import SecurityError
+    profil = Profil(prenom="A", nom="B", emails=["a@b.example"], pays_residence="FR")
+    modele = registre_test / "modeles" / "rgpd" / "fr" / "demande.txt.j2"
+    modele.write_text("{{ ''.__class__.__mro__[1].__subclasses__() }}", encoding="utf-8")
+    groupe = [registre.courtiers["fr-exemple"]]
+    with pytest.raises(SecurityError):
+        rediger(profil, groupe, registre)

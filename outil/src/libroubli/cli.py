@@ -16,7 +16,8 @@ from libroubli.envoi import (MessagerieIndisponible, MessagerieSysteme,
                              Ouverture, PressePapiersIndisponible, traiter_lot)
 from libroubli.lettres import Lettre, regrouper, rediger
 from libroubli.migration import migrer
-from libroubli.profil import Profil, ProfilInvalide, charger_profil, sauver_profil
+from libroubli.profil import (Profil, ProfilInvalide, charger_profil, preparer_dossier,
+                             sauver_profil)
 from libroubli.registre import charger_registre
 from libroubli.stockage import STATUTS, Stockage
 
@@ -75,6 +76,8 @@ def _registre(args):
     racine = args.registre or Path(os.environ.get("LIBROUBLI_REGISTRE") or "registre")
     try:
         return charger_registre(racine)
+    except ValueError as e:  # message du registre public : id de fiche, aucune donnée perso
+        raise ConfigInvalide(f"Registre inutilisable ({racine}) : {e}") from None
     except (OSError, KeyError, TypeError, ValueError, yaml.YAMLError) as e:
         raise ConfigInvalide(f"Registre inutilisable ({racine}) : {type(e).__name__}") from None
 
@@ -184,7 +187,7 @@ def _cmd_init(args, donnees: Path) -> int:
                         email_contact=contact)
     except ProfilInvalide as e:
         raise ConfigInvalide(f"Profil invalide : {e}") from None
-    donnees.mkdir(parents=True, exist_ok=True)
+    preparer_dossier(donnees)
     sauver_profil(profil, chemin)
     print(f"Profil écrit : {chemin}")
     return 0

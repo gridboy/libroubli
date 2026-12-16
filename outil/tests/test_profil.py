@@ -124,3 +124,15 @@ def test_sauver_force_0600_sur_fichier_existant(tmp_path):
 def test_etat_residence_majuscules():
     assert _profil(pays_residence="us", etat_residence="ca").etat_residence == "CA"
     assert _profil(pays_residence="fr").pays_residence == "FR"
+
+
+def test_preparer_dossier_en_0700(tmp_path):
+    import stat
+    from libroubli.profil import preparer_dossier
+    neuf = tmp_path / "a" / "donnees"
+    preparer_dossier(neuf)
+    assert stat.S_IMODE(neuf.stat().st_mode) == 0o700
+    ancien = tmp_path / "ancien"
+    ancien.mkdir(mode=0o755)
+    preparer_dossier(ancien)
+    assert stat.S_IMODE(ancien.stat().st_mode) == 0o700
