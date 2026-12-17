@@ -4,9 +4,8 @@ domaines:
 - checkthem.com
 pays: US
 categorie: people_search
-methode: email
-email: support@checkthem.com
+methode: formulaire
 formulaire_url: https://www.checkthem.com/optout/
 source_url: https://persprotect.com/data-broker-opt-out/checkthem
-verifie_le: '2026-12-15'
+verifie_le: '2026-12-17'
 licence_source: Persprotect, CC BY 4.0

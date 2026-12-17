@@ -5,9 +5,9 @@ domaines:
 pays: US
 categorie: people_search
 methode: email
-email: privacy@arrests.org
+email: info@arrests.org
 formulaire_url: https://www.marylandarrests.org/request-portal
 source_url: https://www.marylandarrests.org/request-portal
-verifie_le: '2026-12-15'
+verifie_le: '2026-12-17'
 groupe: arrests-org
 licence_source: Persprotect, CC BY 4.0
