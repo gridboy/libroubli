@@ -1,0 +1,11 @@
+id: weborama
+nom: Weborama
+domaines: [weborama.com]
+pays: FR
+categorie: marketing
+methode: email
+email: privacy@weborama.com
+source_url: https://weborama.com/privacy/
+verifie_le: "2026-12-18"
+vise_ue: true
+notes: "Weborama demande l'identifiant de cookie. Identifie surtout les personnes par cookie ou identifiant publicitaire : une demande par nom et email peut rester sans effet."

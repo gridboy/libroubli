@@ -1,0 +1,11 @@
+id: societe-com
+nom: Societe.com
+domaines: [societe.com]
+pays: FR
+categorie: b2b_contacts
+methode: email
+email: dpo@societe.com
+source_url: https://www.societe.com/pages/politique-de-protection-des-donnees-personnelles.html
+verifie_le: "2026-12-18"
+vise_ue: true
+notes: "Republie les données des dirigeants issues des registres publics : Societe.com peut refuser l'effacement de ces données légales."

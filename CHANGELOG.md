@@ -1,5 +1,9 @@
 # Journal des versions
 
+## Non publié
+
+- Le registre gagne 16 courtiers français et européens : Mediaposte, Societe.com, Kaspr, lemlist, Criteo, Numberly, Weborama, Adagio, Ogury, Leadfeeder, Cognism, Hunter, RocketReach, Snov.io, Pipl et Infobel. Chaque fiche cite la page de confidentialité du courtier, relue le 18 décembre 2026. Les courtiers publicitaires restent dans la catégorie `marketing` et les bases de contacts professionnels dans `b2b_contacts` : Libroubli ne leur écrit que si vous acceptez ces catégories.
+
 ## v0.2.0 (18 décembre 2026)
 
 Cette version répond aux premiers retours : vos lettres transmettent moins de données, vous pouvez vérifier un effacement, et l'envoi respecte la cadence des hébergeurs.

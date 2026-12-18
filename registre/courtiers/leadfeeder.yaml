@@ -1,0 +1,11 @@
+id: leadfeeder
+nom: Leadfeeder (Dealfront)
+domaines: [leadfeeder.com, dealfront.com]
+pays: DE
+categorie: b2b_contacts
+methode: email
+email: dpo@leadfeeder.com
+source_url: https://www.leadfeeder.com/privacy/privacy-notice/
+verifie_le: "2026-12-18"
+vise_ue: true
+notes: "Responsable : Dealfront Group GmbH."

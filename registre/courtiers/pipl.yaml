@@ -1,0 +1,12 @@
+id: pipl
+nom: Pipl
+domaines: [pipl.com]
+pays: US
+categorie: people_search
+methode: email
+email: privacy@pipl.com
+formulaire_url: https://pipl.com/personal-information-removal-request
+source_url: https://pipl.com/privacy
+verifie_le: "2026-12-18"
+vise_ue: true
+notes: "Responsable : Pipl, Inc. Sa politique cite le RGPD."

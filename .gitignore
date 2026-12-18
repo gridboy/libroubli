@@ -11,3 +11,4 @@ rapport.md
 build/
 .pytest_cache/
 .DS_Store
+communication/
