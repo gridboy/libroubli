@@ -3,6 +3,7 @@
 ## Non publié
 
 - Le registre gagne 16 courtiers français et européens : Mediaposte, Societe.com, Kaspr, lemlist, Criteo, Numberly, Weborama, Adagio, Ogury, Leadfeeder, Cognism, Hunter, RocketReach, Snov.io, Pipl et Infobel. Chaque fiche cite la page de confidentialité du courtier, relue le 18 décembre 2026. Les courtiers publicitaires restent dans la catégorie `marketing` et les bases de contacts professionnels dans `b2b_contacts` : Libroubli ne leur écrit que si vous acceptez ces catégories.
+- Le README, le GUIDE et la page d'accueil listent tous les articles que citent les lettres : l'article 3.2 du RGPD et les sections 1798.105, 1798.110, 1798.115, 1798.120 et 1798.130 du CCPA. Ils renvoient aussi aux modèles de courriers de la CNIL, à sa page de plainte et à l'extension `dereferencement` de son laboratoire d'innovation (#34).
 
 ## v0.2.0 (18 décembre 2026)
 
