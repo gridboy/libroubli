@@ -4,10 +4,9 @@ domaines:
 - allpeople.com
 pays: US
 categorie: people_search
-methode: email
-email: allpeople-help@allpeople.com
-source_url: https://persprotect.com/data-broker-opt-out/allpeople
+methode: formulaire
+formulaire_url: https://allpeople.com/removal
+source_url: https://allpeople.com/removal
 verifie_le: '2026-12-18'
 licence_source: Persprotect, CC BY 4.0
-sante: blocked
-notes: "Contact injoignable : allpeople-help@allpeople.com rebondit (550 5.1.1, issue #14) et aucun formulaire vérifié. Le site répond encore (2026-12-18) : cherchez un autre contact."
+notes: "Formulaire vérifié le 2026-12-18 : email, case de consentement, recherche de la fiche, puis lien de confirmation par email (jusqu'à 72 h). L'ancienne adresse allpeople-help@allpeople.com rebondissait (550 5.1.1, issue #14)."
