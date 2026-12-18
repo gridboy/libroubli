@@ -31,12 +31,13 @@
     "etapes": {"type": "array", "items": {"type": "string"}},
     "verification_identite": {"type": ["string", "boolean"]},
     "delai_constate_jours": {"type": "integer", "minimum": 0},
-    "sante": {"type": ["string", "object"]},
+    "sante": {"enum": ["ok", "drifted", "blocked", "dead", "n/a"]},
     "notes": {"type": "string"},
     "licence_source": {"type": "string"}
   },
   "allOf": [
     {"if": {"properties": {"methode": {"const": "email"}}, "required": ["methode"]}, "then": {"required": ["email"]}},
-    {"if": {"properties": {"methode": {"enum": ["formulaire", "portail"]}}, "required": ["methode"]}, "then": {"required": ["formulaire_url"]}}
+    {"if": {"properties": {"methode": {"enum": ["formulaire", "portail"]}}, "required": ["methode"]}, "then": {"required": ["formulaire_url"]}},
+    {"if": {"properties": {"sante": {"enum": ["blocked", "dead"]}}, "required": ["sante"]}, "then": {"required": ["notes"]}}
   ]
 }

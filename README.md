@@ -127,7 +127,7 @@ libroubli apercu --courtier apollo
 libroubli envoyer
 ```
 
-Cette commande simule l'envoi et liste les lettres prévues, sans rien ouvrir. Pour une résidente française qui accepte la catégorie des sites de recherche de personnes, elle prévoit 180 lettres.
+Cette commande simule l'envoi et liste les lettres prévues, sans rien ouvrir. Pour une résidente française qui accepte la catégorie des sites de recherche de personnes, elle prévoit 170 lettres.
 
 **4. Envoyez.**
 
@@ -179,7 +179,7 @@ Libroubli écrit aux courtiers qui ont confirmé l'effacement ou laissé la rela
 
 ## Ce que Libroubli ne fait pas encore
 
-- **Les formulaires.** 180 courtiers n'acceptent qu'un formulaire web. `libroubli apercu` vous donne l'adresse du formulaire et le texte à coller.
+- **Les formulaires.** 183 courtiers n'acceptent qu'un formulaire web. `libroubli apercu` vous donne l'adresse du formulaire et le texte à coller.
 - **Les captchas et les vérifications d'identité.** Certains courtiers les exigent. Vous les traitez vous-même.
 - **La lecture des réponses.** Vous indiquez le résultat avec `libroubli marquer`.
 - **La détection.** Libroubli ne cherche pas encore où vos données apparaissent. Il écrit aux courtiers des catégories que vous avez acceptées, y compris à ceux qui ne vous connaissent pas. Chaque lettre leur apprend votre nom et votre adresse de contact : utilisez une adresse réservée à ces demandes.
@@ -195,7 +195,7 @@ Le registre décrit 498 courtiers dans `registre/courtiers/`, un fichier YAML pa
 | `b2b_contacts` : bases de contacts professionnels (Lusha, ZoomInfo, Apollo) | 3 |
 | `marketing` : données marketing (Acxiom France) | 1 |
 
-317 courtiers acceptent une demande par email, 180 un formulaire, 1 un portail dédié. Chaque fiche cite sa source et sa date de vérification. Le validateur refuse toute fiche dont le contact passe par une messagerie gratuite comme Gmail : rien ne garantit que cette adresse appartienne au courtier.
+314 courtiers acceptent une demande par email, 183 un formulaire, 1 un portail dédié. 6 fiches marquent un courtier fermé ou injoignable : Libroubli ne leur écrit pas. Chaque fiche cite sa source et sa date de vérification. Le validateur refuse toute fiche dont le contact passe par une messagerie gratuite comme Gmail : rien ne garantit que cette adresse appartienne au courtier.
 
 D'autres outils peuvent réutiliser ce registre librement.
 
@@ -240,6 +240,8 @@ Le registre vieillit vite : des courtiers changent d'adresse, d'autres apparaiss
 ```
 python registre/outils/valider.py registre/
 ```
+
+- **Signaler un courtier fermé ou injoignable** : ne supprimez pas sa fiche, car l'import Persprotect la recréerait. Ajoutez `sante: dead` si le courtier a fermé, ou `sante: blocked` si son contact rebondit sans remplacement connu. Expliquez dans `notes` ce que vous avez constaté et à quelle date : le validateur exige cette note. Libroubli n'écrit plus à ces courtiers et affiche `Ignoré : <nom> (courtier fermé, voir sa fiche)`.
 
 - **Lancer les tests** :
 

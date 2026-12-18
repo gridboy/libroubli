@@ -8,5 +8,7 @@ methode: email
 email: support@clustermaps.net
 formulaire_url: https://clustermaps.net/opt-out/
 source_url: https://clustermaps.net/opt-out/
-verifie_le: '2026-12-15'
+verifie_le: '2026-12-18'
 licence_source: Persprotect, CC BY 4.0
+sante: dead
+notes: "Fermé : clustermaps.net n'a plus d'enregistrement A ni MX (vérifié le 2026-12-18, issue #14)."

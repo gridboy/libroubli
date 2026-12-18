@@ -7,5 +7,7 @@ categorie: people_search
 methode: email
 email: support@crimeinformer.com
 source_url: https://persprotect.com/data-broker-opt-out
-verifie_le: '2026-12-15'
+verifie_le: '2026-12-18'
 licence_source: Persprotect, CC BY 4.0
+sante: dead
+notes: "Fermé : crimeinformer.com n'affiche que la page par défaut de l'hébergeur et son serveur refuse le courrier entrant (vérifié le 2026-12-18, issue #14)."

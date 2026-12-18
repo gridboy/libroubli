@@ -8,5 +8,7 @@ methode: email
 email: privacy@homemetry.com
 formulaire_url: https://homemetry.com/control/privacy
 source_url: https://persprotect.com/data-broker-opt-out/homemetry
-verifie_le: '2026-12-15'
+verifie_le: '2026-12-18'
 licence_source: Persprotect, CC BY 4.0
+sante: dead
+notes: "Fermé : homemetry.com n'a plus d'enregistrement A ni MX (vérifié le 2026-12-18, issue #14)."

@@ -8,5 +8,7 @@ methode: email
 email: privacy@arrestfacts.com
 formulaire_url: https://arrestfacts.com/ng/control/privacy
 source_url: https://persprotect.com/data-broker-opt-out/arrestfacts
-verifie_le: '2026-12-15'
+verifie_le: '2026-12-18'
 licence_source: Persprotect, CC BY 4.0
+sante: dead
+notes: "Fermé : arrestfacts.com redirige vers un site sans rapport, le formulaire répond 404 et privacy@arrestfacts.com rebondit (550 5.0.1, vérifié le 2026-12-18, issue #14)."

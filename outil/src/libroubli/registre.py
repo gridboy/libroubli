@@ -22,6 +22,13 @@ class Courtier:
     notes: str | None
     vise_ue: str = "inconnu"
     identifiants_requis: tuple[str, ...] = ()
+    sante: str = "ok"
+
+    @property
+    def joignable(self) -> bool:
+        """Faux si le courtier a fermé (`dead`) ou si son contact refuse les demandes
+        (`blocked`) : Libroubli ne lui écrit pas."""
+        return self.sante not in ("dead", "blocked")
 
 
 @dataclass(frozen=True)
@@ -84,6 +91,7 @@ def _courtier(d: dict) -> Courtier:
         formulaire_url=d.get("formulaire_url"), groupe=d.get("groupe"),
         notes=d.get("notes"), vise_ue=_vise_ue(d.get("vise_ue")),
         identifiants_requis=tuple(d.get("identifiants_requis") or ()),
+        sante=d.get("sante") or "ok",
     )
 
 

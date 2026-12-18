@@ -16,7 +16,7 @@ TYPES = (
     ("autorites", "autorite"),
     ("groupes", "groupe"),
 )
-MODELES_REQUIS = ("demande.txt.j2", "relance.txt.j2")
+MODELES_REQUIS = ("demande.txt.j2", "relance.txt.j2", "acces.txt.j2")
 
 # Fournisseurs de messagerie gratuite : une adresse personnelle n'est pas un contact
 # de protection des données vérifiable.

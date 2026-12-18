@@ -92,3 +92,21 @@ def test_import_ignore_messagerie_gratuite(tmp_path):
     racine.mkdir()
     assert importer(csv, racine) == (1, 0)
     assert [p.stem for p in (racine / "courtiers").glob("*.yaml")] == ["bon-example"]
+
+
+def test_import_garde_les_corrections_manuelles(csv_et_racine):
+    csv, racine = csv_et_racine
+    importer(csv, racine)
+    chemin = racine / "courtiers" / "a-example.yaml"
+    fiche = _fiche(racine, "a-example") | {"email": "info@reseau.example", "sante": "ok"}
+    chemin.write_text(yaml.safe_dump(fiche, allow_unicode=True, sort_keys=False), encoding="utf-8")
+    importer(csv, racine)
+    assert _fiche(racine, "a-example")["email"] == "info@reseau.example"
+
+
+def test_import_recree_une_fiche_supprimee(csv_et_racine):
+    """Raison de marquer un courtier fermé (sante: dead) plutôt que de supprimer sa fiche."""
+    csv, racine = csv_et_racine
+    importer(csv, racine)
+    (racine / "courtiers" / "a-example.yaml").unlink()
+    assert importer(csv, racine) == (1, 0)

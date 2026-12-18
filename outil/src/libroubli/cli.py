@@ -94,6 +94,17 @@ def _profil(donnees: Path) -> Profil:
         raise ConfigInvalide(f"Profil invalide : {e}") from None
 
 
+_RAISON_INJOIGNABLE = {"dead": "courtier fermé", "blocked": "contact injoignable"}
+
+
+def _injoignable(c) -> bool:
+    """Affiche et signale un courtier que le registre marque fermé ou injoignable."""
+    if c.joignable:
+        return False
+    print(f"Ignoré : {c.nom} ({_RAISON_INJOIGNABLE[c.sante]}, voir sa fiche)")
+    return True
+
+
 def _selection(profil, registre, categorie=None, stockage=None, courtier_id=None, email_seul=True):
     """Courtiers visés ; affiche les courtiers conservés. Aucun consentement : liste vide."""
     if courtier_id:
@@ -117,6 +128,8 @@ def _selection(profil, registre, categorie=None, stockage=None, courtier_id=None
             continue
         if est_conserve(c, profil.conserver_domaines):
             print(f"Conservé : {c.nom}")
+            continue
+        if _injoignable(c):
             continue
         if stockage is not None and stockage.deja_demande(c.id):
             continue
@@ -263,6 +276,8 @@ def _cmd_relancer(args, donnees: Path) -> int:
                 print(f"Ignoré : {i} (absent du registre ou sans contact par email)")
             elif est_conserve(c, profil.conserver_domaines):
                 print(f"Conservé : {c.nom}")
+            elif _injoignable(c):
+                pass
             else:
                 courtiers.append(c)
         lettres = _lettres_de_suivi(profil, registre, courtiers, stockees, "relance")
@@ -282,6 +297,8 @@ def _cmd_verifier(args, donnees: Path) -> int:
                 print(f"Ignoré : {i} (absent du registre ou sans contact par email)")
             elif est_conserve(c, profil.conserver_domaines):
                 print(f"Conservé : {c.nom}")
+            elif _injoignable(c):
+                pass
             else:
                 courtiers.append(c)
         lettres = _lettres_de_suivi(profil, registre, courtiers, stockees, "acces")

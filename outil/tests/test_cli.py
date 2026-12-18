@@ -507,3 +507,33 @@ def test_avertit_si_adresses_non_citees(registre_test, donnees, capsys):
                   citer_tous_emails=True)
     lancer(registre_test, donnees, "envoyer")
     assert "citer_tous_emails" not in capsys.readouterr().out
+
+
+def _marquer_ferme(registre_test, cid="fr-exemple", sante="dead"):
+    import yaml
+    fiche = registre_test / "courtiers" / f"{cid}.yaml"
+    d = yaml.safe_load(fiche.read_text(encoding="utf-8")) | {"sante": sante, "notes": "Fermé."}
+    fiche.write_text(yaml.safe_dump(d, allow_unicode=True), encoding="utf-8")
+
+
+def test_envoyer_ignore_courtier_ferme(registre_test, donnees, capsys):
+    ecrire_profil(donnees)
+    _marquer_ferme(registre_test)
+    assert lancer(registre_test, donnees, "envoyer") == 0
+    sortie = capsys.readouterr().out
+    assert "Ignoré : FR Exemple (courtier fermé" in sortie
+    assert "dpo@fr.example" not in sortie
+
+
+def test_relancer_et_verifier_ignorent_courtier_injoignable(registre_test, donnees, capsys):
+    ecrire_profil(donnees)
+    _demande_en_retard(donnees)
+    _marquer_ferme(registre_test, sante="blocked")
+    assert lancer(registre_test, donnees, "relancer") == 0
+    sortie = capsys.readouterr().out
+    assert "contact injoignable" in sortie and "Aucune lettre" in sortie
+    _demande_confirmee(donnees, "us-exemple")
+    _marquer_ferme(registre_test, cid="us-exemple")
+    assert lancer(registre_test, donnees, "verifier") == 0
+    sortie = capsys.readouterr().out
+    assert "Ignoré : US Exemple (courtier fermé" in sortie and "Aucune lettre" in sortie

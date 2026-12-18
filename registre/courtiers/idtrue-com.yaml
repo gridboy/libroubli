@@ -8,5 +8,7 @@ methode: email
 email: privacy@idtrue.com
 formulaire_url: https://www.idtrue.com/optout/
 source_url: https://persprotect.com/data-broker-opt-out/idtrue
-verifie_le: '2026-12-15'
+verifie_le: '2026-12-18'
 licence_source: Persprotect, CC BY 4.0
+sante: dead
+notes: "Fermé : le domaine idtrue.com ne résout plus (aucun enregistrement A, vérifié le 2026-12-18) et privacy@idtrue.com rebondit (550 5.1.1, issue #14)."

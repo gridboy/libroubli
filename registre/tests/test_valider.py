@@ -45,7 +45,7 @@ def registre(tmp_path: Path, fiche: dict | None = None, nom: str = "exemple.yaml
     ecrire(tmp_path / "courtiers" / nom, FICHE if fiche is None else fiche)
     ecrire(tmp_path / "lois" / "rgpd.yaml", LOI)
     ecrire(tmp_path / "autorites" / "cnil.yaml", AUTORITE)
-    for fichier in ("demande", "relance"):
+    for fichier in ("demande", "relance", "acces"):
         p = tmp_path / "modeles" / "rgpd" / "fr" / f"{fichier}.txt.j2"
         p.parent.mkdir(parents=True, exist_ok=True)
         p.write_text("Bonjour", encoding="utf-8")
@@ -81,6 +81,24 @@ def test_balise_non_specifique_sans_valeur_reste_nulle(tmp_path):
     erreurs = valider(racine)
     assert len(erreurs) == 1
     assert "notes:" in erreurs[0]
+
+
+def test_sante_dead_ou_blocked_exige_une_note(tmp_path):
+    for sante in ("dead", "blocked"):
+        erreurs = valider(registre(tmp_path, FICHE | {"sante": sante}))
+        assert len(erreurs) == 1 and "notes" in erreurs[0]
+        assert valider(registre(tmp_path, FICHE | {"sante": sante, "notes": "Fermé."})) == []
+
+
+def test_sante_valeur_inconnue_refusee(tmp_path):
+    assert len(valider(registre(tmp_path, FICHE | {"sante": "fermé"}))) == 1
+
+
+def test_modele_acces_requis(tmp_path):
+    racine = registre(tmp_path)
+    (racine / "modeles" / "rgpd" / "fr" / "acces.txt.j2").unlink()
+    erreurs = valider(racine)
+    assert len(erreurs) == 1 and "acces.txt.j2" in erreurs[0]
 
 
 def test_email_requis_si_methode_email(tmp_path):

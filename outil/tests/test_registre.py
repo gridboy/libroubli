@@ -82,3 +82,13 @@ def test_chargeur_yaml_c_si_disponible():
     from libroubli import registre as module
     attendu = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
     assert module._CHARGEUR_YAML is attendu
+
+
+def test_sante_par_defaut_et_joignable(registre_test):
+    fiche = registre_test / "courtiers" / "us-exemple.yaml"
+    d = yaml.safe_load(fiche.read_text(encoding="utf-8"))
+    assert charger_registre(registre_test).courtiers["us-exemple"].joignable
+    for sante, joignable in (("dead", False), ("blocked", False), ("drifted", True)):
+        fiche.write_text(yaml.safe_dump(d | {"sante": sante, "notes": "n"}), encoding="utf-8")
+        c = charger_registre(registre_test).courtiers["us-exemple"]
+        assert c.sante == sante and c.joignable is joignable
