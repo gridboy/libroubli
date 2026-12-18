@@ -1,6 +1,6 @@
 id: rgpd
 nom: Règlement général sur la protection des données (UE) 2016/679
-articles: ["17", "21", "19", "12.3", "3.2"]
+articles: ["17", "21", "19", "12.3", "3.2", "15"]
 delai_jours: 30
 prolongation_jours: 60
 autorite_par_defaut: cnil

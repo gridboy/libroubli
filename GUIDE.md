@@ -18,6 +18,7 @@ Les exemples utilisent une personne fictive, Élodie Exemple, qui habite en Fran
 10. [Vérifier l'effacement](#10-vérifier-leffacement)
 11. [Vos données sur votre disque](#11-vos-données-sur-votre-disque)
 12. [En cas de problème](#12-en-cas-de-problème)
+13. [Les modèles de la CNIL](#13-les-modèles-de-la-cnil)
 
 ## 1. Avant de commencer
 
@@ -162,7 +163,7 @@ Chaque courtier porte un identifiant : le nom de son fichier dans `registre/cour
 
 La lettre :
 
-- cite les articles de loi qui s'appliquent à vous : articles 17, 21, 15, 19 et 12.3 du RGPD pour une résidente européenne ;
+- cite les articles de loi qui s'appliquent à vous : articles 17, 21, 15, 19 et 12.3 du RGPD pour une résidente européenne, plus l'article 3.2 quand le courtier est installé hors de l'Union européenne et de l'EEE ; sections 1798.105, 1798.120 et 1798.130 du Code civil de Californie pour une demande CCPA ;
 - exige l'effacement de vos données et s'oppose à leur revente ;
 - liste les informations qui permettent au courtier de vous retrouver ;
 - porte une référence unique entre crochets dans l'objet, par exemple `[ref 698dde23]`.
@@ -331,3 +332,14 @@ Pour tout effacer : supprimez le dossier `~/.local/share/libroubli/`.
 | `Aucune lettre à envoyer.` | Toutes les demandes sont parties, ou tous les courtiers restants passent par un formulaire (étape 7). |
 
 Un courtier a changé d'adresse ou manque au registre ? [Signalez-le](https://github.com/gridboy/libroubli/issues/new?labels=courtier).
+
+## 13. Les modèles de la CNIL
+
+La CNIL publie ses propres [modèles de courriers](https://www.cnil.fr/fr/modeles/courrier). Servez-vous-en pour comparer avec une lettre de Libroubli, ou pour écrire à un organisme absent du registre :
+
+- [exercer son droit d'accès](https://www.cnil.fr/fr/modele/courrier/exercer-son-droit-dacces) (article 15) ;
+- [supprimer des données personnelles](https://www.cnil.fr/fr/modele/courrier/supprimer-des-donnees-personnelles) (articles 17 et 19) ;
+- [s'opposer au traitement de données](https://www.cnil.fr/fr/modele/courrier/sopposer-au-traitement-de-donnees) (article 21) ;
+- [demander l'origine, une copie et la suppression de ses données](https://www.cnil.fr/fr/modele/courrier/demander-lorigine-une-copie-et-la-suppression-de-ses-donnees).
+
+Pour vérifier qu'un moteur de recherche n'affiche plus un lien sur vous, installez l'extension [dereferencement](https://github.com/LINCnil/dereferencement) du laboratoire d'innovation de la CNIL.

@@ -24,6 +24,7 @@ Libroubli est un commun numérique : le code, le registre des courtiers et les m
 
 - [Ce que Libroubli fait pour vous](#ce-que-libroubli-fait-pour-vous)
 - [Quelle loi pour vous](#quelle-loi-pour-vous)
+- [Sources : modèles de la CNIL](#sources--modèles-de-la-cnil)
 - [Installation](#installation)
 - [Premiers pas](#premiers-pas)
 - [Vous gardez la main](#vous-gardez-la-main)
@@ -37,7 +38,7 @@ Libroubli est un commun numérique : le code, le registre des courtiers et les m
 
 ## Ce que Libroubli fait pour vous
 
-- **Une lettre juridique par courtier.** Libroubli cite le bon texte : articles 17, 21, 15, 19 et 12.3 du RGPD, ou sections 1798.105, 1798.120 et 1798.130 du Code civil de Californie. Il écrit en français aux courtiers français, belges, suisses et luxembourgeois, et en anglais aux autres.
+- **Une lettre juridique par courtier.** Libroubli cite le bon texte : articles 17, 21, 15, 19 et 12.3 du RGPD, ou sections 1798.105, 1798.120, 1798.130, 1798.110 et 1798.115 du Code civil de Californie. Il écrit en français aux courtiers français, belges, suisses et luxembourgeois, et en anglais aux autres.
 - **Une seule lettre par adresse.** Beaucoup de sites appartiennent au même groupe. Libroubli réunit par exemple les 50 sites d'arrests.org en une seule demande.
 - **Vos sites à conserver restent intacts.** LinkedIn, GitHub, Wikipédia et les registres d'entreprises que vous désignez ne reçoivent jamais de demande.
 - **Le suivi des délais.** Chaque demande porte une référence unique et une échéance : un mois pour le RGPD, 45 jours pour le CCPA. Libroubli prépare la relance quand le délai expire.
@@ -78,6 +79,17 @@ Libroubli choisit la loi selon votre pays de résidence et celui du courtier.
 Une demande volontaire invoque la loi applicable au courtier quand elle existe, et fait sinon appel à sa bonne volonté. La version 0.1 ne gère pas encore les autres pays.
 
 Les lettres RGPD citent la CNIL pour un résident français, et l'autorité de protection des données de votre pays dans les autres cas.
+
+## Sources : modèles de la CNIL
+
+La CNIL publie ses propres [modèles de courriers](https://www.cnil.fr/fr/modeles/courrier), utiles pour comparer avec les lettres de Libroubli ou pour écrire à la main :
+
+- [exercer son droit d'accès](https://www.cnil.fr/fr/modele/courrier/exercer-son-droit-dacces) (article 15) ;
+- [supprimer des données personnelles](https://www.cnil.fr/fr/modele/courrier/supprimer-des-donnees-personnelles) (articles 17 et 19) ;
+- [s'opposer au traitement de données](https://www.cnil.fr/fr/modele/courrier/sopposer-au-traitement-de-donnees) (article 21) ;
+- [demander l'origine, une copie et la suppression de ses données](https://www.cnil.fr/fr/modele/courrier/demander-lorigine-une-copie-et-la-suppression-de-ses-donnees), le plus proche de la lettre de Libroubli.
+
+Sans réponse d'un courtier, un résident français peut [porter plainte auprès de la CNIL](https://www.cnil.fr/fr/plaintes). Le laboratoire d'innovation de la CNIL publie aussi l'extension [dereferencement](https://github.com/LINCnil/dereferencement), qui vérifie si un lien sort dans les résultats d'un moteur de recherche quand on cherche votre nom.
 
 ## Installation
 
