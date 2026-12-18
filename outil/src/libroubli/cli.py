@@ -52,6 +52,8 @@ def _parser() -> argparse.ArgumentParser:
                        help="ouvre vraiment les brouillons (sinon simulation)")
         s.add_argument("--max", type=int, default=50, metavar="N",
                        help="plafond de lettres par jour (défaut 50)")
+        s.add_argument("--max-heure", type=int, default=20, metavar="N",
+                       help="plafond de lettres sur 60 minutes glissantes (défaut 20)")
         if nom == "envoyer":
             s.add_argument("--categorie")
     m = sub.add_parser("marquer", help="change le statut d'une demande")
@@ -173,12 +175,17 @@ def _lancer_lot(args, profil, stockage, lettres, relance=False, acces=False) -> 
         print("Simulation : ajoutez --confirmer pour ouvrir les brouillons.")
         return 0
     # La simulation a déjà montré la liste : ici, seulement le lot qui s'ouvre.
-    print(f"{len(lettres)} lettre(s) prévue(s), {args.max} au plus aujourd'hui.")
+    print(f"{len(lettres)} lettre(s) prévue(s), {args.max} au plus aujourd'hui "
+          f"et {args.max_heure} au plus par heure.")
     print(f"Envoyez depuis {profil.email_contact}")
     bilan = traiter_lot(lettres, stockage, MessagerieSysteme(), _confirmer_interactif,
-                        date.today(), max_par_jour=args.max, relance=relance, acces=acces)
+                        date.today(), max_par_jour=args.max, relance=relance, acces=acces,
+                        max_par_heure=args.max_heure)
     print(f"Bilan : {bilan.confirmees} confirmée(s), "
           f"{bilan.non_confirmees} non confirmée(s), {bilan.restantes} restante(s).")
+    if bilan.reprise:
+        print(f"Plafond horaire atteint : relancez la commande après "
+              f"{bilan.reprise:%H:%M} pour continuer.")
     return 0
 
 

@@ -190,11 +190,16 @@ Libroubli procède ainsi :
 
 **Ne confirmez que les lettres réellement parties.** Une lettre non confirmée reste à envoyer : Libroubli la rouvrira au prochain `envoyer`.
 
-### Le plafond quotidien
+### Les plafonds d'envoi
 
-Libroubli ouvre au plus **50 lettres par jour**. Les hébergeurs de messagerie bloquent les comptes qui envoient trop de mails d'un coup. Relancez `libroubli envoyer --confirmer` le lendemain pour continuer. La catégorie `people_search` représente environ 180 lettres : comptez quatre jours.
+Les hébergeurs de messagerie bloquent les comptes qui envoient trop de mails, sur la journée mais aussi sur l'heure. Un utilisateur a vu son hébergeur OVH refuser l'expéditeur après une trentaine de lettres envoyées en un peu plus d'une heure, alors que 40 lettres parties de Gmail le même jour sont passées. Libroubli applique donc deux plafonds :
 
-Changez le plafond avec `--max`, par exemple `--max 20` pour une messagerie stricte. N'allez pas au-delà de 50 sans connaître les limites de votre hébergeur.
+- **50 lettres par jour**, à changer avec `--max N`. Relancez `libroubli envoyer --confirmer` le lendemain pour continuer. La catégorie `people_search` représente environ 180 lettres : comptez quatre jours.
+- **20 lettres sur 60 minutes glissantes**, à changer avec `--max-heure N`. Quand ce plafond arrête l'envoi, le terminal affiche l'heure à partir de laquelle relancer la commande : `Plafond horaire atteint : relancez la commande après 11:42 pour continuer.`
+
+Les deux plafonds comptent les lettres confirmées, relances et demandes d'accès comprises.
+
+Votre adresse est hébergée chez OVH ou un autre hébergeur mutualisé ? Gardez ces valeurs, ou baissez-les : ces offres peuvent limiter la cadence d'envoi. Vérifiez la limite exacte dans la documentation de votre offre. Chez un grand fournisseur comme Gmail ou Outlook.com, vous pouvez monter le plafond horaire, mais n'allez pas au-delà de 50 lettres par jour sans connaître ses limites.
 
 Pour n'envoyer qu'une catégorie : `libroubli envoyer --confirmer --categorie people_search`.
 
@@ -256,7 +261,7 @@ libroubli relancer            # simulation
 libroubli relancer --confirmer
 ```
 
-La relance concerne les demandes au statut `envoyee` dont l'échéance est passée. Elle reprend la référence et la date de la première lettre, et rappelle le délai légal. Le déroulé est le même qu'à l'étape 6 : brouillons par lots, confirmation, plafond quotidien.
+La relance concerne les demandes au statut `envoyee` dont l'échéance est passée. Elle reprend la référence et la date de la première lettre, et rappelle le délai légal. Le déroulé est le même qu'à l'étape 6 : brouillons par lots, confirmation, plafonds d'envoi.
 
 Libroubli relance une seule fois : la demande passe au statut `relancee`. Pour un courtier résident de l'Union européenne ou qui vise le public européen, la relance mentionne la possibilité d'une plainte auprès de l'autorité de protection des données. En France, c'est la CNIL : https://www.cnil.fr/fr/plaintes.
 
@@ -279,7 +284,7 @@ La commande écrit aux courtiers dont la demande a le statut `confirmee`, ou le 
 
 La lettre demande aussi le contenu de la liste d'opposition. Un courtier qui a effacé votre fiche garde souvent votre nom ou votre email sur une liste, pour ne pas vous réinscrire.
 
-Elle cite les mêmes données que la demande d'effacement, rien de plus. `libroubli statut` affiche la date de la demande d'accès dans la dernière colonne. Le déroulé reste celui de l'étape 6 : brouillons par lots, confirmation, plafond quotidien.
+Elle cite les mêmes données que la demande d'effacement, rien de plus. `libroubli statut` affiche la date de la demande d'accès dans la dernière colonne. Le déroulé reste celui de l'étape 6 : brouillons par lots, confirmation, plafonds d'envoi.
 
 ## 11. Vos données sur votre disque
 

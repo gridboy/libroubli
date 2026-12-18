@@ -507,3 +507,13 @@ def test_avertit_si_adresses_non_citees(registre_test, donnees, capsys):
                   citer_tous_emails=True)
     lancer(registre_test, donnees, "envoyer")
     assert "citer_tous_emails" not in capsys.readouterr().out
+
+
+def test_envoyer_plafond_horaire(registre_test, donnees, capsys, monkeypatch):
+    ecrire_profil(donnees)
+    monkeypatch.setattr(builtins, "input", lambda invite="": "t")
+    assert lancer(registre_test, donnees, "envoyer", "--confirmer", "--max-heure", "1") == 0
+    sortie = capsys.readouterr().out
+    assert "1 au plus par heure" in sortie
+    assert "Plafond horaire atteint : relancez la commande après" in sortie
+    assert len(demandes(donnees)) == 1
