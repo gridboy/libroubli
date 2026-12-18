@@ -178,8 +178,9 @@ def _lancer_lot(args, profil, stockage, lettres, relance=False, acces=False) -> 
         return 0
     autres = len(profil.emails) - 1
     if autres and not profil.citer_tous_emails:
-        print(f"Les lettres citent seulement {profil.email_contact}, pas vos {autres} autre(s) "
-              "adresse(s). Mettez citer_tous_emails à true dans profil.json pour les citer.")
+        reste = "votre autre adresse" if autres == 1 else f"vos {autres} autres adresses"
+        print(f"Les lettres citent seulement {profil.email_contact}, pas {reste}. "
+              "Mettez citer_tous_emails à true dans profil.json pour les citer.")
     if not args.confirmer:
         print(f"{len(lettres)} lettre(s) prévue(s) :")
         for lettre in lettres:

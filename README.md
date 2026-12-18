@@ -16,7 +16,7 @@ Libroubli est un commun numérique : le code, le registre des courtiers et les m
 
 **Site de présentation : https://gridboy.github.io/libroubli/**
 
-![Libroubli ouvre trois brouillons, l'utilisatrice confirme leur envoi, le bilan compte 3 lettres confirmées et 177 restantes](docs/captures/envoyer.svg)
+![Libroubli ouvre trois brouillons, l'utilisatrice confirme leur envoi, le bilan compte 3 lettres confirmées et 167 restantes](docs/captures/envoyer.svg)
 
 ## Sommaire
 
@@ -225,9 +225,10 @@ La migration n'accepte aucune catégorie à votre place. Ajoutez celles de votre
 
 ## Feuille de route
 
-- **v0.1 (actuelle)** : registre, lettres RGPD, CCPA et volontaires, envoi par votre messagerie, relances, suivi.
-- **v0.2** : demande d'accès après effacement (disponible), lecture et classement des réponses, préparation des plaintes auprès de l'autorité.
-- **v0.3** : détection de vos données en ligne, score d'exposition, envoi planifié.
+- **v0.1** : registre, lettres RGPD, CCPA et volontaires, envoi par votre messagerie, relances, suivi.
+- **v0.2 (actuelle)** : lettres limitées au nom et à l'adresse de contact, demande d'accès après effacement, plafond horaire, courtiers fermés signalés, `marquer` par référence. Détail dans le [CHANGELOG](CHANGELOG.md).
+- **v0.3** : suivi des demandes par formulaire, lecture et classement des réponses, préparation des plaintes auprès de l'autorité.
+- **v0.4** : détection de vos données en ligne, score d'exposition, envoi planifié.
 - **v1.0** : interface web locale et guide d'installation pour les personnes qui n'utilisent pas le terminal.
 
 ## Contribuer
