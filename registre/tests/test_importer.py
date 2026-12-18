@@ -110,3 +110,25 @@ def test_import_recree_une_fiche_supprimee(csv_et_racine):
     importer(csv, racine)
     (racine / "courtiers" / "a-example.yaml").unlink()
     assert importer(csv, racine) == (1, 0)
+
+
+def test_import_saute_les_domaines_exclus(csv_et_racine):
+    csv, racine = csv_et_racine
+    (racine / "donnees").mkdir()
+    (racine / "donnees" / "exclusions.yaml").write_text(
+        "- domaine: A.example\n  raison: test\n  depuis: '2026-12-18'\n", encoding="utf-8")
+    # b.example ne partage plus son adresse avec a.example : pas de groupe.
+    assert importer(csv, racine) == (2, 0)
+    assert not (racine / "courtiers" / "a-example.yaml").exists()
+
+
+def test_registre_reel_import_ne_recree_rien():
+    """Relancer l'import sur le vrai registre ne crée aucune fiche."""
+    import shutil
+    import tempfile
+    reel = Path(__file__).resolve().parent.parent
+    with tempfile.TemporaryDirectory() as d:
+        copie = Path(d) / "registre"
+        for dossier in ("courtiers", "groupes", "donnees"):
+            shutil.copytree(reel / dossier, copie / dossier)
+        assert importer(reel / "donnees" / "persprotect-data-brokers.csv", copie) == (0, 0)

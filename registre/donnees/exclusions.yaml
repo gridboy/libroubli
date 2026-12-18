@@ -1,0 +1,5 @@
+# Domaines que l'import Persprotect ne doit pas recréer. Une entrée par domaine,
+# avec la raison et la date de la décision.
+- domaine: donotcall.gov
+  raison: "Registre d'opposition au démarchage de la FTC (administration américaine), pas un courtier en données. Le CSV Persprotect le décrit lui-même ainsi : « govt, not a data broker »."
+  depuis: '2026-12-18'

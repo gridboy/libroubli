@@ -242,6 +242,7 @@ python registre/outils/valider.py registre/
 ```
 
 - **Signaler un courtier fermé ou injoignable** : ne supprimez pas sa fiche, car l'import Persprotect la recréerait. Ajoutez `sante: dead` si le courtier a fermé, ou `sante: blocked` si son contact rebondit sans remplacement connu. Expliquez dans `notes` ce que vous avez constaté et à quelle date : le validateur exige cette note. Libroubli n'écrit plus à ces courtiers et affiche `Ignoré : <nom> (courtier fermé, voir sa fiche)`.
+- **Retirer une fiche qui n'est pas un courtier** (un service public, par exemple) : supprimez la fiche et ajoutez son domaine, la raison et la date à `registre/donnees/exclusions.yaml`. Sinon, l'import Persprotect la recréera.
 
 - **Lancer les tests** :
 

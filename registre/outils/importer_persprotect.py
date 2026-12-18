@@ -27,15 +27,27 @@ def _id(domaine: str) -> str:
     return domaine.strip().lower().replace(".", "-")
 
 
+def exclusions(racine: Path) -> set[str]:
+    """Domaines listés dans donnees/exclusions.yaml : l'import ne les recrée pas."""
+    chemin = Path(racine) / "donnees" / "exclusions.yaml"
+    if not chemin.exists():
+        return set()
+    entrees = yaml.safe_load(chemin.read_text(encoding="utf-8")) or []
+    return {e["domaine"].strip().lower() for e in entrees}
+
+
 def importer(csv_path: Path, racine: Path) -> tuple[int, int]:
-    """Crée les fiches et groupes manquants. Retourne (fiches, groupes) créés."""
+    """Crée les fiches et groupes manquants, hors domaines exclus.
+    Retourne (fiches, groupes) créés."""
     racine = Path(racine)
+    exclus = exclusions(racine)
     with open(csv_path, encoding="utf-8", newline="") as f:
         lignes = [
             {k: (v or "").strip() for k, v in ligne.items() if k}
             for ligne in csv.DictReader(f)
         ]
-    lignes = [l for l in lignes if l["domain"] and (l["optOutEmail"] or l["optOutUrl"])]
+    lignes = [l for l in lignes if l["domain"] and (l["optOutEmail"] or l["optOutUrl"])
+              and l["domain"].lower() not in exclus]
     # Une adresse de messagerie gratuite n'appartient pas au courtier : ligne ignorée.
     lignes = [l for l in lignes if not (l["optOutEmail"] and messagerie_gratuite(l["optOutEmail"]))]
 
