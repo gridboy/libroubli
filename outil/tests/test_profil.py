@@ -142,3 +142,26 @@ def test_preparer_dossier_en_0700(tmp_path):
     ancien.mkdir(mode=0o755)
     preparer_dossier(ancien)
     assert stat.S_IMODE(ancien.stat().st_mode) == 0o700
+
+
+def test_sauver_profil_ferme_le_fichier_si_chmod_echoue(tmp_path, monkeypatch):
+    import os
+    ouverts = []
+    vrai_open = os.open
+
+    def espion(*a, **kw):
+        fd = vrai_open(*a, **kw)
+        ouverts.append(fd)
+        return fd
+
+    def refuse(*_a, **_kw):
+        raise PermissionError("chmod refusé")
+
+    monkeypatch.setattr(os, "open", espion)
+    monkeypatch.setattr(os, "fchmod", refuse, raising=False)
+    monkeypatch.setattr(os, "chmod", refuse)
+    with pytest.raises(PermissionError):
+        sauver_profil(_profil(), tmp_path / "profil.json")
+    assert ouverts
+    with pytest.raises(OSError):
+        os.fstat(ouverts[0])  # descripteur fermé

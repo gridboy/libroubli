@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 from datetime import date, timedelta
+from itertools import islice
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -54,12 +55,19 @@ def _courtier_du_site(site: dict, courtiers) -> Courtier | None:
     if brut is None:
         return None
     hote = _hote(brut)
-    exacts = [c for c in courtiers if any(_hote(d) == hote for d in c.domaines)]
+    exacts = _deux_premiers(c for c in courtiers if any(_hote(d) == hote for d in c.domaines))
     if exacts:
         return exacts[0] if len(exacts) == 1 else None
     base = domaine_de(brut)
-    proches = [c for c in courtiers if any(domaine_de(d) == base for d in c.domaines)]
+    proches = _deux_premiers(
+        c for c in courtiers if any(domaine_de(d) == base for d in c.domaines))
     return proches[0] if len(proches) == 1 else None
+
+
+def _deux_premiers(candidats) -> list:
+    """Au plus deux candidats : de quoi savoir s'il y en a un seul, sans parcourir
+    le reste du registre après le deuxième."""
+    return list(islice(candidats, 2))
 
 
 def migrer(identite: Path, suivi: Path, sites: Path, registre: Registre,

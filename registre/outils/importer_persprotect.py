@@ -36,20 +36,26 @@ def exclusions(racine: Path) -> set[str]:
     return {e["domaine"].strip().lower() for e in entrees}
 
 
+def _a_importer(ligne: dict, exclus: set[str]) -> bool:
+    """Ligne avec un domaine non exclu et un contact. Une adresse de messagerie
+    gratuite n'appartient pas au courtier : ligne ignorée."""
+    email = ligne["optOutEmail"]
+    return (bool(ligne["domain"]) and ligne["domain"].lower() not in exclus
+            and bool(email or ligne["optOutUrl"])
+            and not (email and messagerie_gratuite(email)))
+
+
 def importer(csv_path: Path, racine: Path) -> tuple[int, int]:
     """Crée les fiches et groupes manquants, hors domaines exclus.
     Retourne (fiches, groupes) créés."""
     racine = Path(racine)
     exclus = exclusions(racine)
+    # Un seul passage sur le CSV : chaque ligne est nettoyée puis filtrée à la volée,
+    # sans liste intermédiaire.
     with open(csv_path, encoding="utf-8", newline="") as f:
-        lignes = [
-            {k: (v or "").strip() for k, v in ligne.items() if k}
-            for ligne in csv.DictReader(f)
-        ]
-    lignes = [l for l in lignes if l["domain"] and (l["optOutEmail"] or l["optOutUrl"])
-              and l["domain"].lower() not in exclus]
-    # Une adresse de messagerie gratuite n'appartient pas au courtier : ligne ignorée.
-    lignes = [l for l in lignes if not (l["optOutEmail"] and messagerie_gratuite(l["optOutEmail"]))]
+        nettoyees = ({k: (v or "").strip() for k, v in ligne.items() if k}
+                     for ligne in csv.DictReader(f))
+        lignes = [l for l in nettoyees if _a_importer(l, exclus)]
 
     partages = {
         e for e, n in Counter(l["optOutEmail"].lower() for l in lignes if l["optOutEmail"]).items() if n > 1

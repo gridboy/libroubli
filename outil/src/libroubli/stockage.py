@@ -38,6 +38,8 @@ class Stockage:
     def __init__(self, chemin: Path) -> None:
         chemin = Path(chemin)
         if not chemin.exists():
+            # Crée le fichier en 0600 avant que SQLite ne l'ouvre ; os.close suit
+            # aussitôt os.open, sans opération intermédiaire qui pourrait échouer.
             os.close(os.open(chemin, os.O_WRONLY | os.O_CREAT, 0o600))
         self._cx = sqlite3.connect(chemin)
         self._cx.row_factory = sqlite3.Row
