@@ -128,7 +128,7 @@ footer p{margin:.3rem 0}
     <p class="chapo">Libroubli connaît près de 500 sites qui revendent votre nom, votre adresse et votre téléphone. Il rédige une demande d'effacement pour chacun et l'ouvre dans votre propre messagerie. Vous relisez, vous envoyez.</p>
     <div class="actions">
       <a class="bouton plein" href="#installer">Installer Libroubli</a>
-      <a class="bouton vide" href="https://github.com/gridboy/libroubli/releases/tag/v0.1.0">Lire les notes de la v0.1.0</a>
+      <a class="bouton vide" href="https://github.com/gridboy/libroubli/releases/tag/v0.2.0">Lire les notes de la v0.2.0</a>
     </div>
   </div>
 
@@ -163,7 +163,7 @@ footer p{margin:.3rem 0}
 
 <section id="fonctionnement" aria-labelledby="t-fonctionnement">
   <h2 id="t-fonctionnement">Fonctionnement</h2>
-  <p>Libroubli s'utilise dans un terminal. Les captures ci-dessous montrent la sortie réelle de la v0.1.0 pour une personne fictive.</p>
+  <p>Libroubli s'utilise dans un terminal. Les captures ci-dessous montrent la sortie réelle de la v0.2.0 pour une personne fictive.</p>
   <ol class="etapes">
     <li>
       <div>
@@ -183,7 +183,7 @@ footer p{margin:.3rem 0}
         <p>Libroubli écrit en français aux courtiers français, belges, suisses et luxembourgeois, et en anglais aux autres.</p>
       </div>
       <figure>
-        <img src="captures/apercu.svg" width="840" height="931" loading="lazy" alt="Lettre en anglais adressée à privacy@apollo.io, objet GDPR Article 17 erasure request, qui invoque les articles 3.2, 17, 21, 12.3, 15 et 19 du RGPD.">
+        <img src="captures/apercu.svg" width="840" height="910" loading="lazy" alt="Lettre en anglais adressée à privacy@apollo.io, objet GDPR Article 17 erasure request, qui invoque les articles 3.2, 17, 21, 12.3, 15 et 19 du RGPD.">
         <figcaption><code>libroubli apercu</code> affiche la lettre sans rien envoyer.</figcaption>
       </figure>
     </li>
@@ -194,7 +194,7 @@ footer p{margin:.3rem 0}
         <p>Une demande ne compte comme envoyée qu'après votre confirmation. Les courtiers qui partagent une adresse reçoivent une seule lettre : les 50 sites d'arrests.org n'en reçoivent qu'une.</p>
       </div>
       <figure>
-        <img src="captures/envoyer.svg" width="840" height="238" loading="lazy" alt="Session libroubli envoyer --confirmer --max 3 : 180 lettres prévues, trois brouillons ouverts, l'utilisatrice confirme les trois, bilan 3 confirmées et 177 restantes.">
+        <img src="captures/envoyer.svg" width="840" height="385" loading="lazy" alt="Session libroubli envoyer --confirmer --max 3 : cinq courtiers fermés ignorés, 170 lettres prévues, trois brouillons ouverts, l'utilisatrice confirme les trois, bilan 3 confirmées et 167 restantes.">
         <figcaption>Sans <code>--confirmer</code>, la commande simule l'envoi et n'ouvre rien.</figcaption>
       </figure>
     </li>
@@ -205,7 +205,7 @@ footer p{margin:.3rem 0}
         <p>Quand un courtier répond, notez le résultat avec <code>libroubli marquer</code>. Après un effacement confirmé, <code>libroubli verifier</code> prépare une demande d'accès : le courtier doit dire ce qu'il détient encore.</p>
       </div>
       <figure>
-        <img src="captures/statut.svg" width="840" height="343" loading="lazy" alt="Tableau libroubli statut : chaque courtier, la loi rgpd, le statut envoyee, la date d'envoi et l'échéance un mois plus tard.">
+        <img src="captures/statut.svg" width="840" height="343" loading="lazy" alt="Tableau libroubli statut : chaque courtier, la loi rgpd, le statut envoyee, la date d'envoi, l'échéance un mois plus tard et la date de la demande d'accès, vide ici.">
         <figcaption><code>libroubli statut</code> liste vos demandes et leurs échéances.</figcaption>
       </figure>
     </li>
@@ -254,11 +254,11 @@ python3 -m venv .venv
 </section>
 
 <section aria-labelledby="t-limites">
-  <h2 id="t-limites">Ce que la v0.1.0 ne fait pas encore</h2>
+  <h2 id="t-limites">Ce que la v0.2.0 ne fait pas encore</h2>
   <ul class="limites">
     <li>184 courtiers n'acceptent qu'un formulaire web. Libroubli vous donne l'adresse du formulaire et le texte à coller.</li>
     <li>Les captchas et les vérifications d'identité restent à votre charge.</li>
-    <li>Libroubli ne lit pas encore les réponses et ne cherche pas encore où vos données apparaissent. Ces deux fonctions arrivent avec les versions 0.2 et 0.3.</li>
+    <li>Libroubli ne lit pas encore les réponses et ne cherche pas encore où vos données apparaissent. Ces deux fonctions arrivent avec les versions 0.3 et 0.4.</li>
     <li>Les pays hors UE, EEE, Royaume-Uni, Suisse et États-Unis ne sont pas encore pris en charge.</li>
   </ul>
 </section>

@@ -1,18 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 931" role="img" aria-labelledby="t">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 910" role="img" aria-labelledby="t">
 <title id="t">Relire une lettre</title>
 <style>
 text{font:14px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:#DCE3EE}
 .c{fill:#9DB4FF}
 .b{fill:#6B7690}
 </style>
-<rect width="840" height="931" rx="10" fill="#172036"/>
+<rect width="840" height="910" rx="10" fill="#172036"/>
 <rect width="840" height="34" rx="10" fill="#222C47"/>
 <rect y="24" width="840" height="10" fill="#222C47"/>
 <circle cx="20" cy="17" r="5" fill="#6B7690"/><circle cx="38" cy="17" r="5" fill="#6B7690"/><circle cx="56" cy="17" r="5" fill="#6B7690"/>
 <text x="420" y="21" text-anchor="middle" class="b">Relire une lettre</text>
 <text x="18" y="68" class="c" xml:space="preserve">$ libroubli apercu --courtier apollo</text>
 <text x="18" y="89" xml:space="preserve">=== Apollo.io -&gt; privacy@apollo.io</text>
-<text x="18" y="110" xml:space="preserve">Objet : GDPR Article 17 erasure request [ref a8cca6de]</text>
+<text x="18" y="110" xml:space="preserve">Objet : GDPR Article 17 erasure request [ref 72e02387]</text>
 <text x="18" y="131" xml:space="preserve"></text>
 <text x="18" y="152" xml:space="preserve">To the Data Protection Officer at Apollo.io,</text>
 <text x="18" y="173" xml:space="preserve"></text>
@@ -33,22 +33,21 @@ text{font:14px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:#DCE3EE
 <text x="18" y="488" xml:space="preserve">  Full name: Élodie Exemple</text>
 <text x="18" y="509" xml:space="preserve">  Email address(es):</text>
 <text x="18" y="530" xml:space="preserve">    - elodie@example.org</text>
-<text x="18" y="551" xml:space="preserve">    - e.exemple@example.net</text>
-<text x="18" y="572" xml:space="preserve"></text>
-<text x="18" y="593" xml:space="preserve">Under Article 12(3), you must respond within one month. Under Article 15, please also </text>
-<text x="18" y="614" xml:space="preserve">  confirm the categories of my personal data you processed, the recipients and the </text>
-<text x="18" y="635" xml:space="preserve">  sources. Please confirm the erasure in writing to this email address, and inform any</text>
-<text x="18" y="656" xml:space="preserve">   recipients of my data of this erasure under Article 19. Please do not require me to</text>
-<text x="18" y="677" xml:space="preserve">   create an account to exercise these rights.</text>
-<text x="18" y="698" xml:space="preserve"></text>
-<text x="18" y="719" xml:space="preserve">In any case, I ask you to remove all listings and records about me and to stop selling</text>
-<text x="18" y="740" xml:space="preserve">   or sharing my data.</text>
-<text x="18" y="761" xml:space="preserve"></text>
-<text x="18" y="782" xml:space="preserve">The information above is provided solely to process this request and must not be used </text>
-<text x="18" y="803" xml:space="preserve">  for any other purpose.</text>
-<text x="18" y="824" xml:space="preserve"></text>
-<text x="18" y="845" xml:space="preserve">Please reply to elodie@example.org.</text>
-<text x="18" y="866" xml:space="preserve"></text>
-<text x="18" y="887" xml:space="preserve">Thank you,</text>
-<text x="18" y="908" xml:space="preserve">Élodie Exemple</text>
+<text x="18" y="551" xml:space="preserve"></text>
+<text x="18" y="572" xml:space="preserve">Under Article 12(3), you must respond within one month. Under Article 15, please also </text>
+<text x="18" y="593" xml:space="preserve">  confirm the categories of my personal data you processed, the recipients and the </text>
+<text x="18" y="614" xml:space="preserve">  sources. Please confirm the erasure in writing to this email address, and inform any</text>
+<text x="18" y="635" xml:space="preserve">   recipients of my data of this erasure under Article 19. Please do not require me to</text>
+<text x="18" y="656" xml:space="preserve">   create an account to exercise these rights.</text>
+<text x="18" y="677" xml:space="preserve"></text>
+<text x="18" y="698" xml:space="preserve">In any case, I ask you to remove all listings and records about me and to stop selling</text>
+<text x="18" y="719" xml:space="preserve">   or sharing my data.</text>
+<text x="18" y="740" xml:space="preserve"></text>
+<text x="18" y="761" xml:space="preserve">The information above is provided solely to process this request and must not be used </text>
+<text x="18" y="782" xml:space="preserve">  for any other purpose.</text>
+<text x="18" y="803" xml:space="preserve"></text>
+<text x="18" y="824" xml:space="preserve">Please reply to elodie@example.org.</text>
+<text x="18" y="845" xml:space="preserve"></text>
+<text x="18" y="866" xml:space="preserve">Thank you,</text>
+<text x="18" y="887" xml:space="preserve">Élodie Exemple</text>
 </svg>

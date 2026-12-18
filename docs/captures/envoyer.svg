@@ -1,21 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 238" role="img" aria-labelledby="t">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 385" role="img" aria-labelledby="t">
 <title id="t">Ouvrir les brouillons et confirmer</title>
 <style>
 text{font:14px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:#DCE3EE}
 .c{fill:#9DB4FF}
 .b{fill:#6B7690}
 </style>
-<rect width="840" height="238" rx="10" fill="#172036"/>
+<rect width="840" height="385" rx="10" fill="#172036"/>
 <rect width="840" height="34" rx="10" fill="#222C47"/>
 <rect y="24" width="840" height="10" fill="#222C47"/>
 <circle cx="20" cy="17" r="5" fill="#6B7690"/><circle cx="38" cy="17" r="5" fill="#6B7690"/><circle cx="56" cy="17" r="5" fill="#6B7690"/>
 <text x="420" y="21" text-anchor="middle" class="b">Ouvrir les brouillons et confirmer</text>
 <text x="18" y="68" class="c" xml:space="preserve">$ libroubli envoyer --confirmer --max 3</text>
-<text x="18" y="89" xml:space="preserve">180 lettre(s) prévue(s), 3 au plus aujourd&#x27;hui.</text>
-<text x="18" y="110" xml:space="preserve">Envoyez depuis elodie@example.org</text>
-<text x="18" y="131" xml:space="preserve">  1. support@addressscoop.com — GDPR Article 17 erasure request [ref b5cdadc0]</text>
-<text x="18" y="152" xml:space="preserve">  2. privacy.officer@adstradata.com — GDPR Article 17 erasure request [ref cc3c4d65]</text>
-<text x="18" y="173" xml:space="preserve">  3. privacy@arrests.org — GDPR Article 17 erasure request [ref a9dcb04e]</text>
-<text x="18" y="194" xml:space="preserve">Lettres envoyées ? numéros séparés par des virgules, t = toutes, vide = aucune : t</text>
-<text x="18" y="215" xml:space="preserve">Bilan : 3 confirmée(s), 0 non confirmée(s), 177 restante(s).</text>
+<text x="18" y="89" xml:space="preserve">Ignoré : ArrestFacts (BeenVerified-related) (courtier fermé, voir sa fiche)</text>
+<text x="18" y="110" xml:space="preserve">Ignoré : Clustermaps.NET (courtier fermé, voir sa fiche)</text>
+<text x="18" y="131" xml:space="preserve">Ignoré : Crime Informer (courtier fermé, voir sa fiche)</text>
+<text x="18" y="152" xml:space="preserve">Ignoré : Homemetry (property-directory network) (courtier fermé, voir sa fiche)</text>
+<text x="18" y="173" xml:space="preserve">Ignoré : IDTrue (courtier fermé, voir sa fiche)</text>
+<text x="18" y="194" xml:space="preserve">Les lettres citent seulement elodie@example.org, pas votre autre adresse. Mettez </text>
+<text x="18" y="215" xml:space="preserve">  citer_tous_emails à true dans profil.json pour les citer.</text>
+<text x="18" y="236" xml:space="preserve">170 lettre(s) prévue(s), 3 au plus aujourd&#x27;hui et 20 au plus par heure.</text>
+<text x="18" y="257" xml:space="preserve">Envoyez depuis elodie@example.org</text>
+<text x="18" y="278" xml:space="preserve">  1. support@addressscoop.com — GDPR Article 17 erasure request [ref ba0f7571]</text>
+<text x="18" y="299" xml:space="preserve">  2. privacy.officer@adstradata.com — GDPR Article 17 erasure request [ref 1771616c]</text>
+<text x="18" y="320" xml:space="preserve">  3. info@arrests.org — GDPR Article 17 erasure request [ref addb0e04]</text>
+<text x="18" y="341" xml:space="preserve">Lettres envoyées ? numéros séparés par des virgules, t = toutes, vide = aucune : t</text>
+<text x="18" y="362" xml:space="preserve">Bilan : 3 confirmée(s), 0 non confirmée(s), 167 restante(s).</text>
 </svg>

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "libroubli"
-version = "0.1.0"
+version = "0.2.0"
 description = "Envoie des demandes d'effacement RGPD/CCPA aux courtiers en données"
 requires-python = ">=3.11"
 license = "EUPL-1.2"

@@ -14,7 +14,7 @@ text{font:14px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:#DCE3EE
 <text x="18" y="89" xml:space="preserve">Prénom : Élodie</text>
 <text x="18" y="110" xml:space="preserve">Nom : Exemple</text>
 <text x="18" y="131" xml:space="preserve">Adresses email (séparées par des virgules) : elodie@example.org, e.exemple@example.net</text>
-<text x="18" y="152" xml:space="preserve">Email d'envoi et de réponse [elodie@example.org] : </text>
+<text x="18" y="152" xml:space="preserve">Email d&#x27;envoi et de réponse [elodie@example.org] : </text>
 <text x="18" y="173" xml:space="preserve">Pays de résidence (code ISO, ex. FR) : FR</text>
 <text x="18" y="194" xml:space="preserve">Contacter sans détection les courtiers de la catégorie b2b_contacts (3 courtiers) ? </text>
 <text x="18" y="215" xml:space="preserve">  [o/N] n</text>

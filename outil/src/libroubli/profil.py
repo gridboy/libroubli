@@ -68,7 +68,7 @@ class Profil:
         if not self.emails:
             raise ProfilInvalide("champ emails : au moins une adresse requise")
         if self.pays_residence not in PAYS_PRIS_EN_CHARGE:
-            raise ProfilInvalide("champ pays_residence : pays non pris en charge en v0.1")
+            raise ProfilInvalide("champ pays_residence : pays non pris en charge")
         if self.pays_residence == "US" and not (
                 isinstance(self.etat_residence, str) and len(self.etat_residence) == 2
                 and self.etat_residence.isalpha()):

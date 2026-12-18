@@ -232,7 +232,7 @@ libroubli apercu --courtier acxiom-fr
 
 La commande affiche l'adresse du formulaire et le texte à coller dans le champ de message. Remplissez le formulaire vous-même dans votre navigateur.
 
-En v0.1, Libroubli ne garde pas trace de ces demandes : notez-les de votre côté.
+Libroubli ne garde pas encore trace de ces demandes : notez-les de votre côté.
 
 ## 8. Suivre les réponses
 
@@ -321,7 +321,7 @@ Pour tout effacer : supprimez le dossier `~/.local/share/libroubli/`.
 | `Profil introuvable. Lancez « libroubli init » pour le créer.` | Créez le profil (étape 3), ou vérifiez `--donnees` et `LIBROUBLI_DONNEES`. |
 | `Un profil existe déjà (...). Utilisez --force pour l'écraser.` | Modifiez `profil.json` à la main, ou relancez `libroubli init --force`. |
 | `Registre inutilisable (registre) : ...` | Lancez la commande depuis le dossier `libroubli`, ou indiquez `--registre`. |
-| `Profil invalide : champ pays_residence : pays non pris en charge en v0.1` | Votre pays n'est pas encore pris en charge (voir étape 1). |
+| `Profil invalide : champ pays_residence : pays non pris en charge` | Votre pays n'est pas encore pris en charge (voir étape 1). |
 | `Profil invalide : champ email_contact : doit figurer dans emails` | Ajoutez l'adresse de contact à la liste `emails`. |
 | `Aucune catégorie de courtiers n'est consentie : rien ne sera préparé.` | Ajoutez une catégorie à `consentement_categories` (étape 4). |
 | `Messagerie indisponible : ...` | Configurez une messagerie par défaut (étape 1). |

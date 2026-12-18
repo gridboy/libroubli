@@ -85,7 +85,7 @@ def _rendre(loi_id, langue, type_, volontaire, pays="FR", etat=None):
 @pytest.mark.parametrize("langue", ["en", "fr"])
 def test_rgpd_volontaire_invoque_le_rgpd_et_demande_un_retrait(langue):
     texte = _rendre("rgpd", langue, "demande", True)
-    for article in ("17", "21", "19", "12", "3.2"):
+    for article in ("17", "21", "19", "15", "12", "3.2"):
         assert article in texte
     assert COURTOISIE[langue] in texte
     assert COURTOISIE[langue] in _rendre("rgpd", langue, "relance", True)
