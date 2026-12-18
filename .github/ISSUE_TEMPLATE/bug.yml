@@ -1,0 +1,29 @@
+name: Bug de l'outil
+description: Une commande libroubli échoue ou se comporte mal.
+labels: [bug, outil]
+body:
+  - type: input
+    id: commande
+    attributes:
+      label: Commande lancée
+      placeholder: libroubli envoyer --confirmer
+    validations:
+      required: true
+  - type: textarea
+    id: resultat
+    attributes:
+      label: Ce qui s'est passé
+      description: Message affiché et code de sortie. Retirez votre nom, vos adresses et vos numéros.
+    validations:
+      required: true
+  - type: textarea
+    id: attendu
+    attributes:
+      label: Ce que vous attendiez
+    validations:
+      required: true
+  - type: input
+    id: environnement
+    attributes:
+      label: Version de Libroubli, de Python et système
+      placeholder: Libroubli 0.2.0, Python 3.13, macOS 15

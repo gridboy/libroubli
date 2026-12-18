@@ -1,0 +1,24 @@
+# Mises à jour hebdomadaires, groupées pour limiter le nombre de PR.
+version: 2
+updates:
+  - package-ecosystem: pip
+    directory: /outil
+    schedule:
+      interval: weekly
+    groups:
+      outil:
+        patterns: ["*"]
+  - package-ecosystem: pip
+    directory: /registre
+    schedule:
+      interval: weekly
+    groups:
+      registre:
+        patterns: ["*"]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ["*"]

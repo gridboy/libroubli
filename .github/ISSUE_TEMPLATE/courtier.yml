@@ -1,0 +1,36 @@
+name: Courtier à ajouter ou corriger
+description: Un courtier manque au registre, ou sa fiche est fausse (adresse qui rebondit, formulaire déplacé, site fermé).
+labels: [courtier]
+body:
+  - type: input
+    id: domaine
+    attributes:
+      label: Domaine du courtier
+      placeholder: exemple.com
+    validations:
+      required: true
+  - type: dropdown
+    id: type
+    attributes:
+      label: Que se passe-t-il ?
+      options:
+        - Courtier absent du registre
+        - Adresse email qui rebondit
+        - Formulaire déplacé ou cassé
+        - Site fermé
+        - Autre
+    validations:
+      required: true
+  - type: textarea
+    id: constat
+    attributes:
+      label: Ce que vous avez constaté
+      description: Message de rebond, page consultée, date. Masquez vos propres données.
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source officielle du nouveau contact
+      description: Page de confidentialité ou de retrait du courtier lui-même.
+      placeholder: https://exemple.com/privacy
