@@ -51,6 +51,12 @@ def test_email_contact():
         _profil(emails=["a@x.fr", "b@y.fr"], email_contact="c@z.fr")
 
 
+def test_citer_tous_emails_booleen():
+    assert _profil().citer_tous_emails is False
+    with pytest.raises(ProfilInvalide, match="citer_tous_emails"):
+        _profil(citer_tous_emails="oui")
+
+
 def test_emails_non_vides():
     with pytest.raises(ProfilInvalide, match="emails"):
         _profil(emails=[])

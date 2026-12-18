@@ -108,14 +108,15 @@ class Bilan:
 def traiter_lot(lettres: list[Lettre], stockage: Stockage, messagerie: Messagerie,
                 confirmer: Callable[[list[Ouverture]], set[int]], aujourdhui: date,
                 max_par_jour: int = 50, taille_lot: int = 10,
-                relance: bool = False, longueur_max: int | None = None) -> Bilan:
+                relance: bool = False, longueur_max: int | None = None,
+                acces: bool = False) -> Bilan:
     """Ouvre les brouillons par lots, puis n'enregistre que les lettres confirmées.
 
-    Hors relance, les lettres dont tous les courtiers ont déjà une demande sont
-    ignorées. Les lettres trop longues pour un lien sont ouvertes une à une."""
+    Hors relance et accès, les lettres dont tous les courtiers ont déjà une demande
+    sont ignorées. Les lettres trop longues pour un lien sont ouvertes une à une."""
     if longueur_max is None:
         longueur_max = longueur_max_mailto()
-    if not relance:
+    if not relance and not acces:
         lettres = [l for l in lettres
                    if not all(stockage.deja_demande(c) for c in l.courtier_ids)]
     marge = max(0, max_par_jour - stockage.envois_du_jour(aujourdhui))
@@ -125,7 +126,10 @@ def traiter_lot(lettres: list[Lettre], stockage: Stockage, messagerie: Messageri
     def valider(lot: list[Ouverture]) -> None:
         partis = {i for i in confirmer(lot) if 0 <= i < len(lot)}
         for i in sorted(partis):
-            stockage.enregistrer_envoi(lot[i].lettre, aujourdhui)
+            if acces:
+                stockage.enregistrer_acces(lot[i].lettre, aujourdhui)
+            else:
+                stockage.enregistrer_envoi(lot[i].lettre, aujourdhui)
         bilan.confirmees += len(partis)
         bilan.non_confirmees += len(lot) - len(partis)
 

@@ -1,0 +1,20 @@
+To the Privacy Team at {{ noms_courtiers }},
+
+{% if date_envoi %}On {{ date_envoi }}, I asked you to delete all personal information you hold about me. {% endif %}I am writing as the individual whose data is at issue to ask whether you still hold any personal information about me.
+
+If you do, please tell me which information you hold, where you obtained it, and to whom you sold, shared or licensed it. Please also tell me what information you keep on any suppression list used to honor my deletion request.
+
+To help you locate my records, my identifying information is below:
+
+{% include "_identite_en.txt.j2" %}
+
+I would appreciate a reply within {{ choix.delai_jours }} days.
+
+The information above is provided solely to process this request and must not be used for any other purpose.
+
+Reference: {{ ref }}
+
+Please reply to {{ profil.email_contact }}.
+
+Thank you,
+{{ profil.prenom }} {{ profil.nom }}

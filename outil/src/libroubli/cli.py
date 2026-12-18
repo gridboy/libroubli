@@ -45,7 +45,8 @@ def _parser() -> argparse.ArgumentParser:
     ap.add_argument("--courtier", metavar="ID")
     ap.add_argument("--categorie")
     for nom, aide in (("envoyer", "ouvre les brouillons dans votre messagerie"),
-                      ("relancer", "relance les demandes sans réponse")):
+                      ("relancer", "relance les demandes sans réponse"),
+                      ("verifier", "demande aux courtiers ce qu'ils détiennent encore")):
         s = sub.add_parser(nom, help=aide)
         s.add_argument("--confirmer", action="store_true",
                        help="ouvre vraiment les brouillons (sinon simulation)")
@@ -126,6 +127,19 @@ def _lettres(profil, registre, courtiers, **kw) -> list[Lettre]:
     return [rediger(profil, g, registre, **kw) for g in regrouper(courtiers)]
 
 
+def _lettres_de_suivi(profil, registre, courtiers, stockees, type_) -> list[Lettre]:
+    """Relances et demandes d'accès : une lettre par (adresse, date, référence), pour
+    que chaque lettre cite la demande d'origine de tous ses courtiers."""
+    groupes: dict[tuple, list] = {}
+    for g in regrouper(courtiers):
+        for c in g:
+            d = stockees[c.id]
+            groupes.setdefault((g[0].email.lower(), d["envoyee_le"], d["ref"]), []).append(c)
+    return [rediger(profil, g, registre, type_=type_,
+                    date_envoi=date.fromisoformat(envoyee_le), ref=ref)
+            for (_, envoyee_le, ref), g in groupes.items()]
+
+
 def _confirmer_interactif(lot: list[Ouverture]) -> set[int]:
     for i, o in enumerate(lot, 1):
         print(f"  {i}. {o.lettre.destinataire} — {o.lettre.objet}")
@@ -142,10 +156,14 @@ def _confirmer_interactif(lot: list[Ouverture]) -> set[int]:
     return retenus
 
 
-def _lancer_lot(args, profil, stockage, lettres, relance=False) -> int:
+def _lancer_lot(args, profil, stockage, lettres, relance=False, acces=False) -> int:
     if not lettres:
         print("Aucune lettre à envoyer.")
         return 0
+    autres = len(profil.emails) - 1
+    if autres and not profil.citer_tous_emails:
+        print(f"Les lettres citent seulement {profil.email_contact}, pas vos {autres} autre(s) "
+              "adresse(s). Mettez citer_tous_emails à true dans profil.json pour les citer.")
     if not args.confirmer:
         print(f"{len(lettres)} lettre(s) prévue(s) :")
         for lettre in lettres:
@@ -157,7 +175,7 @@ def _lancer_lot(args, profil, stockage, lettres, relance=False) -> int:
     print(f"{len(lettres)} lettre(s) prévue(s), {args.max} au plus aujourd'hui.")
     print(f"Envoyez depuis {profil.email_contact}")
     bilan = traiter_lot(lettres, stockage, MessagerieSysteme(), _confirmer_interactif,
-                        date.today(), max_par_jour=args.max, relance=relance)
+                        date.today(), max_par_jour=args.max, relance=relance, acces=acces)
     print(f"Bilan : {bilan.confirmees} confirmée(s), "
           f"{bilan.non_confirmees} non confirmée(s), {bilan.restantes} restante(s).")
     return 0
@@ -229,12 +247,27 @@ def _cmd_relancer(args, donnees: Path) -> int:
                 print(f"Conservé : {c.nom}")
             else:
                 courtiers.append(c)
-        lettres = [
-            rediger(profil, g, registre, type_="relance",
-                    date_envoi=date.fromisoformat(stockees[g[0].id]["envoyee_le"]),
-                    ref=stockees[g[0].id]["ref"])
-            for g in regrouper(courtiers)]
+        lettres = _lettres_de_suivi(profil, registre, courtiers, stockees, "relance")
         return _lancer_lot(args, profil, st, lettres, relance=True)
+
+
+def _cmd_verifier(args, donnees: Path) -> int:
+    """Demande d'accès (article 15 RGPD, right to know CCPA) aux courtiers qui ont
+    confirmé l'effacement ou laissé une relance sans réponse."""
+    registre, profil = _registre(args), _profil(donnees)
+    with Stockage(donnees / "libroubli.sqlite") as st:
+        stockees = {d["courtier_id"]: d for d in st.demandes()}
+        courtiers = []
+        for i in st.a_verifier(date.today()):
+            c = registre.courtiers.get(i)
+            if c is None or c.methode != "email":
+                print(f"Ignoré : {i} (absent du registre ou sans contact par email)")
+            elif est_conserve(c, profil.conserver_domaines):
+                print(f"Conservé : {c.nom}")
+            else:
+                courtiers.append(c)
+        lettres = _lettres_de_suivi(profil, registre, courtiers, stockees, "acces")
+        return _lancer_lot(args, profil, st, lettres, acces=True)
 
 
 def _base(donnees: Path) -> Path:
@@ -262,9 +295,9 @@ def _cmd_statut(args, donnees: Path) -> int:
     if not lignes:
         print("Aucune demande enregistrée.")
         return 0
-    entete = ("courtier", "loi", "statut", "envoyée le", "échéance")
+    entete = ("courtier", "loi", "statut", "envoyée le", "échéance", "accès demandé le")
     rows = [entete] + [(d["courtier_id"], d["loi_id"], d["statut"], d["envoyee_le"],
-                        d["echeance"]) for d in lignes]
+                        d["echeance"], d["acces_le"] or "") for d in lignes]
     largeurs = [max(len(r[i]) for r in rows) for i in range(len(entete))]
     for r in rows:
         print("  ".join(v.ljust(w) for v, w in zip(r, largeurs)).rstrip())
@@ -309,7 +342,7 @@ def _cmd_migrer(args, donnees: Path) -> int:
 
 
 _COMMANDES = {"init": _cmd_init, "apercu": _cmd_apercu, "envoyer": _cmd_envoyer,
-              "relancer": _cmd_relancer, "marquer": _cmd_marquer, "statut": _cmd_statut,
+              "relancer": _cmd_relancer, "verifier": _cmd_verifier, "marquer": _cmd_marquer, "statut": _cmd_statut,
               "migrer": _cmd_migrer}
 
 

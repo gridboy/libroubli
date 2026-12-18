@@ -1,0 +1,27 @@
+To the Data Protection Officer at {{ noms_courtiers }},
+
+{% if date_envoi %}On {{ date_envoi }}, I asked you to erase my personal data under Article 17 GDPR. {% endif %}Under Article 15 GDPR, I ask you to confirm whether you still process any personal data concerning me.
+
+If you do, please tell me:
+- which data you process and for what purposes;
+- where you obtained it (Article 15(1)(g));
+- the recipients you disclosed it to (Article 15(1)(c));
+- how long you plan to keep it;
+- the content of any suppression list on which you placed me to stop processing my data.
+{% if choix.retrait_volontaire %}
+To the extent you offer goods or services to, or monitor the behaviour of, individuals in the European Union, the GDPR applies to your processing of my data (Article 3.2).
+{% endif %}
+To help you locate my records, my identifying information is below:
+
+{% include "_identite_en.txt.j2" %}
+
+Under Article 12(3), you must respond within one month.{% if plainte %} Without a response within this deadline, I will file a complaint with {% if choix.autorite_id %}the competent data protection authority ({{ choix.autorite_id | upper }}){% else %}the data protection authority of my country of residence{% endif %}.{% endif %}
+
+The information above is provided solely to process this request and must not be used for any other purpose.
+
+Reference: {{ ref }}
+
+Please reply to {{ profil.email_contact }}.
+
+Sincerely,
+{{ profil.prenom }} {{ profil.nom }}

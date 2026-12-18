@@ -1,6 +1,6 @@
   Full name: {{ profil.prenom }} {{ profil.nom }}
   Email address(es):
-{% for e in profil.emails %}    - {{ e }}
+{% for e in (profil.emails if profil.citer_tous_emails | default(false) else [profil.email_contact]) %}    - {{ e }}
 {% endfor %}{% if 'alias' in identifiants_requis and profil.alias %}  Also known as: {{ profil.alias | join(', ') }}
 {% endif %}{% if 'telephone' in identifiants_requis and profil.telephones %}  Phone number(s): {{ profil.telephones | join(', ') }}
 {% endif %}{% if 'adresse' in identifiants_requis and profil.adresses %}  Address(es):

@@ -1,0 +1,26 @@
+To the Privacy Officer at {{ noms_courtiers }},
+
+I am a California resident submitting a request to know under the California Consumer Privacy Act (CCPA/CPRA), on my own behalf. {% if date_envoi %}On {{ date_envoi }}, I asked you to delete my personal information under Cal. Civ. Code § {{ loi.articles[0] }}. {% endif %}I now ask you to confirm whether you still hold any personal information about me.
+
+If you do, please disclose, pursuant to § 1798.110 and § 1798.115:
+- the specific pieces and categories of personal information you hold;
+- the sources from which you collected it;
+- the business or commercial purpose for collecting, selling or sharing it;
+- the categories of third parties to whom you sold, shared or disclosed it.
+
+Please also tell me what information you keep on any suppression list used to honor my deletion or opt-out request.
+
+To help you locate my records, my identifying information is below:
+
+{% include "_identite_en.txt.j2" %}
+
+Under § {{ loi.articles[2] }}, you must respond within {{ loi.delai_jours }} days. Do not require me to create an account to exercise this right.
+
+The information above is provided solely to process this request and must not be used for any other purpose.
+
+Reference: {{ ref }}
+
+Please reply to {{ profil.email_contact }}.
+
+Thank you,
+{{ profil.prenom }} {{ profil.nom }}

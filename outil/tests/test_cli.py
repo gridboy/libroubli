@@ -374,20 +374,19 @@ def test_relancer_cite_la_reference_d_origine(registre_test, donnees, monkeypatc
     assert demandes(donnees)[0]["ref"] == "abc"
 
 
-def test_relancer_groupe_utilise_la_reference_du_premier(registre_test, donnees, monkeypatch):
+def test_relancer_groupe_meme_reference_une_seule_lettre(registre_test, donnees, monkeypatch):
     ecrire_profil(donnees)
     with Stockage(donnees / "libroubli.sqlite") as st:
-        for cid, ref in (("us-reseau-a", "premier"), ("us-reseau-b", "second")):
+        for cid in ("us-reseau-a", "us-reseau-b"):
             st._cx.execute(
                 "INSERT INTO demandes (courtier_id, loi_id, statut, envoyee_le, echeance,"
-                " ref, maj_le) VALUES (?,'rgpd','envoyee','2026-10-01','2026-10-31',?,"
-                "'2026-10-01')", (cid, ref))
+                " ref, maj_le) VALUES (?,'rgpd','envoyee','2026-10-01','2026-10-31','commune',"
+                "'2026-10-01')", (cid,))
         st._cx.commit()
     monkeypatch.setattr(builtins, "input", lambda invite="": "t")
     assert lancer(registre_test, donnees, "relancer", "--confirmer") == 0
     objets = _objets(FausseMessagerie.instances[-1])
-    assert len(objets) == 1 and objets[0].endswith("[ref premier]")
-    assert {d["ref"] for d in demandes(donnees)} == {"premier", "second"}
+    assert len(objets) == 1 and objets[0].endswith("[ref commune]")
 
 
 def test_categorie_non_consentie_aucune_lettre(registre_test, donnees, capsys, monkeypatch):
@@ -396,3 +395,89 @@ def test_categorie_non_consentie_aucune_lettre(registre_test, donnees, capsys, m
     assert lancer(registre_test, donnees, "envoyer", "--confirmer") == 0
     assert all(not m.ouverts for m in FausseMessagerie.instances)
     assert not (donnees / "libroubli.sqlite").exists() or demandes(donnees) == []
+
+
+def _demande_confirmee(donnees, courtier="fr-exemple"):
+    with Stockage(donnees / "libroubli.sqlite") as st:
+        st._cx.execute(
+            "INSERT INTO demandes (courtier_id, loi_id, statut, envoyee_le, echeance,"
+            " ref, maj_le) VALUES (?,'rgpd','confirmee','2026-10-01','2026-10-31','abc',"
+            "'2026-10-20')", (courtier,))
+        st._cx.commit()
+
+
+def test_verifier_simulation_puis_confirmer(registre_test, donnees, capsys, monkeypatch):
+    ecrire_profil(donnees)
+    _demande_confirmee(donnees)
+    assert lancer(registre_test, donnees, "verifier") == 0
+    sortie = capsys.readouterr().out
+    assert "Simulation" in sortie and "article 15" in sortie
+    monkeypatch.setattr(builtins, "input", lambda invite="": "t")
+    assert lancer(registre_test, donnees, "verifier", "--confirmer") == 0
+    objet = _objets(FausseMessagerie.instances[-1])[0]
+    assert objet.startswith("Demande d'accès") and objet.endswith("[ref abc]")
+    d = demandes(donnees)[0]
+    assert d["acces_le"] and d["statut"] == "confirmee"
+    capsys.readouterr()
+    assert lancer(registre_test, donnees, "verifier") == 0
+    assert "Aucune lettre" in capsys.readouterr().out
+
+
+def test_verifier_ignore_demande_en_cours(registre_test, donnees, capsys):
+    ecrire_profil(donnees)
+    _demande_en_retard(donnees)
+    assert lancer(registre_test, donnees, "verifier") == 0
+    assert "Aucune lettre" in capsys.readouterr().out
+
+
+def test_statut_affiche_date_acces(registre_test, donnees, capsys, monkeypatch):
+    ecrire_profil(donnees)
+    _demande_confirmee(donnees)
+    monkeypatch.setattr(builtins, "input", lambda invite="": "t")
+    lancer(registre_test, donnees, "verifier", "--confirmer")
+    capsys.readouterr()
+    lancer(registre_test, donnees, "statut")
+    assert "accès demandé le" in capsys.readouterr().out
+
+
+def test_verifier_separe_les_demandes_du_groupe(registre_test, donnees, monkeypatch):
+    ecrire_profil(donnees)
+    with Stockage(donnees / "libroubli.sqlite") as st:
+        for cid, jour, ref in (("us-reseau-a", "2026-10-01", "aaa"),
+                               ("us-reseau-b", "2026-10-05", "bbb")):
+            st._cx.execute(
+                "INSERT INTO demandes (courtier_id, loi_id, statut, envoyee_le, echeance,"
+                " ref, maj_le) VALUES (?,'rgpd','confirmee',?,'2026-10-31',?,'2026-10-20')",
+                (cid, jour, ref))
+        st._cx.commit()
+    monkeypatch.setattr(builtins, "input", lambda invite="": "t")
+    assert lancer(registre_test, donnees, "verifier", "--confirmer") == 0
+    objets = _objets(FausseMessagerie.instances[-1])
+    assert sorted(o[-9:] for o in objets) == ["[ref aaa]", "[ref bbb]"]
+    assert all(d["acces_le"] for d in demandes(donnees))
+
+
+def test_relancer_separe_les_demandes_du_groupe(registre_test, donnees, monkeypatch):
+    ecrire_profil(donnees)
+    with Stockage(donnees / "libroubli.sqlite") as st:
+        for cid, jour, ref in (("us-reseau-a", "2026-10-01", "aaa"),
+                               ("us-reseau-b", "2026-10-05", "bbb")):
+            st._cx.execute(
+                "INSERT INTO demandes (courtier_id, loi_id, statut, envoyee_le, echeance,"
+                " ref, maj_le) VALUES (?,'rgpd','envoyee',?,'2026-10-31',?,?)",
+                (cid, jour, ref, jour))
+        st._cx.commit()
+    monkeypatch.setattr(builtins, "input", lambda invite="": "t")
+    assert lancer(registre_test, donnees, "relancer", "--confirmer") == 0
+    objets = _objets(FausseMessagerie.instances[-1])
+    assert sorted(o[-9:] for o in objets) == ["[ref aaa]", "[ref bbb]"]
+
+
+def test_avertit_si_adresses_non_citees(registre_test, donnees, capsys):
+    ecrire_profil(donnees, emails=["ada@moi.example", "ada@autre.example"])
+    lancer(registre_test, donnees, "envoyer")
+    assert "citer_tous_emails" in capsys.readouterr().out
+    ecrire_profil(donnees, emails=["ada@moi.example", "ada@autre.example"],
+                  citer_tous_emails=True)
+    lancer(registre_test, donnees, "envoyer")
+    assert "citer_tous_emails" not in capsys.readouterr().out

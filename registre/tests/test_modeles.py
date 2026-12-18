@@ -18,8 +18,8 @@ def _contexte(loi_id, langue, requis, volontaire, etat):
     loi = yaml.safe_load((REGISTRE / "lois" / f"{loi_id}.yaml").read_text(encoding="utf-8"))
     courtier = NS(nom="Courtier Exemple")
     return {
-        "profil": NS(email_contact="elodie@example.org", 
-            prenom="Élodie", nom="O'Brien", emails=["elodie@example.org"],
+        "profil": NS(email_contact="elodie@example.org", citer_tous_emails=False,
+            prenom="Élodie", nom="O'Brien", emails=["elodie@example.org", "elo@perso.example"],
             alias=["Elo O'Brien"], telephones=["+33 6 12 34 56 78"],
             adresses=["1 rue de l'Église, 75001 Paris"], ville="Paris",
             pays_residence="FR", etat_residence=etat,
@@ -39,7 +39,7 @@ def _contexte(loi_id, langue, requis, volontaire, etat):
 
 
 def test_modeles_decouverts():
-    assert len(CAS) == 8
+    assert len(CAS) == 12
 
 
 @pytest.mark.parametrize("loi_id,langue,type_", CAS)
@@ -103,3 +103,14 @@ def test_volontaire_resident_us_sans_etat_ne_pretend_rien_sur_la_residence():
     texte = _rendre("volontaire", "en", "demande", True, pays="US")
     assert "outside the United States" not in texte
     assert "I invoke" not in texte
+
+
+@pytest.mark.parametrize("loi_id,langue,type_", CAS)
+@pytest.mark.parametrize("tous", [False, True])
+def test_bloc_identite_ne_cite_que_l_adresse_de_contact_par_defaut(loi_id, langue, type_, tous):
+    env = Environment(loader=FileSystemLoader(MODELES), undefined=StrictUndefined)
+    ctx = _contexte(loi_id, langue, [], False, None)
+    ctx["profil"].citer_tous_emails = tous
+    texte = env.get_template(f"{loi_id}/{langue}/{type_}.txt.j2").render(**ctx)
+    assert "elodie@example.org" in texte
+    assert ("elo@perso.example" in texte) == tous

@@ -26,11 +26,18 @@ _DEMANDES = {
     ("volontaire", "en"): _VOLONTAIRE_EN,
 }
 _PREFIXE_RELANCE = {"fr": "RELANCE : ", "en": "REMINDER: "}
+_ACCES = {
+    ("rgpd", "fr"): "Demande d'accès aux données personnelles (article 15 RGPD)",
+    ("rgpd", "en"): "GDPR Article 15 access request",
+    ("ccpa", "en"): "CCPA request to know",
+    ("volontaire", "en"): "Request for information about my personal data",
+}
 
 OBJETS: dict[tuple[str, str, str], str] = {}
 for (_loi, _langue), _objet in _DEMANDES.items():
     OBJETS[(_loi, _langue, "demande")] = _objet
     OBJETS[(_loi, _langue, "relance")] = _PREFIXE_RELANCE[_langue] + _objet
+    OBJETS[(_loi, _langue, "acces")] = _ACCES[(_loi, _langue)]
 
 
 @dataclass(frozen=True)
@@ -54,7 +61,7 @@ def regrouper(courtiers: Iterable[Courtier]) -> list[list[Courtier]]:
 
 
 def rediger(profil: Profil, groupe: list[Courtier], registre: Registre,
-            type_: Literal["demande", "relance"] = "demande",
+            type_: Literal["demande", "relance", "acces"] = "demande",
             date_envoi: date | None = None, ref: str | None = None) -> Lettre:
     if not groupe:
         raise ValueError("groupe de courtiers vide")

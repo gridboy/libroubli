@@ -22,7 +22,8 @@ CREATE TABLE IF NOT EXISTS demandes (
     echeance TEXT NOT NULL,
     relancee_le TEXT,
     ref TEXT,
-    maj_le TEXT NOT NULL
+    maj_le TEXT NOT NULL,
+    acces_le TEXT
 );
 CREATE TABLE IF NOT EXISTS envois (
     id INTEGER PRIMARY KEY,
@@ -41,6 +42,9 @@ class Stockage:
         self._cx.row_factory = sqlite3.Row
         with self._cx:
             self._cx.executescript(_SCHEMA)
+            colonnes = {r[1] for r in self._cx.execute("PRAGMA table_info(demandes)")}
+            if "acces_le" not in colonnes:  # base créée avant l'ajout de cette colonne
+                self._cx.execute("ALTER TABLE demandes ADD COLUMN acces_le TEXT")
 
     def fermer(self) -> None:
         self._cx.close()
@@ -72,6 +76,18 @@ class Stockage:
                         " relancee_le=?, ref=COALESCE(ref, ?), maj_le=? WHERE courtier_id=?",
                         (lettre.choix.loi_id, echeance, j, lettre.ref, j, cid))
 
+    def enregistrer_acces(self, lettre: Lettre, jour: date) -> None:
+        """Note la demande d'accès envoyée ; elle compte dans le plafond du jour."""
+        j = jour.isoformat()
+        h = hashlib.sha256(lettre.destinataire.strip().lower().encode()).hexdigest()
+        with self._cx:
+            self._cx.execute(
+                "INSERT INTO envois (jour, destinataire_hash) VALUES (?, ?)", (j, h))
+            for cid in dict.fromkeys(lettre.courtier_ids):
+                self._cx.execute(
+                    "UPDATE demandes SET acces_le = ?, maj_le = ? WHERE courtier_id = ?",
+                    (j, j, cid))
+
     def importer_demande(self, courtier_id: str, loi_id: str, statut: str, envoyee_le: date,
                          echeance: date, relancee_le: date | None = None) -> None:
         """Ajoute une demande historique (migration). Une demande existante reste intacte."""
@@ -101,6 +117,15 @@ class Stockage:
             " ORDER BY id", (aujourdhui.isoformat(),))
         return [r[0] for r in lignes]
 
+    def a_verifier(self, aujourdhui: date) -> list[str]:
+        """Demandes sans demande d'accès : effacement confirmé, ou relance restée
+        sans réponse après son échéance."""
+        lignes = self._cx.execute(
+            "SELECT courtier_id FROM demandes WHERE acces_le IS NULL AND"
+            " (statut = 'confirmee' OR (statut = 'relancee' AND echeance < ?))"
+            " ORDER BY id", (aujourdhui.isoformat(),))
+        return [r[0] for r in lignes]
+
     def changer_statut(self, courtier_id: str, statut: str) -> None:
         if statut not in STATUTS:
             raise ValueError(f"statut inconnu : {statut!r} (attendu : {', '.join(STATUTS)})")
@@ -114,5 +139,5 @@ class Stockage:
     def demandes(self) -> list[dict]:
         lignes = self._cx.execute(
             "SELECT courtier_id, loi_id, statut, envoyee_le, echeance, relancee_le,"
-            " ref, maj_le FROM demandes ORDER BY id")
+            " ref, maj_le, acces_le FROM demandes ORDER BY id")
         return [dict(r) for r in lignes]

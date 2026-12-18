@@ -41,7 +41,8 @@ Libroubli est un commun numérique : le code, le registre des courtiers et les m
 - **Une seule lettre par adresse.** Beaucoup de sites appartiennent au même groupe. Libroubli réunit par exemple les 50 sites d'arrests.org en une seule demande.
 - **Vos sites à conserver restent intacts.** LinkedIn, GitHub, Wikipédia et les registres d'entreprises que vous désignez ne reçoivent jamais de demande.
 - **Le suivi des délais.** Chaque demande porte une référence unique et une échéance : un mois pour le RGPD, 45 jours pour le CCPA. Libroubli prépare la relance quand le délai expire.
-- **Plusieurs adresses email.** Déclarez toutes vos adresses pour que le courtier retrouve chacune de vos fiches. Une seule sert à envoyer et à recevoir les réponses.
+- **Le minimum de données.** Une lettre cite votre nom et votre adresse de contact. Elle ajoute votre adresse postale ou votre téléphone seulement si le courtier les exige pour vous retrouver. Un courtier qui ne vous connaissait pas n'apprend donc ni vos autres adresses email ni votre domicile.
+- **La vérification de l'effacement.** Quand un courtier confirme l'effacement, ou ne répond pas à la relance, Libroubli prépare une demande d'accès (article 15 du RGPD, « right to know » du CCPA). Le courtier doit alors dire s'il détient encore des données sur vous, d'où elles viennent et à qui il les a transmises.
 
 Exemple de lettre, pour une résidente française qui écrit à un courtier américain :
 
@@ -153,6 +154,14 @@ libroubli relancer --confirmer
 
 Le délai légal passé, la relance reprend la référence de la demande d'origine et rappelle vos droits.
 
+**7. Vérifiez l'effacement.**
+
+```
+libroubli verifier --confirmer
+```
+
+Libroubli écrit aux courtiers qui ont confirmé l'effacement ou laissé la relance sans réponse. La lettre leur demande ce qu'ils détiennent encore sur vous.
+
 ## Vous gardez la main
 
 - **Rien ne part sans vous.** Libroubli ouvre des brouillons. Vous les envoyez vous-même, depuis votre adresse.
@@ -173,7 +182,7 @@ Le délai légal passé, la relance reprend la référence de la demande d'origi
 - **Les formulaires.** 180 courtiers n'acceptent qu'un formulaire web. `libroubli apercu` vous donne l'adresse du formulaire et le texte à coller.
 - **Les captchas et les vérifications d'identité.** Certains courtiers les exigent. Vous les traitez vous-même.
 - **La lecture des réponses.** Vous indiquez le résultat avec `libroubli marquer`.
-- **La détection.** Libroubli ne cherche pas encore où vos données apparaissent. Il écrit aux courtiers des catégories que vous avez acceptées.
+- **La détection.** Libroubli ne cherche pas encore où vos données apparaissent. Il écrit aux courtiers des catégories que vous avez acceptées, y compris à ceux qui ne vous connaissent pas. Chaque lettre leur apprend votre nom et votre adresse de contact : utilisez une adresse réservée à ces demandes.
 - **Les sites de fuites et les forums de piratage.** Ces sites ignorent les demandes légales, et Libroubli ne les traite pas.
 
 ## Le registre des courtiers
@@ -198,7 +207,8 @@ D'autres outils peuvent réutiliser ce registre librement.
 | `libroubli apercu [--courtier ID] [--categorie C]` | Affiche les lettres sans rien envoyer. |
 | `libroubli envoyer [--confirmer] [--max N] [--categorie C]` | Simule l'envoi, ou ouvre les brouillons avec `--confirmer`. |
 | `libroubli relancer [--confirmer] [--max N]` | Prépare les relances des demandes en retard. |
-| `libroubli statut` | Liste vos demandes, leur statut et leur échéance. |
+| `libroubli verifier [--confirmer] [--max N]` | Prépare les demandes d'accès qui vérifient l'effacement. |
+| `libroubli statut` | Liste vos demandes, leur statut, leur échéance et la date de la demande d'accès. |
 | `libroubli marquer ID STATUT` | Change un statut : `envoyee`, `relancee`, `confirmee`, `refusee`, `action_requise`. |
 | `libroubli migrer --depuis DIR --pays XX [--etat XX]` | Reprend le profil et l'historique du prototype. |
 
@@ -216,7 +226,7 @@ La migration n'accepte aucune catégorie à votre place. Ajoutez celles de votre
 ## Feuille de route
 
 - **v0.1 (actuelle)** : registre, lettres RGPD, CCPA et volontaires, envoi par votre messagerie, relances, suivi.
-- **v0.2** : lecture et classement des réponses, vérification de l'effacement, préparation des plaintes auprès de l'autorité.
+- **v0.2** : demande d'accès après effacement (disponible), lecture et classement des réponses, préparation des plaintes auprès de l'autorité.
 - **v0.3** : détection de vos données en ligne, score d'exposition, envoi planifié.
 - **v1.0** : interface web locale et guide d'installation pour les personnes qui n'utilisent pas le terminal.
 

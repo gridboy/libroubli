@@ -96,10 +96,18 @@ def test_pas_de_ligne_vide_identite(registre):
 def test_plusieurs_emails_et_contact(registre):
     p = _profil(emails=["a@x.fr", "b@y.fr"], email_contact="b@y.fr")
     fr = rediger(p, _groupe(registre, "fr-exemple"), registre)
-    assert "a@x.fr" in fr.corps and "b@y.fr" in fr.corps
+    assert "a@x.fr" not in fr.corps
     assert "Merci de répondre à b@y.fr" in fr.corps
     en = rediger(p, _groupe(registre, "us-exemple"), registre)
+    assert "a@x.fr" not in en.corps
     assert "Please reply to b@y.fr" in en.corps
+
+
+def test_citer_tous_emails(registre):
+    p = _profil(emails=["a@x.fr", "b@y.fr"], email_contact="b@y.fr", citer_tous_emails=True)
+    for cid in ("fr-exemple", "us-exemple"):
+        corps = rediger(p, _groupe(registre, cid), registre).corps
+        assert "a@x.fr" in corps and "b@y.fr" in corps
 
 
 def test_minimum_de_donnees(registre):
@@ -227,3 +235,18 @@ def test_modele_rendu_en_bac_a_sable(registre, registre_test):
     groupe = [registre.courtiers["fr-exemple"]]
     with pytest.raises(SecurityError):
         rediger(profil, groupe, registre)
+
+
+def test_acces_rgpd_fr(registre):
+    lettre = rediger(_profil(), _groupe(registre, "fr-exemple"), registre,
+                     type_="acces", date_envoi=date(2026, 10, 1), ref="abc")
+    assert "article 15" in lettre.corps and "01/10/2026" in lettre.corps
+    assert "Référence : abc" in lettre.corps
+    assert lettre.objet == "Demande d'accès aux données personnelles (article 15 RGPD) [ref abc]"
+
+
+def test_acces_volontaire_n_invoque_aucun_droit(registre):
+    p = _profil(pays_residence="US", etat_residence="TX")
+    lettre = rediger(p, _groupe(registre, "us-exemple"), registre, type_="acces")
+    assert lettre.choix.loi_id == "volontaire"
+    assert "Article" not in lettre.corps and "§" not in lettre.corps

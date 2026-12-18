@@ -160,3 +160,41 @@ def test_relance_renseigne_une_reference_absente(st):
     assert par_id(st)["a"]["ref"] is None
     st.enregistrer_envoi(lettre(ids=("a",), ref="NOUVELLE"), date(2027, 2, 1))
     assert par_id(st)["a"]["ref"] == "NOUVELLE"
+
+
+def test_a_verifier_confirmee_ou_relance_expiree(st):
+    st.enregistrer_envoi(lettre(ids=("a",)), J0)
+    st.enregistrer_envoi(lettre(ids=("b",), dest="b@y.fr"), J0)
+    st.enregistrer_envoi(lettre(ids=("c",), dest="c@y.fr"), J0)
+    st.changer_statut("a", "confirmee")
+    st.enregistrer_envoi(lettre(ids=("b",), dest="b@y.fr"), date(2027, 1, 20))  # relance
+    assert st.a_verifier(date(2027, 1, 20)) == ["a"]
+    assert st.a_verifier(date(2027, 3, 1)) == ["a", "b"]
+
+
+def test_enregistrer_acces(st):
+    st.enregistrer_envoi(lettre(), J0)
+    st.changer_statut("a", "confirmee")
+    st.changer_statut("b", "confirmee")
+    st.enregistrer_acces(lettre(), date(2027, 2, 1))
+    d = par_id(st)
+    assert d["a"]["acces_le"] == "2027-02-01" and d["a"]["statut"] == "confirmee"
+    assert st.a_verifier(date(2027, 2, 2)) == []
+    assert st.envois_du_jour(date(2027, 2, 1)) == 1
+
+
+def test_base_ancienne_recoit_la_colonne_acces(tmp_path):
+    import sqlite3
+    chemin = tmp_path / "ancienne.db"
+    cx = sqlite3.connect(chemin)
+    cx.executescript("""
+        CREATE TABLE demandes (id INTEGER PRIMARY KEY, courtier_id TEXT NOT NULL UNIQUE,
+            loi_id TEXT NOT NULL, statut TEXT NOT NULL, envoyee_le TEXT NOT NULL,
+            echeance TEXT NOT NULL, relancee_le TEXT, ref TEXT, maj_le TEXT NOT NULL);
+        INSERT INTO demandes (courtier_id, loi_id, statut, envoyee_le, echeance, maj_le)
+            VALUES ('a', 'rgpd', 'confirmee', '2026-12-15', '2027-01-14', '2026-12-20');
+    """)
+    cx.close()
+    with Stockage(chemin) as s:
+        assert s.demandes()[0]["acces_le"] is None
+        assert s.a_verifier(J0) == ["a"]

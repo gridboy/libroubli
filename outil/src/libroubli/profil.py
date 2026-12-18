@@ -48,6 +48,9 @@ class Profil:
     conserver_domaines: list[str] = field(default_factory=list)
     consentement_categories: list[str] = field(default_factory=list)
     email_contact: str = ""
+    # Faux : les lettres ne citent que email_contact, pour ne pas révéler
+    # les autres adresses à un courtier qui ne les connaît peut-être pas.
+    citer_tous_emails: bool = False
 
     def __post_init__(self) -> None:
         for nom in _CHAMPS_LISTES:
@@ -60,6 +63,8 @@ class Profil:
             self.pays_residence = self.pays_residence.strip().upper()
         if isinstance(self.etat_residence, str):
             self.etat_residence = self.etat_residence.strip().upper()
+        if not isinstance(self.citer_tous_emails, bool):
+            raise ProfilInvalide("champ citer_tous_emails : true ou false attendu")
         if not self.emails:
             raise ProfilInvalide("champ emails : au moins une adresse requise")
         if self.pays_residence not in PAYS_PRIS_EN_CHARGE:

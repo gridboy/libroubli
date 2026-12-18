@@ -15,8 +15,9 @@ Les exemples utilisent une personne fictive, Élodie Exemple, qui habite en Fran
 7. [Traiter les courtiers à formulaire](#7-traiter-les-courtiers-à-formulaire)
 8. [Suivre les réponses](#8-suivre-les-réponses)
 9. [Relancer les courtiers silencieux](#9-relancer-les-courtiers-silencieux)
-10. [Vos données sur votre disque](#10-vos-données-sur-votre-disque)
-11. [En cas de problème](#11-en-cas-de-problème)
+10. [Vérifier l'effacement](#10-vérifier-leffacement)
+11. [Vos données sur votre disque](#11-vos-données-sur-votre-disque)
+12. [En cas de problème](#12-en-cas-de-problème)
 
 ## 1. Avant de commencer
 
@@ -71,7 +72,7 @@ Libroubli vous pose sept questions.
 | Question | Ce qu'il faut répondre |
 |---|---|
 | `Prénom :` et `Nom :` | Votre état civil, tel qu'un courtier peut l'avoir enregistré. |
-| `Adresses email (séparées par des virgules) :` | **Toutes** vos adresses, y compris les anciennes et celles du travail. Le courtier retrouve vos fiches grâce à elles. |
+| `Adresses email (séparées par des virgules) :` | Vos adresses, y compris les anciennes et celles du travail. Les lettres ne les citent pas toutes : voir l'étape 4. |
 | `Adresse de contact [...] :` | L'adresse depuis laquelle vous enverrez les lettres et où le courtier répondra. Appuyez sur Entrée pour garder la première adresse. Elle doit figurer dans la liste précédente. |
 | `Pays de résidence (code ISO, ex. FR) :` | Le code à deux lettres de votre pays : `FR`, `BE`, `CH`, `GB`, `US`… Ce code décide de la loi citée dans les lettres. |
 | `État (2 lettres) :` | Seulement si vous avez répondu `US` : votre État, par exemple `CA` pour la Californie. |
@@ -108,7 +109,8 @@ Pour recommencer depuis le début : `libroubli init --force`. Cette commande éc
   "ville": "Lyon",
   "conserver_domaines": ["monentreprise.fr"],
   "consentement_categories": ["people_search"],
-  "email_contact": "elodie@example.org"
+  "email_contact": "elodie@example.org",
+  "citer_tous_emails": false
 }
 ```
 
@@ -120,8 +122,14 @@ Pour recommencer depuis le début : `libroubli init --force`. Cette commande éc
 | `ville` | Votre ville actuelle. |
 | `conserver_domaines` | Les sites qui ne doivent **jamais** recevoir de demande. |
 | `consentement_categories` | Les catégories acceptées à la question précédente. Ajoutez ou retirez-en ici. |
+| `citer_tous_emails` | `false` par défaut : les lettres ne citent que `email_contact`. Mettez `true` pour citer toutes vos adresses. |
 
-Une lettre ne contient votre téléphone, votre adresse, votre ville ou vos alias que si le courtier les exige pour vous identifier. Les autres lettres s'en tiennent au nom et aux adresses email.
+Une lettre ne contient votre téléphone, votre adresse, votre ville ou vos alias que si le courtier les exige pour vous identifier. Les autres lettres s'en tiennent à votre nom et à votre adresse de contact.
+
+**Ce que chaque lettre révèle.** Libroubli ne sait pas encore quels courtiers détiennent vos données. Il écrit donc aussi à des courtiers qui ne vous connaissent pas, et chaque lettre leur apprend votre nom et votre adresse de contact. Le RGPD leur interdit d'utiliser ces informations à une autre fin que votre demande, et la lettre le rappelle. Pour limiter le risque :
+
+- créez une adresse email réservée à ces demandes et choisissez-la comme adresse de contact ;
+- laissez `citer_tous_emails` à `false`. Passez-le à `true` seulement si un courtier ne retrouve pas une fiche liée à une autre adresse : il découvrira alors toutes vos adresses.
 
 **Les sites à conserver.** Libroubli n'écrit jamais à LinkedIn, GitHub, Wikipédia, Wikidata, Google et YouTube. Ajoutez dans `conserver_domaines` les autres sites où vous tenez à rester visible : le site de votre entreprise, un annuaire professionnel, votre ordre professionnel. Écrivez le domaine seul, par exemple `societe.com` : Libroubli retire de lui-même `https://`, `www.` et le chemin.
 
@@ -246,7 +254,26 @@ Libroubli relance une seule fois : la demande passe au statut `relancee`. Pour u
 
 Lancez `libroubli relancer` une fois par semaine : la commande ne fait rien tant qu'aucune échéance n'est dépassée.
 
-## 10. Vos données sur votre disque
+## 10. Vérifier l'effacement
+
+Un courtier peut confirmer l'effacement et garder une copie, ou ne jamais répondre. La demande d'accès l'oblige à dire ce qu'il détient encore :
+
+```
+libroubli verifier            # simulation
+libroubli verifier --confirmer
+```
+
+La commande écrit aux courtiers dont la demande a le statut `confirmee`, ou le statut `relancee` avec une échéance passée. Elle n'écrit qu'une fois à chaque courtier. La lettre reprend la référence et la date de la première demande, et invoque :
+
+- l'article 15 du RGPD : le courtier dit s'il traite encore vos données, lesquelles, d'où elles viennent, à qui il les a transmises et combien de temps il les garde ;
+- les sections 1798.110 et 1798.115 du Code civil de Californie pour une demande CCPA ;
+- une simple demande d'information pour une demande volontaire.
+
+La lettre demande aussi le contenu de la liste d'opposition. Un courtier qui a effacé votre fiche garde souvent votre nom ou votre email sur une liste, pour ne pas vous réinscrire.
+
+Elle cite les mêmes données que la demande d'effacement, rien de plus. `libroubli statut` affiche la date de la demande d'accès dans la dernière colonne. Le déroulé reste celui de l'étape 6 : brouillons par lots, confirmation, plafond quotidien.
+
+## 11. Vos données sur votre disque
 
 Libroubli range tout dans `~/.local/share/libroubli/`, sur toutes les plateformes :
 
@@ -261,7 +288,7 @@ Pour utiliser un autre dossier, par exemple sur une clé chiffrée : `--donnees 
 
 Pour tout effacer : supprimez le dossier `~/.local/share/libroubli/`.
 
-## 11. En cas de problème
+## 12. En cas de problème
 
 | Message | Solution |
 |---|---|

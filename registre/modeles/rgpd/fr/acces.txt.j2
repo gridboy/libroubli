@@ -1,0 +1,27 @@
+Madame, Monsieur,
+
+{% if date_envoi %}Le {{ date_envoi }}, je vous ai demandé d'effacer mes données personnelles au titre de l'article 17 du RGPD. {% endif %}En application de l'article 15 du RGPD, je vous demande de me confirmer si vous traitez encore des données personnelles me concernant.
+
+Si vous en traitez encore, indiquez-moi :
+- les données concernées et les finalités du traitement ;
+- leur source (article 15.1 g) ;
+- les destinataires à qui vous les avez communiquées (article 15.1 c) ;
+- la durée de conservation prévue ;
+- le contenu de toute liste d'opposition où vous m'avez inscrit(e) pour ne plus traiter mes données.
+
+{% if choix.retrait_volontaire %}Dans la mesure où vous proposez des biens ou services à des personnes situées dans l'Union européenne ou suivez leur comportement, le RGPD s'applique à votre traitement de mes données (article 3.2).
+
+{% endif %}Éléments permettant de m'identifier dans vos fichiers :
+{% include "_identite_fr.txt.j2" %}
+
+Vous disposez d'un mois à compter de la réception de cette demande pour y répondre (article 12.3 du RGPD).{% if plainte %} Sans réponse dans ce délai, je saisirai {% if choix.autorite_id %}l'autorité de protection des données compétente ({{ choix.autorite_id | upper }}){% else %}l'autorité de protection des données de mon pays de résidence{% endif %}.{% endif %}
+
+Les informations ci-dessus vous sont transmises dans le seul but de traiter cette demande et ne doivent servir à aucune autre fin.
+
+Référence : {{ ref }}
+
+Merci de répondre à {{ profil.email_contact }}.
+
+Je vous prie d'agréer, Madame, Monsieur, mes salutations distinguées.
+
+{{ profil.prenom }} {{ profil.nom }}
