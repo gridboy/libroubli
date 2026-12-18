@@ -1,0 +1,12 @@
+id: hunter
+nom: Hunter
+domaines: [hunter.io]
+pays: US
+categorie: b2b_contacts
+methode: email
+email: privacy@hunter.io
+formulaire_url: https://hunter.io/claim
+source_url: https://hunter.io/privacy-policy
+verifie_le: "2026-12-18"
+vise_ue: true
+notes: "Responsable : Hunter Web Services, Inc. Sa politique cite le RGPD."

@@ -1,0 +1,12 @@
+id: ogury
+nom: Ogury
+domaines: [ogury.com, ogury.co]
+pays: GB
+categorie: marketing
+methode: email
+email: dpo@ogury.co
+formulaire_url: https://ogury.com/user-choice-portal/
+source_url: https://privacy.ogury.com/
+verifie_le: "2026-12-18"
+vise_ue: true
+notes: "Responsable : Ogury Limited. Identifie surtout les personnes par cookie ou identifiant publicitaire : une demande par nom et email peut rester sans effet."

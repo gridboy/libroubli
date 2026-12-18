@@ -1,0 +1,11 @@
+id: snov
+nom: Snov.io
+domaines: [snov.io]
+pays: US
+categorie: b2b_contacts
+methode: email
+email: snovio_dpo@snov.io
+source_url: https://www.snov.io/privacy-policy
+verifie_le: "2026-12-18"
+vise_ue: true
+notes: "Responsable : Snovio Inc. Représentant dans l'UE : representative@privacity.de."

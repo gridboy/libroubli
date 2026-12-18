@@ -1,0 +1,12 @@
+id: kaspr
+nom: Kaspr
+domaines: [kaspr.io]
+pays: FR
+categorie: b2b_contacts
+methode: email
+email: privacy@kaspr.io
+formulaire_url: https://kaspr.privacy.saymine.io/kaspr
+source_url: https://www.kaspr.io/privacy-policy
+verifie_le: "2026-12-18"
+vise_ue: true
+notes: "Email et formulaire de retrait cités dans la politique de confidentialité de KASPR SAS."

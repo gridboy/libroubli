@@ -1,0 +1,11 @@
+id: mediaposte
+nom: Mediaposte (groupe La Poste)
+domaines: [mediaposte.fr]
+pays: FR
+categorie: marketing
+methode: email
+email: exercicedesdroits@mediaposte.fr
+source_url: https://www.mediaposte.fr/donnees-personnelles/
+verifie_le: "2026-12-18"
+vise_ue: true
+notes: "Loue des fichiers d'adresses postales. Adresse d'exercice des droits citée sur sa page ; DPO : dpo-delegue@mediaposte.fr."

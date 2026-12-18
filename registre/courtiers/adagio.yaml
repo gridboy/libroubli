@@ -1,0 +1,11 @@
+id: adagio
+nom: Adagio (Onfocus)
+domaines: [adagio.io]
+pays: FR
+categorie: marketing
+methode: email
+email: dpo@adagio.io
+source_url: https://adagio.io/privacy
+verifie_le: "2026-12-18"
+vise_ue: true
+notes: "Inscrit au registre des courtiers de Californie. Identifie surtout les personnes par cookie ou identifiant publicitaire : une demande par nom et email peut rester sans effet."

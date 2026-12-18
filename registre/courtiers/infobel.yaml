@@ -1,0 +1,11 @@
+id: infobel
+nom: Infobel
+domaines: [infobel.com, infobelpro.com]
+pays: BE
+categorie: people_search
+methode: formulaire
+formulaire_url: https://dpo.infobel.com
+source_url: https://infobelpro.com/en/privacy-policy
+verifie_le: "2026-12-18"
+vise_ue: true
+notes: "Annuaire de contacts. Aucun email publié ; courrier possible au DPO, Chaussée de St Job 506, 1180 Bruxelles."

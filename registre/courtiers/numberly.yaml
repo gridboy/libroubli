@@ -1,0 +1,11 @@
+id: numberly
+nom: Numberly (1000mercis)
+domaines: [numberly.com]
+pays: FR
+categorie: marketing
+methode: email
+email: dpo@numberly.com
+source_url: https://numberly.com/en/privacy
+verifie_le: "2026-12-18"
+vise_ue: true
+notes: "Email du DPO cité sur la page anglaise ; la page française ne s'affichait pas."
