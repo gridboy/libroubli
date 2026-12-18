@@ -214,3 +214,28 @@ def test_base_ancienne_recoit_la_colonne_acces(tmp_path):
     with Stockage(chemin) as s:
         assert s.demandes()[0]["acces_le"] is None
         assert s.a_verifier(J0) == ["a"]
+
+
+def test_envois_depuis_horodatage(st):
+    from datetime import datetime
+    st.enregistrer_envoi(lettre(ids=("a",)), J0, datetime(2026, 12, 15, 9, 0))
+    st.enregistrer_envoi(lettre(ids=("b",), dest="b@y.fr"), J0, datetime(2026, 12, 15, 10, 30))
+    st.enregistrer_acces(lettre(ids=("a",)), J0, datetime(2026, 12, 15, 10, 45))
+    assert st.envois_depuis(datetime(2026, 12, 15, 10, 0)) == [
+        datetime(2026, 12, 15, 10, 30), datetime(2026, 12, 15, 10, 45)]
+
+
+def test_base_ancienne_recoit_l_horodatage(tmp_path):
+    import sqlite3
+    from datetime import datetime
+    chemin = tmp_path / "ancienne.db"
+    cx = sqlite3.connect(chemin)
+    cx.executescript("""
+        CREATE TABLE envois (id INTEGER PRIMARY KEY, jour TEXT NOT NULL,
+            destinataire_hash TEXT NOT NULL);
+        INSERT INTO envois (jour, destinataire_hash) VALUES ('2026-12-15', 'x');
+    """)
+    cx.close()
+    with Stockage(chemin) as s:
+        assert s.envois_du_jour(J0) == 1
+        assert s.envois_depuis(datetime(2000, 1, 1)) == []

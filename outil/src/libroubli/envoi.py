@@ -9,7 +9,7 @@ import subprocess
 import sys
 import webbrowser
 from dataclasses import dataclass
-from datetime import date
+from datetime import date, datetime, timedelta
 from typing import Callable, Protocol
 from urllib.parse import quote
 
@@ -103,23 +103,39 @@ class Bilan:
     confirmees: int
     non_confirmees: int
     restantes: int
+    # Heure à partir de laquelle le plafond horaire libère une nouvelle lettre,
+    # quand c'est lui qui a arrêté l'envoi.
+    reprise: datetime | None = None
+
+
+_HEURE = timedelta(hours=1)
 
 
 def traiter_lot(lettres: list[Lettre], stockage: Stockage, messagerie: Messagerie,
                 confirmer: Callable[[list[Ouverture]], set[int]], aujourdhui: date,
                 max_par_jour: int = 50, taille_lot: int = 10,
                 relance: bool = False, longueur_max: int | None = None,
-                acces: bool = False) -> Bilan:
+                acces: bool = False, max_par_heure: int | None = None,
+                horloge: Callable[[], datetime] = datetime.now) -> Bilan:
     """Ouvre les brouillons par lots, puis n'enregistre que les lettres confirmées.
 
     Hors relance et accès, les lettres dont tous les courtiers ont déjà une demande
-    sont ignorées. Les lettres trop longues pour un lien sont ouvertes une à une."""
+    sont ignorées. Les lettres trop longues pour un lien sont ouvertes une à une.
+
+    `max_par_heure` limite les envois confirmés sur 60 minutes glissantes : certains
+    hébergeurs (OVH, mutualisés) refusent l'expéditeur au-delà d'une cadence."""
     if longueur_max is None:
         longueur_max = longueur_max_mailto()
     if not relance and not acces:
         lettres = [l for l in lettres
                    if not all(stockage.deja_demande(c) for c in l.courtier_ids)]
     marge = max(0, max_par_jour - stockage.envois_du_jour(aujourdhui))
+    limite_horaire = False
+    if max_par_heure is not None:
+        marge_heure = max(0, max_par_heure - len(stockage.envois_depuis(horloge() - _HEURE)))
+        if marge_heure < marge and marge_heure < len(lettres):
+            limite_horaire = True
+        marge = min(marge, marge_heure)
     a_ouvrir = lettres[:marge]
     bilan = Bilan(0, 0, len(lettres) - len(a_ouvrir))
 
@@ -127,9 +143,9 @@ def traiter_lot(lettres: list[Lettre], stockage: Stockage, messagerie: Messageri
         partis = {i for i in confirmer(lot) if 0 <= i < len(lot)}
         for i in sorted(partis):
             if acces:
-                stockage.enregistrer_acces(lot[i].lettre, aujourdhui)
+                stockage.enregistrer_acces(lot[i].lettre, aujourdhui, horloge())
             else:
-                stockage.enregistrer_envoi(lot[i].lettre, aujourdhui)
+                stockage.enregistrer_envoi(lot[i].lettre, aujourdhui, horloge())
         bilan.confirmees += len(partis)
         bilan.non_confirmees += len(lot) - len(partis)
 
@@ -151,4 +167,8 @@ def traiter_lot(lettres: list[Lettre], stockage: Stockage, messagerie: Messageri
             lot = []
     if lot:
         valider(lot)
+    if limite_horaire and bilan.restantes:
+        recents = stockage.envois_depuis(horloge() - _HEURE)
+        if recents:
+            bilan.reprise = recents[0] + _HEURE
     return bilan

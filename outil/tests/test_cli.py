@@ -537,3 +537,13 @@ def test_relancer_et_verifier_ignorent_courtier_injoignable(registre_test, donne
     assert lancer(registre_test, donnees, "verifier") == 0
     sortie = capsys.readouterr().out
     assert "Ignoré : US Exemple (courtier fermé" in sortie and "Aucune lettre" in sortie
+
+
+def test_envoyer_plafond_horaire(registre_test, donnees, capsys, monkeypatch):
+    ecrire_profil(donnees)
+    monkeypatch.setattr(builtins, "input", lambda invite="": "t")
+    assert lancer(registre_test, donnees, "envoyer", "--confirmer", "--max-heure", "1") == 0
+    sortie = capsys.readouterr().out
+    assert "1 au plus par heure" in sortie
+    assert "Plafond horaire atteint : relancez la commande après" in sortie
+    assert len(demandes(donnees)) == 1

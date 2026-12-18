@@ -167,7 +167,7 @@ Libroubli écrit aux courtiers qui ont confirmé l'effacement ou laissé la rela
 - **Rien ne part sans vous.** Libroubli ouvre des brouillons. Vous les envoyez vous-même, depuis votre adresse.
 - **Rien ne s'enregistre sans vous.** Une demande compte comme envoyée seulement après votre confirmation. Si vous interrompez la session, les lettres non confirmées reviennent au lancement suivant.
 - **Simulation par défaut.** Sans `--confirmer`, aucune commande n'ouvre de brouillon.
-- **50 lettres par jour au plus.** Les hébergeurs de messagerie bloquent les envois massifs. Changez ce plafond avec `--max N`.
+- **50 lettres par jour et 20 par heure au plus.** Les hébergeurs de messagerie bloquent les envois massifs, et certains, comme OVH, limitent aussi la cadence. Changez ces plafonds avec `--max N` et `--max-heure N`.
 - **Lettres longues.** Une lettre trop longue pour un lien `mailto:` passe par le presse-papiers : Libroubli copie le texte, vous le collez dans le brouillon. La limite est de 1800 caractères sous Windows et de 8000 ailleurs. La variable `LIBROUBLI_MAILTO_MAX` la modifie. Vérifiez que votre premier brouillon contient la lettre entière.
 
 ## Vos données restent chez vous
@@ -205,9 +205,9 @@ D'autres outils peuvent réutiliser ce registre librement.
 |---|---|
 | `libroubli init [--force]` | Crée votre profil. `--force` remplace le profil entier. |
 | `libroubli apercu [--courtier ID] [--categorie C]` | Affiche les lettres sans rien envoyer. |
-| `libroubli envoyer [--confirmer] [--max N] [--categorie C]` | Simule l'envoi, ou ouvre les brouillons avec `--confirmer`. |
-| `libroubli relancer [--confirmer] [--max N]` | Prépare les relances des demandes en retard. |
-| `libroubli verifier [--confirmer] [--max N]` | Prépare les demandes d'accès qui vérifient l'effacement. |
+| `libroubli envoyer [--confirmer] [--max N] [--max-heure N] [--categorie C]` | Simule l'envoi, ou ouvre les brouillons avec `--confirmer`. |
+| `libroubli relancer [--confirmer] [--max N] [--max-heure N]` | Prépare les relances des demandes en retard. |
+| `libroubli verifier [--confirmer] [--max N] [--max-heure N]` | Prépare les demandes d'accès qui vérifient l'effacement. |
 | `libroubli statut` | Liste vos demandes, leur statut, leur échéance et la date de la demande d'accès. |
 | `libroubli marquer ID STATUT` | Change un statut : `envoyee`, `relancee`, `confirmee`, `refusee`, `action_requise`. `ID` est l'id du courtier ou la référence de la lettre, qui marque tous les courtiers qu'elle couvre. |
 | `libroubli migrer --depuis DIR --pays XX [--etat XX]` | Reprend le profil et l'historique du prototype. |

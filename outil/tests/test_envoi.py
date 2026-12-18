@@ -1,5 +1,5 @@
 import shutil
-from datetime import date
+from datetime import date, datetime, timedelta
 from urllib.parse import parse_qs, unquote, urlsplit
 
 import pytest
@@ -263,3 +263,52 @@ def test_ouvrir_ok(monkeypatch):
     monkeypatch.setattr(envoi.webbrowser, "open", lambda lien: vus.append(lien) or True)
     MessagerieSysteme().ouvrir("mailto:a@b.example")
     assert vus == ["mailto:a@b.example"]
+
+
+class Horloge:
+    """Horloge réglable : chaque lecture avance d'une minute."""
+    def __init__(self, debut):
+        self.t = debut
+
+    def __call__(self):
+        self.t += timedelta(minutes=1)
+        return self.t
+
+
+def test_plafond_horaire_arrete_et_donne_l_heure_de_reprise(st):
+    h = Horloge(datetime(2026, 12, 15, 10, 0))
+    bilan = traiter_lot([lettre(i) for i in range(30)], st, FausseMessagerie(), tout, J0,
+                        max_par_heure=20, horloge=h)
+    assert (bilan.confirmees, bilan.restantes) == (20, 10)
+    assert bilan.reprise is not None
+    premier = st.envois_depuis(datetime(2026, 12, 15, 9, 0))[0]
+    assert bilan.reprise == premier + timedelta(hours=1)
+
+
+def test_plafond_horaire_compte_les_envois_de_l_heure_passee(st):
+    h = Horloge(datetime(2026, 12, 15, 10, 0))
+    traiter_lot([lettre(i) for i in range(15)], st, FausseMessagerie(), tout, J0,
+                max_par_heure=20, horloge=h)
+    bilan = traiter_lot([lettre(i) for i in range(15, 30)], st, FausseMessagerie(), tout, J0,
+                        max_par_heure=20, horloge=h)
+    assert (bilan.confirmees, bilan.restantes) == (5, 10)
+    h.t = datetime(2026, 12, 15, 12, 0)  # une heure plus tard, la fenêtre est vide
+    bilan = traiter_lot([lettre(i) for i in range(20, 30)], st, FausseMessagerie(), tout, J0,
+                        max_par_heure=20, horloge=h)
+    assert (bilan.confirmees, bilan.restantes, bilan.reprise) == (10, 0, None)
+
+
+def test_plafond_journalier_reste_prioritaire_sans_heure_de_reprise(st):
+    h = Horloge(datetime(2026, 12, 15, 10, 0))
+    bilan = traiter_lot([lettre(i) for i in range(30)], st, FausseMessagerie(), tout, J0,
+                        max_par_jour=10, max_par_heure=20, horloge=h)
+    assert (bilan.confirmees, bilan.restantes, bilan.reprise) == (10, 20, None)
+
+
+def test_plafond_horaire_non_confirmees_ne_comptent_pas(st):
+    h = Horloge(datetime(2026, 12, 15, 10, 0))
+    traiter_lot([lettre(i) for i in range(5)], st, FausseMessagerie(), lambda b: set(), J0,
+                max_par_heure=5, horloge=h)
+    bilan = traiter_lot([lettre(i) for i in range(5)], st, FausseMessagerie(), tout, J0,
+                        max_par_heure=5, horloge=h)
+    assert bilan.confirmees == 5
