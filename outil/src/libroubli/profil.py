@@ -101,11 +101,12 @@ def sauver_profil(profil: Profil, chemin: Path) -> None:
     """Écrit le JSON en 0600, y compris sur un fichier existant (mode élargi à la main)."""
     contenu = json.dumps(asdict(profil), ensure_ascii=False, indent=2) + "\n"
     fd = os.open(chemin, os.O_CREAT | os.O_WRONLY | os.O_TRUNC, 0o600)
-    if hasattr(os, "fchmod"):
-        os.fchmod(fd, 0o600)
-    else:
-        os.chmod(chemin, 0o600)
+    # fdopen d'abord : le with ferme le descripteur même si chmod échoue.
     with os.fdopen(fd, "w", encoding="utf-8") as f:
+        if hasattr(os, "fchmod"):
+            os.fchmod(f.fileno(), 0o600)
+        else:
+            os.chmod(chemin, 0o600)
         f.write(contenu)
 
 
