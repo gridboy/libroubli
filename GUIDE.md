@@ -130,8 +130,21 @@ Une lettre ne contient votre téléphone, votre adresse, votre ville ou vos alia
 
 **Ce que chaque lettre révèle.** Libroubli ne sait pas encore quels courtiers détiennent vos données. Il écrit donc aussi à des courtiers qui ne vous connaissent pas, et chaque lettre leur apprend votre nom et votre adresse de contact. Le RGPD leur interdit d'utiliser ces informations à une autre fin que votre demande, et la lettre le rappelle. Pour limiter le risque :
 
-- créez une adresse email réservée à ces demandes et choisissez-la comme adresse de contact ;
+- créez une adresse email réservée à ces demandes et choisissez-la comme adresse de contact. Vous pourrez l'abandonner une fois les démarches finies ;
 - laissez `citer_tous_emails` à `false`. Passez-le à `true` seulement si un courtier ne retrouve pas une fiche liée à une autre adresse : il découvrira alors toutes vos adresses.
+
+**Quelle adresse réservée choisir.** Libroubli ouvre des brouillons que vous envoyez vous-même : l'adresse doit pouvoir *écrire* un premier message, garder la même adresse pour chaque courtier et recevoir les réponses pendant plusieurs mois, relances comprises.
+
+| Solution | Convient ? |
+|---|---|
+| Un second compte chez votre fournisseur habituel, ou chez un autre | Oui. C'est la solution la plus simple. |
+| Une adresse de votre propre domaine, si votre hébergeur permet d'écrire depuis elle | Oui. |
+| Une adresse jetable (quelques heures ou quelques jours) | Non : elle expire avant la réponse du courtier, qui a un mois, voire 45 jours. |
+| Firefox Relay | Non : un masque ne peut que répondre, pas écrire le premier message. |
+| iCloud « Masquer mon adresse e-mail » | Non : Mail crée une adresse différente pour chaque destinataire, alors que la lettre demande de répondre à votre adresse de contact. |
+| SimpleLogin ou les alias de Proton Pass | Possible avec un abonnement payant, mais il faut créer un contact par courtier : peu pratique pour 170 lettres. |
+
+Pourquoi ne pas hacher l'email ou le téléphone dans la lettre ? Pour vérifier un hash, le courtier doit pouvoir refaire le calcul, et il retrouve alors un numéro de téléphone en quelques secondes. Le RGPD considère d'ailleurs une donnée hachée comme une donnée personnelle pseudonymisée (considérant 26). Enfin, un courtier peut refuser une demande qu'il ne peut pas relier à une personne (articles 11.2 et 12.2).
 
 **Les sites à conserver.** Libroubli n'écrit jamais à LinkedIn, GitHub, Wikipédia, Wikidata, Google et YouTube. Ajoutez dans `conserver_domaines` les autres sites où vous tenez à rester visible : le site de votre entreprise, un annuaire professionnel, votre ordre professionnel. Écrivez le domaine seul, par exemple `societe.com` : Libroubli retire de lui-même `https://`, `www.` et le chemin.
 
