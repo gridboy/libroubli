@@ -4,6 +4,7 @@
 
 - Le registre gagne 16 courtiers français et européens : Mediaposte, Societe.com, Kaspr, lemlist, Criteo, Numberly, Weborama, Adagio, Ogury, Leadfeeder, Cognism, Hunter, RocketReach, Snov.io, Pipl et Infobel. Chaque fiche cite la page de confidentialité du courtier, relue le 18 décembre 2026. Les courtiers publicitaires restent dans la catégorie `marketing` et les bases de contacts professionnels dans `b2b_contacts` : Libroubli ne leur écrit que si vous acceptez ces catégories.
 - Le README, le GUIDE et la page d'accueil listent tous les articles que citent les lettres : l'article 3.2 du RGPD et les sections 1798.105, 1798.110, 1798.115, 1798.120 et 1798.130 du CCPA. Ils renvoient aussi aux modèles de courriers de la CNIL, à sa page de plainte et à l'extension `dereferencement` de son laboratoire d'innovation (#34).
+- `python -m libroubli` lance l'outil sans passer par `libroubli.exe`. Sous Windows 11, le Contrôle intelligent des applications ou un antivirus peut bloquer ce lanceur que pip crée sans signature. Le GUIDE explique ce contournement (#36, #38).
 
 - Une lettre adressée à un réseau de courtiers qui partagent une adresse cite chaque nom une seule fois. Avant, la formule d'appel répétait le même nom autant de fois que le réseau compte de sites : 51 fois pour Arrests.org.
 
