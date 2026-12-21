@@ -62,6 +62,15 @@ def test_groupe_nomme_tous(registre):
     assert lettre.destinataire == "privacy@reseau.example"
 
 
+def test_groupe_sans_nom_en_double(registre):
+    a, b = _groupe(registre, "us-reseau-a", "us-reseau-b")
+    b = replace(b, nom=a.nom)
+    seul = rediger(_profil(), [a], registre)
+    lettre = rediger(_profil(), [a, b], registre)
+    assert lettre.corps.count(a.nom) == seul.corps.count(a.nom)
+    assert lettre.courtier_ids == ("us-reseau-a", "us-reseau-b")
+
+
 def test_nom_accentue(registre):
     lettre = rediger(_profil(prenom="Élodie", nom="O'Brien"), _groupe(registre, "fr-exemple"), registre)
     assert "Élodie O'Brien" in lettre.corps

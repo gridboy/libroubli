@@ -84,7 +84,7 @@ def rediger(profil: Profil, groupe: list[Courtier], registre: Registre,
                       undefined=StrictUndefined, keep_trailing_newline=True)
     corps = env.get_template(f"{choix.loi_id}/{choix.langue}/{type_}.txt.j2").render(
         profil=profil, courtiers=groupe,
-        noms_courtiers=", ".join(c.nom for c in groupe), urls=[],
+        noms_courtiers=", ".join(dict.fromkeys(c.nom for c in groupe)), urls=[],
         date_envoi=date_txt, loi=registre.lois[choix.loi_id], choix=choix, ref=ref, plainte=plainte,
         identifiants_requis=identifiants)
     # Le bloc d'identité se termine par un saut de ligne : on évite la double ligne vide.
