@@ -547,3 +547,12 @@ def test_envoyer_plafond_horaire(registre_test, donnees, capsys, monkeypatch):
     assert "1 au plus par heure" in sortie
     assert "Plafond horaire atteint : relancez la commande après" in sortie
     assert len(demandes(donnees)) == 1
+
+
+def test_lancement_python_m():
+    # Sous Windows, Smart App Control peut bloquer libroubli.exe : « python -m » le remplace.
+    import subprocess
+    import sys
+    sortie = subprocess.run([sys.executable, "-m", "libroubli", "--help"],
+                            capture_output=True, text=True, check=True).stdout
+    assert sortie.startswith("usage: libroubli")

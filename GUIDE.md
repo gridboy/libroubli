@@ -62,6 +62,14 @@ source .venv/bin/activate        # macOS et Linux
 
 La suite du guide suppose l'environnement activé.
 
+Sous Windows 11, le Contrôle intelligent des applications (Smart App Control) ou un antivirus peut bloquer `libroubli.exe`, avec le message « bloquée par la stratégie Device Guard » ou « Accès refusé ». pip crée ce petit lanceur sur votre ordinateur au moment de l'installation : il n'a ni signature ni réputation, et aucune version signée ne peut le remplacer. Lancez alors Libroubli par Python : l'installateur de python.org et le Microsoft Store fournissent un `python.exe` signé, que Windows laisse démarrer.
+
+```
+.venv\Scripts\python -m libroubli init
+```
+
+Remplacez `libroubli` par `.venv\Scripts\python -m libroubli` dans toutes les commandes du guide. Ne désactivez pas le Contrôle intelligent des applications : sur beaucoup d'ordinateurs, Windows ne le réactive qu'après une réinitialisation du système.
+
 ## 3. Créer votre profil
 
 ```
@@ -327,6 +335,7 @@ Pour tout effacer : supprimez le dossier `~/.local/share/libroubli/`.
 | `Aucune catégorie de courtiers n'est consentie : rien ne sera préparé.` | Ajoutez une catégorie à `consentement_categories` (étape 4). |
 | `Messagerie indisponible : ...` | Configurez une messagerie par défaut (étape 1). |
 | `Presse-papiers indisponible : ...` | Installez `wl-copy` ou `xclip` sous Linux. |
+| `libroubli.exe` bloqué sous Windows (« stratégie Device Guard », « Accès refusé ») | Lancez `.venv\Scripts\python -m libroubli` à la place de `libroubli` (étape 2). |
 | `Courtier inconnu : ...` | Vérifiez l'identifiant avec `ls registre/courtiers`. |
 | `Aucune demande pour : ...` | Ce courtier n'a pas de demande enregistrée : lettre non confirmée, ou courtier à formulaire. |
 | `Aucune lettre à envoyer.` | Toutes les demandes sont parties, ou tous les courtiers restants passent par un formulaire (étape 7). |
