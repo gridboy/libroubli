@@ -7,14 +7,33 @@ from itertools import islice
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from libroubli.domaines import domaine_de
+import tldextract
+
 from libroubli.juridiction import choisir
 from libroubli.profil import Profil, ProfilInvalide, preparer_dossier, sauver_profil
 from libroubli.registre import Courtier, Registre
 from libroubli.stockage import Stockage
 
+# Instantané de la PSL fourni avec le paquet : aucun accès réseau, aucun cache disque.
+_EXTRACTEUR = tldextract.TLDExtract(
+    suffix_list_urls=(), cache_dir=None, include_psl_private_domains=True)
+
 _STATUTS = {"envoyé": "envoyee", "relancé": "relancee",
             "effacé": "confirmee", "effacé (vérifié)": "confirmee"}
+
+
+def domaine_de(url_ou_email: str) -> str:
+    """Domaine enregistrable en minuscules ; l'hôte tel quel sans suffixe public connu."""
+    brut = url_ou_email.strip()
+    if "@" in brut:
+        brut = brut.rsplit("@", 1)[1]
+    resultat = _EXTRACTEUR(brut)
+    if resultat.suffix and resultat.domain:
+        domaine = f"{resultat.domain}.{resultat.suffix}"
+    else:
+        domaine = resultat.domain or resultat.suffix or brut
+    domaine = domaine.lower()
+    return domaine.removeprefix("www.")
 
 
 def _lire(chemin: Path):

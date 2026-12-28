@@ -87,13 +87,13 @@ Libroubli vous pose sept questions.
 | `État (2 lettres) :` | Seulement si vous avez répondu `US` : votre État, par exemple `CA` pour la Californie. |
 | `Contacter sans détection les courtiers de la catégorie ... ? [o/N]` | Une question par catégorie, voir ci-dessous. |
 
-Libroubli vous repose aussitôt une question mal remplie (email absent de la liste, code pays inconnu) et garde vos réponses précédentes.
+Libroubli vous repose aussitôt une question mal remplie (nom vide, email mal formé ou absent de la liste, code pays inconnu) et garde vos réponses précédentes.
 
 **Les catégories.** Libroubli ne vérifie pas encore si un courtier détient vos données. Il vous demande donc votre accord pour écrire à toute une catégorie à l'aveugle :
 
-- `people_search` (494 courtiers) : les sites de recherche de personnes, qui affichent nom, adresse, téléphone et proches. C'est la catégorie la plus utile.
-- `b2b_contacts` (3 courtiers) : les bases de contacts professionnels vendues aux commerciaux.
-- `marketing` (1 courtier) : les courtiers en données marketing.
+- `people_search` (496 courtiers) : les sites de recherche de personnes, qui affichent nom, adresse, téléphone et proches. C'est la catégorie la plus utile.
+- `b2b_contacts` (11 courtiers) : les bases de contacts professionnels vendues aux commerciaux.
+- `marketing` (7 courtiers) : les courtiers en données marketing.
 
 Répondez `o` pour accepter, ou appuyez sur Entrée pour refuser. Sans aucune catégorie acceptée, Libroubli ne prépare aucune lettre.
 
@@ -135,7 +135,7 @@ Pour recommencer depuis le début : `libroubli init --force`. Cette commande éc
 | `consentement_categories` | Les catégories acceptées à la question précédente. Ajoutez ou retirez-en ici. |
 | `citer_tous_emails` | `false` par défaut : les lettres ne citent que `email_contact`. Mettez `true` pour citer toutes vos adresses. |
 
-Une lettre ne contient votre téléphone, votre adresse, votre ville ou vos alias que si le courtier les exige pour vous identifier. Les autres lettres s'en tiennent à votre nom et à votre adresse de contact.
+Une lettre ne contient votre téléphone, votre adresse, votre ville ou vos alias que si le courtier les exige pour vous identifier. Les autres lettres s'en tiennent à votre nom et à votre adresse de contact. Si votre profil ne contient pas une donnée exigée, le terminal nomme le courtier et le champ à remplir.
 
 **Ce que chaque lettre révèle.** Libroubli ne sait pas encore quels courtiers détiennent vos données. Il écrit donc aussi à des courtiers qui ne vous connaissent pas, et chaque lettre leur apprend votre nom et votre adresse de contact. Le RGPD leur interdit d'utiliser ces informations à une autre fin que votre demande, et la lettre le rappelle. Pour limiter le risque :
 
@@ -203,7 +203,7 @@ Libroubli procède ainsi :
 1. Il ouvre jusqu'à **10 brouillons** dans votre messagerie, déjà adressés et remplis.
 2. Vous relisez chaque brouillon, puis vous cliquez sur Envoyer.
 3. Le terminal affiche la liste numérotée du lot et demande lesquels sont partis.
-4. Vous répondez `t` si vous avez tout envoyé, les numéros séparés par des virgules (`1,3,4`) pour une partie, ou rien pour aucun.
+4. Vous répondez `t` si vous avez tout envoyé, les numéros séparés par des virgules (`1,3,4`) pour une partie, ou rien pour aucun. Si Libroubli ne comprend pas la réponse, il repose la question.
 5. Libroubli enregistre seulement les lettres confirmées, puis ouvre le lot suivant.
 
 ![Session libroubli envoyer](docs/captures/envoyer.svg)
@@ -251,7 +251,7 @@ libroubli statut
 
 ![Tableau libroubli statut](docs/captures/statut.svg)
 
-Le tableau donne pour chaque courtier la loi invoquée, le statut, la date d'envoi et l'échéance légale : 30 jours pour le RGPD et les demandes volontaires, 45 jours pour le CCPA.
+Le tableau donne pour chaque courtier la loi invoquée, le statut, la date d'envoi et l'échéance légale : 31 jours pour le RGPD (le mois légal le plus long), 30 jours pour les demandes volontaires, 45 jours pour le CCPA.
 
 Quand un courtier répond, enregistrez le résultat :
 
@@ -315,7 +315,7 @@ Libroubli range tout dans `~/.local/share/libroubli/`, sur toutes les plateforme
 | Fichier | Contenu |
 |---|---|
 | `profil.json` | Votre identité et vos préférences. |
-| `libroubli.sqlite` | L'historique : courtier, loi, statut, dates, référence. Les adresses des destinataires n'y figurent que sous forme de hachage. |
+| `libroubli.sqlite` | L'historique : courtier, loi, statut, dates, référence. Libroubli n'y copie pas l'adresse email des courtiers. |
 
 Le dossier et les fichiers ne sont lisibles que par votre compte. Libroubli n'envoie rien sur Internet : seule votre messagerie envoie les lettres.
 

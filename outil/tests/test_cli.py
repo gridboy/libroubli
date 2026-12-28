@@ -111,13 +111,22 @@ def test_envoyer_confirmer(registre_test, donnees, capsys, monkeypatch):
 def test_confirmer_numeros_et_invalides(registre_test, donnees, capsys, monkeypatch):
     ecrire_profil(donnees)
     # Les lettres longues sont ouvertes une à une : seul le numéro 1 existe à chaque fois.
-    reponses = iter(["1", "zz, 99", "1"])
+    reponses = iter(["1", "zz, 99", "", "1"])
     monkeypatch.setattr(builtins, "input", lambda invite="": next(reponses))
     assert lancer(registre_test, donnees, "envoyer", "--confirmer") == 0
     err = capsys.readouterr().err
     assert "zz" in err and "99" in err
     assert sorted(d["courtier_id"] for d in demandes(donnees)) == [
         "fr-exemple", "us-reseau-a", "us-reseau-b"]
+
+
+@pytest.mark.parametrize("faute", ["toutes", "oui", "1-3", "1 2", "1, zz"])
+def test_confirmer_repose_la_question(registre_test, donnees, monkeypatch, faute):
+    ecrire_profil(donnees)
+    reponses = iter([faute, "t", "t", "t"])
+    monkeypatch.setattr(builtins, "input", lambda invite="": next(reponses))
+    assert lancer(registre_test, donnees, "envoyer", "--confirmer") == 0
+    assert len(demandes(donnees)) == 4
 
 
 def test_confirmer_vide_rien(registre_test, donnees, monkeypatch):
@@ -200,6 +209,47 @@ def test_interruption_130(registre_test, donnees, monkeypatch):
     assert lancer(registre_test, donnees, "envoyer", "--confirmer") == 130
 
 
+def test_fin_de_saisie_130(registre_test, donnees, monkeypatch, capsys):
+    ecrire_profil(donnees)
+
+    def fin(invite=""):
+        raise EOFError
+
+    monkeypatch.setattr(builtins, "input", fin)
+    assert lancer(registre_test, donnees, "envoyer", "--confirmer") == 130
+    assert "Interrompu" in capsys.readouterr().err
+
+
+def test_historique_abime(registre_test, donnees, capsys):
+    (donnees / "libroubli.sqlite").write_bytes(b"x" * 5000)
+    assert lancer(registre_test, donnees, "statut") == 1
+    assert "libroubli.sqlite" in capsys.readouterr().err
+
+
+def test_avertit_si_identifiant_exige_absent(registre_test, donnees, capsys):
+    import yaml
+    fiche = registre_test / "courtiers" / "fr-exemple.yaml"
+    d = yaml.safe_load(fiche.read_text(encoding="utf-8")) | {
+        "identifiants_requis": ["adresse", "telephone"]}
+    fiche.write_text(yaml.safe_dump(d, allow_unicode=True), encoding="utf-8")
+    ecrire_profil(donnees, telephones=["0102030405"])
+    for commande in (("envoyer",), ("apercu", "--courtier", "fr-exemple")):
+        lancer(registre_test, donnees, *commande)
+        ligne = next(l for l in capsys.readouterr().out.splitlines() if "absentes" in l)
+        assert "FR Exemple" in ligne and "adresses" in ligne and "telephones" not in ligne
+    ecrire_profil(donnees, telephones=["0102030405"], adresses=["1 rue X"])
+    lancer(registre_test, donnees, "envoyer")
+    assert "absentes" not in capsys.readouterr().out
+
+
+def test_demarrage_sans_tldextract():
+    # Seule la migration du prototype a besoin de tldextract, lent à charger.
+    import subprocess
+    import sys
+    subprocess.run([sys.executable, "-c", "import sys, libroubli.cli; "
+                    "sys.exit('tldextract' in sys.modules)"], check=True)
+
+
 def test_marquer_et_statut(registre_test, donnees, capsys, monkeypatch):
     ecrire_profil(donnees)
     monkeypatch.setattr(builtins, "input", lambda invite="": "t")
@@ -269,6 +319,15 @@ def test_init_redemande_une_reponse_invalide(registre_test, donnees, monkeypatch
     assert d["email_contact"] == "ada@moi.example"
     assert d["pays_residence"] == "FR"
     assert "12 rue" not in capsys.readouterr().err
+
+
+def test_init_redemande_nom_vide_et_email_invalide(registre_test, donnees, monkeypatch):
+    reponses = iter(["", "Ada", " ", "Lovelace", "pas-un-email", "ada@moi.example", "",
+                     "FR", "o"])
+    monkeypatch.setattr(builtins, "input", lambda invite="": next(reponses))
+    assert lancer(registre_test, donnees, "init") == 0
+    d = json.loads((donnees / "profil.json").read_text(encoding="utf-8"))
+    assert (d["prenom"], d["nom"], d["emails"]) == ("Ada", "Lovelace", ["ada@moi.example"])
 
 
 def test_init_refuse_ecrasement(registre_test, donnees, monkeypatch):

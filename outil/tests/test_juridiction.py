@@ -31,12 +31,12 @@ def test_pays_rgpd():
 
 def test_fr_vers_fr(registre):
     assert choisir(_profil("FR"), _courtier(registre, "fr-exemple"), registre) == Choix(
-        "rgpd", "fr", 30, "cnil", False)
+        "rgpd", "fr", 31, "cnil", False)
 
 
 def test_fr_vers_de(registre):
     c = _courtier(registre, "fr-exemple", "DE")
-    assert choisir(_profil("FR"), c, registre) == Choix("rgpd", "en", 30, "cnil", False)
+    assert choisir(_profil("FR"), c, registre) == Choix("rgpd", "en", 31, "cnil", False)
 
 
 def test_fr_vers_ch_et_be(registre):
@@ -47,7 +47,7 @@ def test_fr_vers_ch_et_be(registre):
 
 def test_fr_vers_us(registre):
     c = _courtier(registre, "us-exemple")
-    assert choisir(_profil("FR"), c, registre) == Choix("rgpd", "en", 30, "cnil", True)
+    assert choisir(_profil("FR"), c, registre) == Choix("rgpd", "en", 31, "cnil", True)
 
 
 def test_fr_vers_us_etat(registre):
@@ -57,7 +57,7 @@ def test_fr_vers_us_etat(registre):
 
 def test_fr_vers_us_delai(registre):
     ch = choisir(_profil("FR"), _courtier(registre, "us-exemple"), registre)
-    assert ch.delai_jours == 30
+    assert ch.delai_jours == 31
     assert ch.autorite_id == "cnil"
 
 

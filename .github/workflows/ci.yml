@@ -51,23 +51,13 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
-      - name: Lister les adresses ajoutées ou modifiées
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - name: Lister les contacts ajoutés ou modifiés
         env:
           BASE: ${{ github.event.pull_request.base.sha }}
         run: |
-          changements=$(git diff "$BASE"...HEAD -U0 -- registre/courtiers registre/groupes \
-            | grep -E '^(\+\+\+ |[+-]email:)' || true)
-          {
-            echo "## Adresses de contact modifiées"
-            if echo "$changements" | grep -q '^[+-]email:'; then
-              echo '```diff'
-              echo "$changements"
-              echo '```'
-              echo "Vérifiez chaque adresse ajoutée auprès de la source officielle du courtier."
-            else
-              echo "Aucune adresse ajoutée ni modifiée."
-            fi
-          } >> "$GITHUB_STEP_SUMMARY"
-          echo "$changements" | grep '^+email:' | while read -r ligne; do
-            echo "::warning title=Adresse de contact ajoutée::${ligne#+email: }"
-          done
+          pip install -r registre/requirements.txt
+          git worktree add --detach "$RUNNER_TEMP/base" "$(git merge-base "$BASE" HEAD)"
+          python registre/outils/comparer_contacts.py "$RUNNER_TEMP/base/registre" registre

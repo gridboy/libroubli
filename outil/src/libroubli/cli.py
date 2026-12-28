@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 import dataclasses
 import os
+import sqlite3
 import sys
 from collections import Counter
 from datetime import date
@@ -15,9 +16,8 @@ from libroubli.domaines import est_conserve
 from libroubli.envoi import (MessagerieIndisponible, MessagerieSysteme,
                              Ouverture, PressePapiersIndisponible, traiter_lot)
 from libroubli.lettres import Lettre, regrouper, rediger
-from libroubli.migration import migrer
-from libroubli.profil import (PAYS_PRIS_EN_CHARGE, Profil, ProfilInvalide, charger_profil,
-                             preparer_dossier, sauver_profil)
+from libroubli.profil import (EMAIL_PLAUSIBLE, PAYS_PRIS_EN_CHARGE, Profil, ProfilInvalide,
+                             charger_profil, preparer_dossier, sauver_profil)
 from libroubli.registre import charger_registre
 from libroubli.stockage import STATUTS, Stockage
 
@@ -139,13 +139,28 @@ def _selection(profil, registre, categorie=None, stockage=None, courtier_id=None
     return retenus
 
 
+_CHAMP_EXIGE = {"adresse": "adresses", "telephone": "telephones", "ville": "ville"}
+
+
+def _avertir_identifiants(profil, courtiers) -> None:
+    """Un alias absent est normal ; les autres données exigées manquent vraiment."""
+    for c in courtiers:
+        absents = [champ for exige, champ in _CHAMP_EXIGE.items()
+                   if exige in c.identifiants_requis and not getattr(profil, champ)]
+        if absents:
+            print(f"{c.nom} exige des données absentes de votre profil : "
+                  f"{', '.join(absents)}. Ajoutez-les à profil.json.")
+
+
 def _lettres(profil, registre, courtiers, **kw) -> list[Lettre]:
+    _avertir_identifiants(profil, courtiers)
     return [rediger(profil, g, registre, **kw) for g in regrouper(courtiers)]
 
 
 def _lettres_de_suivi(profil, registre, courtiers, stockees, type_) -> list[Lettre]:
     """Relances et demandes d'accès : une lettre par (adresse, date, référence), pour
     que chaque lettre cite la demande d'origine de tous ses courtiers."""
+    _avertir_identifiants(profil, courtiers)
     groupes: dict[tuple, list] = {}
     for g in regrouper(courtiers):
         for c in g:
@@ -159,17 +174,19 @@ def _lettres_de_suivi(profil, registre, courtiers, stockees, type_) -> list[Lett
 def _confirmer_interactif(lot: list[Ouverture]) -> set[int]:
     for i, o in enumerate(lot, 1):
         print(f"  {i}. {o.lettre.destinataire} — {o.lettre.objet}")
-    reponse = input("Lettres envoyées ? numéros séparés par des virgules, "
-                    "t = toutes, vide = aucune : ").strip().lower()
-    if reponse == "t":
-        return set(range(len(lot)))
-    retenus = set()
-    for jeton in filter(None, (j.strip() for j in reponse.split(","))):
-        if jeton.isdigit() and 1 <= int(jeton) <= len(lot):
-            retenus.add(int(jeton) - 1)
-        else:
-            _erreur(f"Numéro ignoré : {jeton}")
-    return retenus
+    numeros = {str(i): i - 1 for i in range(1, len(lot) + 1)}
+    while True:
+        reponse = input("Lettres envoyées ? numéros séparés par des virgules, "
+                        "t = toutes, vide = aucune : ").strip().lower()
+        if reponse == "t":
+            return set(numeros.values())
+        jetons = [j.strip() for j in reponse.split(",") if j.strip()]
+        invalides = [j for j in jetons if j not in numeros]
+        if not invalides:
+            return {numeros[j] for j in jetons}
+        # Une réponse mal lue ferait rouvrir des lettres déjà parties.
+        _erreur(f"Réponse non comprise : {', '.join(invalides)}. Rien n'est enregistré, "
+                "répondez à nouveau.")
 
 
 def _lancer_lot(args, profil, stockage, lettres, relance=False, acces=False) -> int:
@@ -208,8 +225,10 @@ def _cmd_init(args, donnees: Path) -> int:
     if chemin.exists() and not args.force:
         raise ConfigInvalide(f"Un profil existe déjà ({chemin}). Utilisez --force pour l'écraser.")
     registre = _registre(args)
-    prenom = input("Prénom : ").strip()
-    nom = input("Nom : ").strip()
+    while not (prenom := input("Prénom : ").strip()):
+        _erreur("Indiquez votre prénom.")
+    while not (nom := input("Nom : ").strip()):
+        _erreur("Indiquez votre nom.")
     emails: list[str] = []
     while not emails:
         emails = [e.strip() for e in
@@ -217,6 +236,9 @@ def _cmd_init(args, donnees: Path) -> int:
                   if e.strip()]
         if not emails:
             _erreur("Indiquez au moins une adresse email.")
+        elif not all(EMAIL_PLAUSIBLE.fullmatch(e) for e in emails):
+            _erreur("Adresse email mal formée. Exemple attendu : nom@exemple.fr")
+            emails = []
     while True:
         contact = input(f"Email d'envoi et de réponse [{emails[0]}] : ").strip() or emails[0]
         if contact in emails:
@@ -255,6 +277,7 @@ def _cmd_apercu(args, donnees: Path) -> int:
     registre, profil = _registre(args), _profil(donnees)
     courtiers = _selection(profil, registre, args.categorie, courtier_id=args.courtier,
                            email_seul=False)
+    _avertir_identifiants(profil, courtiers)
     for c in courtiers:
         if c.email:
             lettre = rediger(profil, [c], registre)
@@ -273,44 +296,25 @@ def _cmd_envoyer(args, donnees: Path) -> int:
         return _lancer_lot(args, profil, st, _lettres(profil, registre, courtiers))
 
 
-def _cmd_relancer(args, donnees: Path) -> int:
+def _cmd_suivi(args, donnees: Path) -> int:
+    """`relancer` : demandes sans réponse. `verifier` : demande d'accès (article 15 RGPD,
+    right to know CCPA) après un effacement confirmé ou une relance sans réponse."""
+    acces = args.commande == "verifier"
     registre, profil = _registre(args), _profil(donnees)
     with Stockage(donnees / "libroubli.sqlite") as st:
         stockees = {d["courtier_id"]: d for d in st.demandes()}
         courtiers = []
-        for i in st.a_relancer(date.today()):
+        for i in (st.a_verifier if acces else st.a_relancer)(date.today()):
             c = registre.courtiers.get(i)
             if c is None or c.methode != "email":
                 print(f"Ignoré : {i} (absent du registre ou sans contact par email)")
             elif est_conserve(c, profil.conserver_domaines):
                 print(f"Conservé : {c.nom}")
-            elif _injoignable(c):
-                pass
-            else:
+            elif not _injoignable(c):
                 courtiers.append(c)
-        lettres = _lettres_de_suivi(profil, registre, courtiers, stockees, "relance")
-        return _lancer_lot(args, profil, st, lettres, relance=True)
-
-
-def _cmd_verifier(args, donnees: Path) -> int:
-    """Demande d'accès (article 15 RGPD, right to know CCPA) aux courtiers qui ont
-    confirmé l'effacement ou laissé une relance sans réponse."""
-    registre, profil = _registre(args), _profil(donnees)
-    with Stockage(donnees / "libroubli.sqlite") as st:
-        stockees = {d["courtier_id"]: d for d in st.demandes()}
-        courtiers = []
-        for i in st.a_verifier(date.today()):
-            c = registre.courtiers.get(i)
-            if c is None or c.methode != "email":
-                print(f"Ignoré : {i} (absent du registre ou sans contact par email)")
-            elif est_conserve(c, profil.conserver_domaines):
-                print(f"Conservé : {c.nom}")
-            elif _injoignable(c):
-                pass
-            else:
-                courtiers.append(c)
-        lettres = _lettres_de_suivi(profil, registre, courtiers, stockees, "acces")
-        return _lancer_lot(args, profil, st, lettres, acces=True)
+        lettres = _lettres_de_suivi(profil, registre, courtiers, stockees,
+                                    "acces" if acces else "relance")
+        return _lancer_lot(args, profil, st, lettres, relance=not acces, acces=acces)
 
 
 def _base(donnees: Path) -> Path:
@@ -355,6 +359,7 @@ def _cmd_statut(args, donnees: Path) -> int:
 
 
 def _cmd_migrer(args, donnees: Path) -> int:
+    from libroubli.migration import migrer  # charge tldextract, lent et inutile ailleurs
     chemin = donnees / "profil.json"
     if chemin.exists() and not args.force:
         raise ConfigInvalide(f"Un profil existe déjà ({chemin}). Utilisez --force pour l'écraser.")
@@ -392,8 +397,8 @@ def _cmd_migrer(args, donnees: Path) -> int:
 
 
 _COMMANDES = {"init": _cmd_init, "apercu": _cmd_apercu, "envoyer": _cmd_envoyer,
-              "relancer": _cmd_relancer, "verifier": _cmd_verifier, "marquer": _cmd_marquer, "statut": _cmd_statut,
-              "migrer": _cmd_migrer}
+              "relancer": _cmd_suivi, "verifier": _cmd_suivi, "marquer": _cmd_marquer,
+              "statut": _cmd_statut, "migrer": _cmd_migrer}
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -411,7 +416,10 @@ def main(argv: list[str] | None = None) -> int:
     except MessagerieIndisponible as e:
         _erreur(f"Messagerie indisponible : {e}\nConfigurez un client mail par défaut.")
         return 1
-    except KeyboardInterrupt:
+    except sqlite3.Error as e:
+        _erreur(f"Historique inutilisable ({donnees / 'libroubli.sqlite'}) : {e}")
+        return 1
+    except (KeyboardInterrupt, EOFError):
         _erreur("Interrompu.")
         return 130
 

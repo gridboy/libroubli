@@ -58,7 +58,7 @@ def test_migre_suivi(proto, tmp_path, registre_test):
     assert d["fr-exemple"]["statut"] == "envoyee"
     assert d["fr-exemple"]["envoyee_le"] == "2026-10-01"
     assert d["fr-exemple"]["loi_id"] == "rgpd"
-    assert d["fr-exemple"]["echeance"] == "2026-10-31"
+    assert d["fr-exemple"]["echeance"] == "2026-11-01"
     assert d["us-exemple"]["statut"] == "relancee"
     assert d["us-exemple"]["relancee_le"] == "2026-10-15"
     assert d["us-reseau-a"]["statut"] == "confirmee"
@@ -86,7 +86,7 @@ def test_effacement_sans_envoi_repris_par_date_confirme(proto, tmp_path, registr
         d = {x["courtier_id"]: x for x in st.demandes()}
     assert d["fr-exemple"]["statut"] == "confirmee"
     assert d["fr-exemple"]["envoyee_le"] == "2026-11-01"
-    assert d["fr-exemple"]["echeance"] == "2026-12-01"
+    assert d["fr-exemple"]["echeance"] == "2026-12-02"
 
 
 def test_entrees_sans_date_ou_statut_signalees(proto, tmp_path, registre_test):

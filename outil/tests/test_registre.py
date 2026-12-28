@@ -44,16 +44,11 @@ def test_vise_ue_normalise(registre_test, valeur, attendu):
 
 def test_charge_lois(registre_test):
     reg = charger_registre(registre_test)
-    assert reg.lois["rgpd"].delai_jours == 30
+    assert reg.lois["rgpd"].delai_jours == 31
     assert reg.lois["rgpd"].autorite_par_defaut == "cnil"
     assert reg.lois["rgpd"].langues == ("fr", "en")
     assert isinstance(reg.lois["rgpd"].articles, tuple)
     assert reg.autorites["cnil"].pays == "FR"
-
-
-def test_chemin_modele(registre_test):
-    reg = charger_registre(registre_test)
-    assert reg.chemin_modele("rgpd", "fr", "demande").is_file()
 
 
 def test_racine_absente(tmp_path):

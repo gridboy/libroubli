@@ -1,8 +1,7 @@
-"""Historique local des demandes (SQLite). Les adresses des destinataires ne
-sont stockées que sous forme de hachage SHA-256."""
+"""Historique local des demandes (SQLite). Il nomme les courtiers contactés par
+leur id ; leurs adresses email n'y figurent pas."""
 from __future__ import annotations
 
-import hashlib
 import os
 import sqlite3
 from datetime import date, datetime, timedelta
@@ -28,7 +27,7 @@ CREATE TABLE IF NOT EXISTS demandes (
 CREATE TABLE IF NOT EXISTS envois (
     id INTEGER PRIMARY KEY,
     jour TEXT NOT NULL,
-    destinataire_hash TEXT NOT NULL,
+    destinataire_hash TEXT NOT NULL,  -- vide : gardée pour les bases existantes
     horodatage TEXT
 );
 """
@@ -61,19 +60,18 @@ class Stockage:
     def __exit__(self, *_exc) -> None:
         self.fermer()
 
-    def _noter_envoi(self, lettre: Lettre, jour: date, instant: datetime | None) -> None:
-        h = hashlib.sha256(lettre.destinataire.strip().lower().encode()).hexdigest()
+    def _noter_envoi(self, jour: date, instant: datetime | None) -> None:
         instant = instant or datetime.now()
         self._cx.execute(
-            "INSERT INTO envois (jour, destinataire_hash, horodatage) VALUES (?, ?, ?)",
-            (jour.isoformat(), h, instant.isoformat(timespec="seconds")))
+            "INSERT INTO envois (jour, destinataire_hash, horodatage) VALUES (?, '', ?)",
+            (jour.isoformat(), instant.isoformat(timespec="seconds")))
 
     def enregistrer_envoi(self, lettre: Lettre, jour: date,
                           instant: datetime | None = None) -> None:
         j = jour.isoformat()
         echeance = (jour + timedelta(days=lettre.choix.delai_jours)).isoformat()
         with self._cx:
-            self._noter_envoi(lettre, jour, instant)
+            self._noter_envoi(jour, instant)
             for cid in dict.fromkeys(lettre.courtier_ids):
                 existe = self._cx.execute(
                     "SELECT statut FROM demandes WHERE courtier_id = ?", (cid,)).fetchone()
@@ -93,11 +91,11 @@ class Stockage:
         """Note la demande d'accès envoyée ; elle compte dans les plafonds."""
         j = jour.isoformat()
         with self._cx:
-            self._noter_envoi(lettre, jour, instant)
+            self._noter_envoi(jour, instant)
             for cid in dict.fromkeys(lettre.courtier_ids):
                 self._cx.execute(
-                    "UPDATE demandes SET acces_le = ?, maj_le = ? WHERE courtier_id = ?",
-                    (j, j, cid))
+                    "UPDATE demandes SET acces_le = ?, ref = COALESCE(ref, ?), maj_le = ?"
+                    " WHERE courtier_id = ?", (j, lettre.ref, j, cid))
 
     def importer_demande(self, courtier_id: str, loi_id: str, statut: str, envoyee_le: date,
                          echeance: date, relancee_le: date | None = None) -> None:
