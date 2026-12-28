@@ -2,7 +2,8 @@ import socket
 
 import pytest
 
-from libroubli.domaines import LISTE_BLANCHE_DEFAUT, domaine_de, est_conserve
+from libroubli.domaines import LISTE_BLANCHE_DEFAUT, est_conserve
+from libroubli.migration import domaine_de
 from libroubli.registre import Courtier
 
 

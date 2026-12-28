@@ -58,9 +58,6 @@ class Registre:
         self.lois = lois
         self.autorites = autorites
 
-    def chemin_modele(self, loi_id: str, langue: str, type_: str) -> Path:
-        return self.racine / "modeles" / loi_id / langue / f"{type_}.txt.j2"
-
 
 # Le chargeur en C lit les 498 fiches trois fois plus vite que le chargeur Python.
 _CHARGEUR_YAML = getattr(yaml, "CSafeLoader", yaml.SafeLoader)

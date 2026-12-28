@@ -62,6 +62,21 @@ def test_emails_non_vides():
         _profil(emails=[])
 
 
+@pytest.mark.parametrize("champ, valeur", [
+    ("prenom", ""), ("nom", "  "), ("prenom", None), ("nom", ["a"]),
+    ("emails", ["pas-un-email"]), ("emails", ["a@x.fr", "b@y"]), ("pays_residence", ["FR"])])
+def test_valeur_inutilisable_refusee(champ, valeur):
+    with pytest.raises(ProfilInvalide, match=champ):
+        _profil(**{champ: valeur})
+
+
+def test_profil_hors_utf8(tmp_path):
+    chemin = tmp_path / "p.json"
+    chemin.write_bytes('{"prenom": "Élodie"}'.encode("cp1252"))
+    with pytest.raises(ProfilInvalide, match="UTF-8"):
+        charger_profil(chemin)
+
+
 def test_profil_etat_requis_us():
     with pytest.raises(ProfilInvalide, match="etat_residence"):
         _profil(pays_residence="US")

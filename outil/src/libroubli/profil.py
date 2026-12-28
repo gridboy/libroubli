@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 from dataclasses import asdict, dataclass, field, fields
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -11,6 +12,10 @@ PAYS_UE = frozenset({
     "AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU",
     "IE", "IT", "LV", "LT", "LU", "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE"})
 PAYS_PRIS_EN_CHARGE = PAYS_UE | {"IS", "LI", "NO", "GB", "US", "CH"}
+
+
+# Contrôle de forme seulement : la messagerie de l'utilisateur jugera du reste.
+EMAIL_PLAUSIBLE = re.compile(r"[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+")
 
 
 class ProfilInvalide(ValueError):
@@ -53,20 +58,27 @@ class Profil:
     citer_tous_emails: bool = False
 
     def __post_init__(self) -> None:
+        for nom in ("prenom", "nom"):
+            valeur = getattr(self, nom)
+            if not isinstance(valeur, str) or not valeur.strip():
+                raise ProfilInvalide(f"champ {nom} : texte non vide requis")
         for nom in _CHAMPS_LISTES:
             valeur = getattr(self, nom)
             if not isinstance(valeur, list) or not all(isinstance(v, str) for v in valeur):
                 raise ProfilInvalide(f"champ {nom} : liste de chaînes attendue")
         self.conserver_domaines = [
             h for h in (normaliser_hote(d) for d in self.conserver_domaines) if h]
-        if isinstance(self.pays_residence, str):
-            self.pays_residence = self.pays_residence.strip().upper()
+        if not isinstance(self.pays_residence, str):
+            raise ProfilInvalide("champ pays_residence : code à 2 lettres attendu")
+        self.pays_residence = self.pays_residence.strip().upper()
         if isinstance(self.etat_residence, str):
             self.etat_residence = self.etat_residence.strip().upper()
         if not isinstance(self.citer_tous_emails, bool):
             raise ProfilInvalide("champ citer_tous_emails : true ou false attendu")
         if not self.emails:
             raise ProfilInvalide("champ emails : au moins une adresse requise")
+        if not all(EMAIL_PLAUSIBLE.fullmatch(e) for e in self.emails):
+            raise ProfilInvalide("champ emails : adresse mal formée")
         if self.pays_residence not in PAYS_PRIS_EN_CHARGE:
             raise ProfilInvalide("champ pays_residence : pays non pris en charge")
         if self.pays_residence == "US" and not (
@@ -85,6 +97,8 @@ def charger_profil(chemin: Path) -> Profil:
         donnees = json.loads(Path(chemin).read_text(encoding="utf-8"))
     except json.JSONDecodeError:
         raise ProfilInvalide("profil : JSON illisible") from None
+    except UnicodeDecodeError:
+        raise ProfilInvalide("profil : fichier à enregistrer en UTF-8") from None
     if not isinstance(donnees, dict):
         raise ProfilInvalide("profil : objet JSON attendu")
     connus = {f.name for f in fields(Profil)}

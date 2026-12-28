@@ -1,4 +1,3 @@
-import hashlib
 import os
 import stat
 from datetime import date
@@ -105,8 +104,6 @@ def test_destinataire_non_stocke_en_clair(tmp_path):
     chemin = tmp_path / "h.db"
     with Stockage(chemin) as s:
         s.enregistrer_envoi(lettre(), J0)
-        h = s._cx.execute("SELECT destinataire_hash FROM envois").fetchone()[0]
-    assert h == hashlib.sha256(b"privacy@example.com").hexdigest()
     brut = chemin.read_bytes().lower()
     assert b"privacy@example.com" not in brut
 
@@ -144,10 +141,9 @@ def test_ids_dupliques_dans_une_lettre(st):
     assert len(st.demandes()) == 1
 
 
-def test_adresse_normalisee_avant_hachage(st):
-    st.enregistrer_envoi(lettre(dest="  Privacy@Example.com "), J0)
-    h = st._cx.execute("SELECT destinataire_hash FROM envois").fetchone()[0]
-    assert h == hashlib.sha256(b"privacy@example.com").hexdigest()
+def test_aucune_empreinte_du_destinataire(st):
+    st.enregistrer_envoi(lettre(), J0)
+    assert st._cx.execute("SELECT destinataire_hash FROM envois").fetchone()[0] == ""
 
 
 def test_importer_demande_historique(st):
@@ -199,6 +195,12 @@ def test_enregistrer_acces(st):
     assert st.envois_du_jour(date(2027, 2, 1)) == 1
 
 
+def test_acces_renseigne_une_reference_absente(st):
+    st.importer_demande("a", "rgpd", "confirmee", J0, date(2027, 1, 14))
+    st.enregistrer_acces(lettre(ids=("a",), ref="NOUVELLE"), date(2027, 2, 1))
+    assert st.changer_statut_par_ref("NOUVELLE", "refusee") == ["a"]
+
+
 def test_base_ancienne_recoit_la_colonne_acces(tmp_path):
     import sqlite3
     chemin = tmp_path / "ancienne.db"
@@ -239,3 +241,5 @@ def test_base_ancienne_recoit_l_horodatage(tmp_path):
     with Stockage(chemin) as s:
         assert s.envois_du_jour(J0) == 1
         assert s.envois_depuis(datetime(2000, 1, 1)) == []
+        s.enregistrer_envoi(lettre(), J0)
+        assert s.envois_du_jour(J0) == 2

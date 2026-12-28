@@ -10,13 +10,13 @@
 
 Des centaines de sites collectent votre nom, votre adresse, votre téléphone et votre adresse email, puis les revendent ou les affichent à qui les cherche. Le RGPD vous donne le droit d'exiger l'effacement (article 17). Le faire à la main, site par site, prend des semaines.
 
-Libroubli fait ce travail pour vous. Il connaît près de 500 courtiers, choisit la loi qui vous protège, rédige chaque lettre et la prépare dans votre messagerie. Vous relisez, vous envoyez. Libroubli suit ensuite les délais légaux et prépare les relances.
+Libroubli fait ce travail pour vous. Il connaît plus de 500 courtiers, choisit la loi qui vous protège, rédige chaque lettre et la prépare dans votre messagerie. Vous relisez, vous envoyez. Libroubli suit ensuite les délais légaux et prépare les relances.
 
 Libroubli est un commun numérique : le code, le registre des courtiers et les modèles de lettres restent libres, sous licence européenne EUPL.
 
 **Site de présentation : https://gridboy.github.io/libroubli/**
 
-![Libroubli ouvre trois brouillons, l'utilisatrice confirme leur envoi, le bilan compte 3 lettres confirmées et 167 restantes](docs/captures/envoyer.svg)
+![Libroubli ouvre trois brouillons, l'utilisatrice confirme leur envoi, le bilan compte 3 lettres confirmées et 168 restantes](docs/captures/envoyer.svg)
 
 ## Sommaire
 
@@ -186,7 +186,7 @@ Libroubli écrit aux courtiers qui ont confirmé l'effacement ou laissé la rela
 
 - Libroubli ne contacte aucun serveur. Seule votre messagerie envoie les lettres.
 - Votre profil se trouve dans `~/.local/share/libroubli/profil.json`, lisible par vous seul (droits 0600). Changez ce dossier avec `--donnees DIR` ou `LIBROUBLI_DONNEES`.
-- L'historique tient dans une base SQLite locale. Elle ne conserve les adresses des destinataires que sous forme de hachage.
+- L'historique tient dans une base SQLite locale. Libroubli y note l'identifiant des courtiers contactés, sans leur adresse email.
 - Les messages d'erreur citent le champ en cause, jamais sa valeur.
 
 ## Ce que Libroubli ne fait pas encore
@@ -203,9 +203,9 @@ Le registre décrit 514 courtiers dans `registre/courtiers/`, un fichier YAML pa
 
 | Catégorie | Courtiers |
 |---|---|
-| `people_search` : sites de recherche de personnes | 494 |
-| `b2b_contacts` : bases de contacts professionnels (Lusha, ZoomInfo, Apollo) | 3 |
-| `marketing` : données marketing (Acxiom France) | 1 |
+| `people_search` : sites de recherche de personnes | 496 |
+| `b2b_contacts` : bases de contacts professionnels (Lusha, ZoomInfo, Apollo…) | 11 |
+| `marketing` : données marketing (Acxiom France, Criteo…) | 7 |
 
 328 courtiers acceptent une demande par email, 185 un formulaire, 1 un portail dédié. 5 fiches marquent un courtier fermé : Libroubli ne leur écrit pas. Chaque fiche cite sa source et sa date de vérification. Le validateur refuse toute fiche dont le contact passe par une messagerie gratuite comme Gmail : rien ne garantit que cette adresse appartienne au courtier.
 

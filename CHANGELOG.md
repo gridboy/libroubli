@@ -5,8 +5,15 @@
 - Le registre gagne 16 courtiers français et européens : Mediaposte, Societe.com, Kaspr, lemlist, Criteo, Numberly, Weborama, Adagio, Ogury, Leadfeeder, Cognism, Hunter, RocketReach, Snov.io, Pipl et Infobel. Chaque fiche cite la page de confidentialité du courtier, relue le 18 décembre 2026. Les courtiers publicitaires restent dans la catégorie `marketing` et les bases de contacts professionnels dans `b2b_contacts` : Libroubli ne leur écrit que si vous acceptez ces catégories.
 - Le README, le GUIDE et la page d'accueil listent tous les articles que citent les lettres : l'article 3.2 du RGPD et les sections 1798.105, 1798.110, 1798.115, 1798.120 et 1798.130 du CCPA. Ils renvoient aussi aux modèles de courriers de la CNIL, à sa page de plainte et à l'extension `dereferencement` de son laboratoire d'innovation (#34).
 - `python -m libroubli` lance l'outil sans passer par `libroubli.exe`. Sous Windows 11, le Contrôle intelligent des applications ou un antivirus peut bloquer ce lanceur que pip crée sans signature. Le GUIDE explique ce contournement (#36, #38).
-
 - Une lettre adressée à un réseau de courtiers qui partagent une adresse cite chaque nom une seule fois. Avant, la formule d'appel répétait le même nom autant de fois que le réseau compte de sites : 51 fois pour Arrests.org.
+- Libroubli repose la question « Lettres envoyées ? » quand il ne comprend pas votre réponse, par exemple `toutes` ou `1-3`. Avant, il n'enregistrait rien et rouvrait au lancement suivant des lettres que vous aviez envoyées.
+- Libroubli refuse un prénom ou un nom vide et une adresse email mal formée, dans `init` et dans `profil.json`.
+- Libroubli compte 31 jours pour l'échéance RGPD, au lieu de 30. Pour une demande envoyée le 15 juillet, il proposait la relance le 15 août, dernier jour du délai légal. Vos demandes déjà enregistrées gardent leur échéance.
+- Le terminal nomme les courtiers qui exigent une adresse, un téléphone ou une ville que votre profil ne contient pas.
+- Après une migration du prototype, `marquer` accepte la référence de vos demandes d'accès.
+- Libroubli affiche un message d'erreur à la place d'une trace Python si votre historique est abîmé, si votre profil n'est pas en UTF-8 ou si vous tapez Ctrl-D.
+- Libroubli n'enregistre plus l'empreinte de l'adresse des courtiers. La même base contient leur identifiant en clair, et le registre public donne leur adresse.
+- La CI compare les emails et les formulaires de chaque fiche avant et après une PR. L'ancien contrôle laissait passer un formulaire modifié ou une clé YAML entre guillemets.
 
 ## v0.2.0 (18 décembre 2026)
 
