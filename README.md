@@ -16,6 +16,8 @@ Libroubli est un commun numérique : le code, le registre des courtiers et les m
 
 **Site de présentation : https://gridboy.github.io/libroubli/**
 
+*English summary: [README.en.md](README.en.md).*
+
 ![Libroubli ouvre trois brouillons, l'utilisatrice confirme leur envoi, le bilan compte 3 lettres confirmées et 156 restantes](docs/captures/envoyer.svg)
 
 ## Sommaire

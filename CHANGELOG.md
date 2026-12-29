@@ -1,5 +1,14 @@
 # Journal des versions
 
+## Non publié
+
+### Documentation
+
+- La page d'accueil porte une image de partage, une adresse canonique et des données structurées. Le site publie `robots.txt` et `sitemap.xml`.
+- `README.en.md` résume le projet en anglais.
+- `CONTRIBUTING.md` explique comment signaler un courtier, corriger une fiche et proposer une modification. `CITATION.cff` indique comment citer le projet.
+- Les plans de conception quittent `docs/`, que le site publie, pour le dossier `conception/`.
+
 ## v0.3.0 (29 décembre 2026)
 
 Cette version suit un audit complet du projet. Elle rend le suivi de vos demandes plus sûr après l'envoi, et protège mieux les adresses du registre. Le registre garde 530 courtiers, dont 34 marqués fermés ou injoignables.

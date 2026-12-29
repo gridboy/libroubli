@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#F3F5F8"/>
+  <text x="80" y="118" font-family="'Iowan Old Style',Palatino,Georgia,serif" font-size="40" font-weight="600" fill="#172036">Libroubli</text>
+  <g font-family="'Iowan Old Style',Palatino,Georgia,serif" font-size="62" font-weight="600" fill="#172036">
+    <text x="80" y="262">Faites effacer</text>
+    <text x="80" y="338">vos données chez</text>
+    <text x="80" y="414">les courtiers</text>
+    <text x="80" y="490">en données.</text>
+  </g>
+  <text x="80" y="556" font-family="system-ui,-apple-system,'Helvetica Neue',sans-serif" font-size="26" fill="#5A6478">Logiciel libre. RGPD et CCPA. Depuis votre messagerie.</text>
+  <g transform="translate(700 96)">
+    <rect width="420" height="440" rx="10" fill="#FFFFFF" stroke="#CDD4E0" stroke-width="2"/>
+    <text x="32" y="52" font-family="Menlo,Consolas,monospace" font-size="17" fill="#5A6478">peoplesearch.example</text>
+    <line x1="32" y1="72" x2="388" y2="72" stroke="#CDD4E0" stroke-width="2"/>
+    <g font-family="system-ui,-apple-system,'Helvetica Neue',sans-serif" font-size="21" fill="#5A6478"><text x="32" y="112">Nom</text><text x="32" y="156">Âge</text><text x="32" y="200">Adresse</text><text x="32" y="244">Téléphone</text><text x="32" y="288">Email</text><text x="32" y="332">Proches</text></g>
+    <g fill="#172036"><rect x="160" y="92" width="190" height="26"/><rect x="160" y="136" width="84" height="26"/><rect x="160" y="180" width="228" height="26"/><rect x="160" y="224" width="170" height="26"/><rect x="160" y="268" width="206" height="26"/><rect x="160" y="312" width="150" height="26"/></g>
+    <g transform="rotate(-5 230 400)">
+      <rect x="40" y="358" width="380" height="88" rx="6" fill="#FFFFFF" stroke="#2F6B3F" stroke-width="5"/>
+      <text x="230" y="395" text-anchor="middle" font-family="system-ui,-apple-system,'Helvetica Neue',sans-serif" font-size="22" font-weight="700" fill="#2F6B3F">Demande d'effacement envoyée</text>
+      <text x="230" y="427" text-anchor="middle" font-family="system-ui,-apple-system,'Helvetica Neue',sans-serif" font-size="20" fill="#2F6B3F">RGPD, article 17</text>
+    </g>
+  </g>
+</svg>
