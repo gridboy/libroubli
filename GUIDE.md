@@ -105,8 +105,8 @@ Libroubli vous repose aussitôt une question mal remplie (nom vide, email mal fo
 **Les catégories.** Libroubli ne vérifie pas encore si un courtier détient vos données. Il vous demande donc votre accord pour écrire à toute une catégorie à l'aveugle :
 
 - `people_search` (501 courtiers) : les sites de recherche de personnes, qui affichent nom, adresse, téléphone et proches. C'est la catégorie la plus utile.
-- `b2b_contacts` (22 courtiers) : les bases de contacts professionnels vendues aux commerciaux.
-- `marketing` (33 courtiers) : les courtiers en données marketing.
+- `b2b_contacts` (29 courtiers) : les bases de contacts professionnels vendues aux commerciaux.
+- `marketing` (82 courtiers) : les courtiers en données marketing.
 
 Répondez `o` pour accepter, ou appuyez sur Entrée pour refuser. Sans aucune catégorie acceptée, Libroubli ne prépare aucune lettre.
 

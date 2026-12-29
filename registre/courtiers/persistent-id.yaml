@@ -1,0 +1,10 @@
+id: persistent-id
+nom: "Command Precision, Inc."
+domaines: [persistent.id]
+pays: US
+categorie: marketing
+methode: email
+email: privacy@persistent.id
+source_url: https://www.persistent.id/privacy-policy
+verifie_le: "2026-12-29"
+notes: "Adresse que la page de confidentialité du courtier donne pour exercer ses droits, dont l'effacement ou le retrait. Courtier inscrit au registre californien des courtiers en données (CPPA, 2025). Identifie surtout les personnes par appareil ou identifiant publicitaire : une demande par nom et email peut rester sans effet."

@@ -5,7 +5,7 @@
 [![Licence EUPL 1.2](https://img.shields.io/badge/licence-EUPL%201.2-003399)](LICENSE)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-3776AB)](outil/pyproject.toml)
 [![CI](https://github.com/gridboy/libroubli/actions/workflows/ci.yml/badge.svg)](https://github.com/gridboy/libroubli/actions/workflows/ci.yml)
-[![Registre : 556 courtiers](https://img.shields.io/badge/registre-556%20courtiers-2E7D32)](registre/courtiers)
+[![Registre : 612 courtiers](https://img.shields.io/badge/registre-612%20courtiers-2E7D32)](registre/courtiers)
 [![RGPD et CCPA](https://img.shields.io/badge/droit-RGPD%20%C2%B7%20CCPA-6A1B9A)](#quelle-loi-pour-vous)
 
 Des centaines de sites collectent votre nom, votre adresse, votre téléphone et votre adresse email, puis les revendent ou les affichent à qui les cherche. Le RGPD vous donne le droit d'exiger l'effacement (article 17). Le faire à la main, site par site, prend des semaines.
@@ -213,15 +213,15 @@ Libroubli ne fournit pas de serveur MCP : la ligne de commande suffit à un assi
 
 ## Le registre des courtiers
 
-Le registre décrit 556 courtiers dans `registre/courtiers/`, un fichier YAML par courtier :
+Le registre décrit 612 courtiers dans `registre/courtiers/`, un fichier YAML par courtier :
 
 | Catégorie | Courtiers |
 |---|---|
 | `people_search` : sites de recherche de personnes | 501 |
-| `b2b_contacts` : bases de contacts professionnels (Lusha, ZoomInfo, Apollo…) | 22 |
-| `marketing` : données marketing (Acxiom France, Criteo…) | 33 |
+| `b2b_contacts` : bases de contacts professionnels (Lusha, ZoomInfo, Apollo…) | 29 |
+| `marketing` : données marketing (Acxiom France, Criteo…) | 82 |
 
-357 courtiers acceptent une demande par email, 198 un formulaire, 1 un portail dédié. 18 fiches marquent un courtier fermé et 25 un contact injoignable : Libroubli ne leur écrit pas. Chaque fiche cite une source et une date de contrôle. Pour les fiches importées de Persprotect, la source peut être le guide Persprotect et la date celle du jeu de données, tant que personne n'a relu la fiche. `libroubli envoyer` vous prévient quand une fiche date de plus d'un an. Le validateur refuse toute fiche dont le contact passe par une messagerie gratuite comme Gmail : rien ne garantit que cette adresse appartienne au courtier.
+413 courtiers acceptent une demande par email, 198 un formulaire, 1 un portail dédié. 18 fiches marquent un courtier fermé et 25 un contact injoignable : Libroubli ne leur écrit pas. Chaque fiche cite une source et une date de contrôle. Pour les fiches importées de Persprotect, la source peut être le guide Persprotect et la date celle du jeu de données, tant que personne n'a relu la fiche. `libroubli envoyer` vous prévient quand une fiche date de plus d'un an. Le validateur refuse toute fiche dont le contact passe par une messagerie gratuite comme Gmail : rien ne garantit que cette adresse appartienne au courtier.
 
 D'autres outils peuvent réutiliser ce registre librement.
 
