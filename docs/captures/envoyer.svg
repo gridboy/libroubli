@@ -34,16 +34,16 @@ text{font:14px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:#DCE3EE
 <text x="18" y="509" xml:space="preserve">Ignoré : USA Public Data Search (contact injoignable, voir sa fiche)</text>
 <text x="18" y="530" xml:space="preserve">Ignoré : US People Search (contact injoignable, voir sa fiche)</text>
 <text x="18" y="551" xml:space="preserve">Ignoré : Veriforia/Dataveria network (courtier fermé, voir sa fiche)</text>
-<text x="18" y="572" xml:space="preserve">284 courtier(s) retenu(s) sont installés hors de l&#x27;EEE, sans lien établi avec le </text>
+<text x="18" y="572" xml:space="preserve">283 courtier(s) retenu(s) sont installés hors de l&#x27;EEE, sans lien établi avec le </text>
 <text x="18" y="593" xml:space="preserve">  public européen : ils ne vous connaissent peut-être pas, et votre lettre leur </text>
 <text x="18" y="614" xml:space="preserve">  apprend votre nom. Ajoutez --vise-ue pour les écarter.</text>
 <text x="18" y="635" xml:space="preserve">Les lettres citent seulement elodie@example.org, pas votre autre adresse. Mettez </text>
 <text x="18" y="656" xml:space="preserve">  citer_tous_emails à true dans profil.json pour les citer.</text>
-<text x="18" y="677" xml:space="preserve">148 lettre(s) prévue(s), 3 au plus aujourd&#x27;hui et 20 au plus par heure.</text>
+<text x="18" y="677" xml:space="preserve">147 lettre(s) prévue(s), 3 au plus aujourd&#x27;hui et 20 au plus par heure.</text>
 <text x="18" y="698" xml:space="preserve">Envoyez depuis elodie@example.org</text>
-<text x="18" y="719" xml:space="preserve">  1. support@addressscoop.com — GDPR Article 17 erasure request [ref 25f2a374]</text>
-<text x="18" y="740" xml:space="preserve">  2. privacy.officer@adstradata.com — GDPR Article 17 erasure request [ref 797ff702]</text>
-<text x="18" y="761" xml:space="preserve">  3. info@arrests.org — GDPR Article 17 erasure request [ref 745911c5]</text>
+<text x="18" y="719" xml:space="preserve">  1. support@addressscoop.com — GDPR Article 17 erasure request [ref 2febb140]</text>
+<text x="18" y="740" xml:space="preserve">  2. privacy.officer@adstradata.com — GDPR Article 17 erasure request [ref 6c1dbb11]</text>
+<text x="18" y="761" xml:space="preserve">  3. info@arrests.org — GDPR Article 17 erasure request [ref 29aabd08]</text>
 <text x="18" y="782" xml:space="preserve">Lettres envoyées ? numéros séparés par des virgules, t = toutes, vide = aucune : t</text>
-<text x="18" y="803" xml:space="preserve">Bilan : 3 confirmée(s), 0 non confirmée(s), 145 restante(s).</text>
+<text x="18" y="803" xml:space="preserve">Bilan : 3 confirmée(s), 0 non confirmée(s), 144 restante(s).</text>
 </svg>

@@ -4,8 +4,9 @@ domaines:
 - opengovny.com
 pays: US
 categorie: people_search
-methode: email
-email: info@empirecenter.org
-source_url: https://persprotect.com/data-broker-opt-out
-verifie_le: '2026-12-15'
+methode: formulaire
+formulaire_url: https://opengovny.com/contact
+source_url: https://opengovny.com/contact
+verifie_le: '2026-12-29'
 licence_source: Persprotect, CC BY 4.0
+notes: "Le site ne publie aucune page de confidentialité. Son seul contact est le formulaire de la page Contact. La fiche écrivait à info@empirecenter.org, adresse absente du site. Vérifié le 2026-12-29."
