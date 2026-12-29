@@ -36,3 +36,18 @@ def test_categories_du_guide():
 
 def test_categorie_de_la_page_d_accueil():
     assert f"people_search de {CATEGORIES['people_search']} courtiers" in _lire("docs/index.html")
+
+
+def test_faq_de_la_page_d_accueil_et_donnees_structurees():
+    """Les moteurs écartent une FAQ structurée qui ne correspond pas au texte visible."""
+    import json
+    from html import unescape
+    page = _lire("docs/index.html")
+    blocs = [json.loads(b) for b in re.findall(
+        r'<script type="application/ld\+json">(.*?)</script>', page, re.S)]
+    faq = next(b for b in blocs if b["@type"] == "FAQPage")
+    section = page[page.index('id="questions"'):page.index('aria-labelledby="t-contribuer"')]
+    visibles = [(unescape(q), unescape(r)) for q, r in
+                re.findall(r"<h3>(.*?)</h3>\s*<p>(.*?)</p>", section, re.S)]
+    assert visibles and visibles == [
+        (q["name"], q["acceptedAnswer"]["text"]) for q in faq["mainEntity"]]

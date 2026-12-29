@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Si vous utilisez Libroubli ou son registre, citez-les ainsi."
+title: "Libroubli"
+abstract: "Outil libre et registre ouvert de courtiers en données pour exercer le droit à l'effacement (RGPD, CCPA) depuis sa propre messagerie."
+type: software
+authors:
+  - name: "Les contributeurs de Libroubli"
+repository-code: "https://github.com/gridboy/libroubli"
+url: "https://gridboy.github.io/libroubli/"
+license: EUPL-1.2
+version: "0.3.0"
+date-released: "2026-12-29"
+keywords:
+  - RGPD
+  - GDPR
+  - CCPA
+  - data brokers
+  - droit à l'effacement
+  - right to erasure

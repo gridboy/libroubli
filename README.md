@@ -16,6 +16,8 @@ Libroubli est un commun numérique : le code, le registre des courtiers et les m
 
 **Site de présentation : https://gridboy.github.io/libroubli/**
 
+*English summary: [README.en.md](README.en.md).*
+
 ![Libroubli ouvre trois brouillons, l'utilisatrice confirme leur envoi, le bilan compte 3 lettres confirmées et 156 restantes](docs/captures/envoyer.svg)
 
 ## Sommaire
@@ -30,6 +32,7 @@ Libroubli est un commun numérique : le code, le registre des courtiers et les m
 - [Vous gardez la main](#vous-gardez-la-main)
 - [Vos données restent chez vous](#vos-données-restent-chez-vous)
 - [Ce que Libroubli ne fait pas encore](#ce-que-libroubli-ne-fait-pas-encore)
+- [Avec un assistant IA](#avec-un-assistant-ia)
 - [Le registre des courtiers](#le-registre-des-courtiers)
 - [Référence des commandes](#référence-des-commandes)
 - [Feuille de route](#feuille-de-route)
@@ -199,6 +202,15 @@ Libroubli écrit aux courtiers qui ont confirmé l'effacement ou laissé la rela
 - **La détection.** Libroubli ne cherche pas encore où vos données apparaissent. Il écrit aux courtiers des catégories que vous avez acceptées, y compris à ceux qui ne vous connaissent pas. Chaque lettre leur apprend votre nom et votre adresse de contact : utilisez une adresse réservée à ces demandes.
 - **Les sites de fuites et les forums de piratage.** Ces sites ignorent les demandes légales, et Libroubli ne les traite pas.
 
+## Avec un assistant IA
+
+Un assistant comme Claude Code, Codex ou Cursor peut vous guider : il simule les envois, suit vos demandes et note les réponses que vous lui rapportez. Le fichier [`AGENTS.md`](AGENTS.md) lui fixe ses règles, et `.claude/skills/libroubli/` les charge dans Claude Code.
+
+- **Vous envoyez toujours vous-même.** L'assistant ne lance pas `--confirmer` et n'envoie aucun mail. Il vous donne la commande, vous relisez vos brouillons.
+- **Votre identité reste sur votre disque.** L'assistant lit `libroubli envoyer --json` et `libroubli statut --json`, qui ne contiennent ni votre nom ni le texte des lettres. S'il ouvre `profil.json` ou une lettre à votre demande, ce contenu part chez son fournisseur.
+
+Libroubli ne fournit pas de serveur MCP : la ligne de commande suffit à un assistant, sans processus ni dépendance en plus.
+
 ## Le registre des courtiers
 
 Le registre décrit 530 courtiers dans `registre/courtiers/`, un fichier YAML par courtier :
@@ -222,11 +234,11 @@ D'autres outils peuvent réutiliser ce registre librement.
 | `libroubli envoyer [--confirmer] [--max N] [--max-heure N] [--categorie C]` | Simule l'envoi, ou ouvre les brouillons avec `--confirmer`. |
 | `libroubli relancer [--confirmer] [--max N] [--max-heure N]` | Prépare les relances des demandes en retard. |
 | `libroubli verifier [--confirmer] [--max N] [--max-heure N]` | Prépare les demandes d'accès qui vérifient l'effacement. |
-| `libroubli statut` | Liste vos demandes, leur statut, leur échéance et la date de la demande d'accès. Sous le tableau, la rubrique « À faire » donne la suite des demandes bloquées et l'adresse où porter plainte. |
+| `libroubli statut [--json]` | Liste vos demandes, leur statut, leur échéance et la date de la demande d'accès. Sous le tableau, la rubrique « À faire » donne la suite des demandes bloquées et l'adresse où porter plainte. |
 | `libroubli marquer ID STATUT` | Change un statut : `envoyee`, `relancee`, `confirmee`, `refusee`, `action_requise`. `ID` est l'id du courtier ou la référence de la lettre, qui marque tous les courtiers qu'elle couvre. `non_envoyee` retire une demande confirmée par erreur. `envoyee` sur un courtier à formulaire note la démarche que vous venez de faire. |
 | `libroubli migrer --depuis DIR --pays XX [--etat XX]` | Reprend le profil et l'historique du prototype. |
 
-Les options `--registre DIR` et `--donnees DIR` s'appliquent à toutes les commandes.
+Les options `--registre DIR` et `--donnees DIR` s'appliquent à toutes les commandes. `envoyer`, `relancer` et `verifier` acceptent aussi `--json` en simulation : la sortie liste les lettres prévues sans leur texte, pour un script ou un assistant.
 
 <details>
 <summary>Migrer depuis le prototype</summary>
