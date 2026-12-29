@@ -23,6 +23,7 @@ class Courtier:
     vise_ue: str = "inconnu"
     identifiants_requis: tuple[str, ...] = ()
     sante: str = "ok"
+    verifie_le: str = ""
 
     @property
     def joignable(self) -> bool:
@@ -89,6 +90,7 @@ def _courtier(d: dict) -> Courtier:
         notes=d.get("notes"), vise_ue=_vise_ue(d.get("vise_ue")),
         identifiants_requis=tuple(d.get("identifiants_requis") or ()),
         sante=d.get("sante") or "ok",
+        verifie_le=str(d.get("verifie_le") or ""),  # YAML rend une date si la valeur est nue
     )
 
 

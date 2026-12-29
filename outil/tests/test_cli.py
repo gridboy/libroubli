@@ -703,3 +703,23 @@ def test_statut_sans_registre_ni_profil(tmp_path, donnees, capsys):
                      "statut"]) == 0
     sortie = capsys.readouterr().out
     assert "relance sans réponse" in sortie and "Plainte" not in sortie
+
+
+def test_envoyer_avertit_des_fiches_de_plus_d_un_an(registre_test, donnees, capsys):
+    ecrire_profil(donnees)
+    lancer(registre_test, donnees, "envoyer")
+    assert "datent de plus d'un an" not in capsys.readouterr().out
+    fiche = registre_test / "courtiers" / "fr-exemple.yaml"
+    # Date nue : YAML la lit comme une date, pas comme un texte.
+    fiche.write_text(fiche.read_text(encoding="utf-8").replace("'2026-12-15'", "2020-01-01"),
+                     encoding="utf-8")
+    lancer(registre_test, donnees, "envoyer")
+    assert "1 fiche(s) du registre datent de plus d'un an" in capsys.readouterr().out
+
+
+def test_lettre_longue_rappelle_de_coller(registre_test, donnees, capsys, monkeypatch):
+    ecrire_profil(donnees)
+    monkeypatch.setenv("LIBROUBLI_MAILTO_MAX", "200")
+    monkeypatch.setattr(builtins, "input", lambda invite="": "")
+    lancer(registre_test, donnees, "envoyer", "--confirmer", "--max", "1")
+    assert "Collez-le dans le message" in capsys.readouterr().out

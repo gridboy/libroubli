@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 574" role="img" aria-labelledby="t">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 616" role="img" aria-labelledby="t">
 <title id="t">Ouvrir les brouillons et confirmer</title>
 <style>
 text{font:14px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:#DCE3EE}
 .c{fill:#9DB4FF}
 .b{fill:#6B7690}
 </style>
-<rect width="840" height="574" rx="10" fill="#172036"/>
+<rect width="840" height="616" rx="10" fill="#172036"/>
 <rect width="840" height="34" rx="10" fill="#222C47"/>
 <rect y="24" width="840" height="10" fill="#222C47"/>
 <circle cx="20" cy="17" r="5" fill="#6B7690"/><circle cx="38" cy="17" r="5" fill="#6B7690"/><circle cx="56" cy="17" r="5" fill="#6B7690"/>
@@ -19,19 +19,21 @@ text{font:14px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:#DCE3EE
 <text x="18" y="194" xml:space="preserve">Ignoré : GovernmentRegistry.org (contact injoignable, voir sa fiche)</text>
 <text x="18" y="215" xml:space="preserve">Ignoré : Homemetry (property-directory network) (courtier fermé, voir sa fiche)</text>
 <text x="18" y="236" xml:space="preserve">Ignoré : IDTrue (courtier fermé, voir sa fiche)</text>
-<text x="18" y="257" xml:space="preserve">Ignoré : ncprofiles.com (courtier fermé, voir sa fiche)</text>
-<text x="18" y="278" xml:space="preserve">Ignoré : RhodeIslandPeopleRecords.org (contact injoignable, voir sa fiche)</text>
-<text x="18" y="299" xml:space="preserve">Ignoré : SeekHD (courtier fermé, voir sa fiche)</text>
-<text x="18" y="320" xml:space="preserve">Ignoré : SimpleContacts (courtier fermé, voir sa fiche)</text>
-<text x="18" y="341" xml:space="preserve">Ignoré : USA Public Data Search (contact injoignable, voir sa fiche)</text>
-<text x="18" y="362" xml:space="preserve">Ignoré : Veriforia/Dataveria network (courtier fermé, voir sa fiche)</text>
-<text x="18" y="383" xml:space="preserve">Les lettres citent seulement elodie@example.org, pas votre autre adresse. Mettez </text>
-<text x="18" y="404" xml:space="preserve">  citer_tous_emails à true dans profil.json pour les citer.</text>
-<text x="18" y="425" xml:space="preserve">161 lettre(s) prévue(s), 3 au plus aujourd&#x27;hui et 20 au plus par heure.</text>
-<text x="18" y="446" xml:space="preserve">Envoyez depuis elodie@example.org</text>
-<text x="18" y="467" xml:space="preserve">  1. support@addressscoop.com — GDPR Article 17 erasure request [ref d7c00d2b]</text>
-<text x="18" y="488" xml:space="preserve">  2. privacy.officer@adstradata.com — GDPR Article 17 erasure request [ref 211fc147]</text>
-<text x="18" y="509" xml:space="preserve">  3. info@arrests.org — GDPR Article 17 erasure request [ref 2597fe83]</text>
-<text x="18" y="530" xml:space="preserve">Lettres envoyées ? numéros séparés par des virgules, t = toutes, vide = aucune : t</text>
-<text x="18" y="551" xml:space="preserve">Bilan : 3 confirmée(s), 0 non confirmée(s), 158 restante(s).</text>
+<text x="18" y="257" xml:space="preserve">Ignoré : Kiwi Searches (contact injoignable, voir sa fiche)</text>
+<text x="18" y="278" xml:space="preserve">Ignoré : ncprofiles.com (courtier fermé, voir sa fiche)</text>
+<text x="18" y="299" xml:space="preserve">Ignoré : PhoneNumberInfo.us (contact injoignable, voir sa fiche)</text>
+<text x="18" y="320" xml:space="preserve">Ignoré : RhodeIslandPeopleRecords.org (contact injoignable, voir sa fiche)</text>
+<text x="18" y="341" xml:space="preserve">Ignoré : SeekHD (courtier fermé, voir sa fiche)</text>
+<text x="18" y="362" xml:space="preserve">Ignoré : SimpleContacts (courtier fermé, voir sa fiche)</text>
+<text x="18" y="383" xml:space="preserve">Ignoré : USA Public Data Search (contact injoignable, voir sa fiche)</text>
+<text x="18" y="404" xml:space="preserve">Ignoré : Veriforia/Dataveria network (courtier fermé, voir sa fiche)</text>
+<text x="18" y="425" xml:space="preserve">Les lettres citent seulement elodie@example.org, pas votre autre adresse. Mettez </text>
+<text x="18" y="446" xml:space="preserve">  citer_tous_emails à true dans profil.json pour les citer.</text>
+<text x="18" y="467" xml:space="preserve">159 lettre(s) prévue(s), 3 au plus aujourd&#x27;hui et 20 au plus par heure.</text>
+<text x="18" y="488" xml:space="preserve">Envoyez depuis elodie@example.org</text>
+<text x="18" y="509" xml:space="preserve">  1. support@addressscoop.com — GDPR Article 17 erasure request [ref e9bcfa14]</text>
+<text x="18" y="530" xml:space="preserve">  2. privacy.officer@adstradata.com — GDPR Article 17 erasure request [ref 5b5721b1]</text>
+<text x="18" y="551" xml:space="preserve">  3. info@arrests.org — GDPR Article 17 erasure request [ref 832ea955]</text>
+<text x="18" y="572" xml:space="preserve">Lettres envoyées ? numéros séparés par des virgules, t = toutes, vide = aucune : t</text>
+<text x="18" y="593" xml:space="preserve">Bilan : 3 confirmée(s), 0 non confirmée(s), 156 restante(s).</text>
 </svg>

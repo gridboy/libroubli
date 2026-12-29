@@ -111,7 +111,7 @@ Répondez `o` pour accepter, ou appuyez sur Entrée pour refuser. Sans aucune ca
 
 ![Session libroubli init](docs/captures/init.svg)
 
-Libroubli écrit votre profil dans `~/.local/share/libroubli/profil.json`. Seul votre compte utilisateur peut le lire.
+Libroubli écrit votre profil dans `~/.local/share/libroubli/profil.json`. Sous macOS et Linux, seul votre compte peut le lire (droits 0600). Sous Windows, ces droits n'existent pas : le fichier a la protection de votre dossier utilisateur, que les autres comptes sans droits d'administrateur ne lisent pas.
 
 Pour recommencer depuis le début : `libroubli init --force`. Cette commande écrase le profil existant, mais garde l'historique de vos demandes.
 
@@ -232,7 +232,7 @@ Libroubli procède ainsi :
 
 Les hébergeurs de messagerie bloquent les comptes qui envoient trop de mails, sur la journée mais aussi sur l'heure. Un utilisateur a vu son hébergeur OVH refuser l'expéditeur après une trentaine de lettres envoyées en un peu plus d'une heure, alors que 40 lettres parties de Gmail le même jour sont passées. Libroubli applique donc deux plafonds :
 
-- **50 lettres par jour**, à changer avec `--max N`. Relancez `libroubli envoyer --confirmer` le lendemain pour continuer. La catégorie `people_search` représente environ 161 lettres : comptez quatre jours.
+- **50 lettres par jour**, à changer avec `--max N`. Relancez `libroubli envoyer --confirmer` le lendemain pour continuer. La catégorie `people_search` représente environ 159 lettres : comptez quatre jours.
 - **20 lettres sur 60 minutes glissantes**, à changer avec `--max-heure N`. Quand ce plafond arrête l'envoi, le terminal affiche l'heure à partir de laquelle relancer la commande : `Plafond horaire atteint : relancez la commande après 11:42 pour continuer.`
 
 Les deux plafonds comptent les lettres confirmées, relances et demandes d'accès comprises.
@@ -243,7 +243,9 @@ Pour n'envoyer qu'une catégorie : `libroubli envoyer --confirmer --categorie pe
 
 ### Les lettres trop longues
 
-Un lien `mailto:` a une taille limite : 1 800 caractères sous Windows, 8 000 ailleurs. Au-delà, Libroubli ouvre un brouillon avec le destinataire et l'objet seulement, et copie le texte dans le presse-papiers. Collez-le dans le corps du message avant d'envoyer. Libroubli traite ces lettres une à une.
+Un lien `mailto:` a une taille limite : 1 800 caractères sous Windows, 8 000 ailleurs. Au-delà, Libroubli ouvre un brouillon avec le destinataire et l'objet seulement, et copie le texte dans le presse-papiers. Le terminal vous le rappelle. Collez le texte dans le corps du message avant d'envoyer : un brouillon parti vide ne contient ni votre demande ni votre nom. Libroubli traite ces lettres une à une.
+
+Sous Windows, toutes les lettres RGPD dépassent cette limite : comptez un collage par lettre.
 
 Si votre messagerie coupe les lettres, abaissez la limite : `LIBROUBLI_MAILTO_MAX=1500 libroubli envoyer --confirmer`.
 
@@ -344,7 +346,7 @@ Libroubli range tout dans `~/.local/share/libroubli/`, sur toutes les plateforme
 | `profil.json` | Votre identité et vos préférences. |
 | `libroubli.sqlite` | L'historique : courtier, loi, statut, dates, référence, et l'adresse du courtier à laquelle la lettre est partie. Cette adresse figure déjà dans le registre public. |
 
-Le dossier et les fichiers ne sont lisibles que par votre compte. Libroubli n'envoie rien sur Internet : seule votre messagerie envoie les lettres.
+Sous macOS et Linux, le dossier et les fichiers ne sont lisibles que par votre compte. Sous Windows, ils ont la protection de votre dossier utilisateur. Libroubli n'envoie rien sur Internet : seule votre messagerie envoie les lettres.
 
 Pour utiliser un autre dossier, par exemple sur une clé chiffrée : `--donnees /chemin/du/dossier`, ou la variable `LIBROUBLI_DONNEES`.
 

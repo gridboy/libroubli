@@ -10,13 +10,24 @@
 - `libroubli statut` affiche une rubrique « À faire » : relance restée sans réponse, refus, action attendue de votre part. Elle donne l'adresse où porter plainte, celle de la CNIL pour un résident français.
 - Après une relance, l'échéance tombe 14 jours plus tard. Avant, Libroubli recomptait un mois, ou 45 jours pour le CCPA, alors que la lettre laisse 8 jours ou 10 jours ouvrés. Vos relances déjà enregistrées gardent leur échéance.
 
+### Documentation
+
+- Le README et le GUIDE précisent que les droits 0600 du profil valent sous macOS et Linux. Sous Windows, le dossier utilisateur protège le fichier.
+- Le README ne dit plus que chaque fiche porte sa date de vérification : pour une fiche importée et jamais relue, c'est la date du jeu de données Persprotect.
+
 ### Lettres
 
 - Le champ `pages` du profil range par courtier les pages qui vous affichent. La lettre adressée à ce courtier les cite, et lui seul les reçoit.
 - Une lettre commune à plusieurs sites ne réunit plus que des courtiers du même pays et du même `vise_ue`. La loi citée vaut ainsi pour chacun. Aucun groupe du registre actuel ne change.
 
+### Envoi
+
+- Quand une lettre passe par le presse-papiers, le terminal rappelle de coller le texte avant d'envoyer. Sous Windows, toutes les lettres RGPD suivent ce chemin, et rien ne signalait que le brouillon s'ouvrait vide.
+- `libroubli envoyer` prévient quand des fiches du registre datent de plus d'un an.
+
 ### Registre
 
+- Kiwi Searches et PhoneNumberInfo.us passent en injoignables : leur domaine n'a aucun serveur de messagerie, vos lettres ne pouvaient pas arriver. Une résidente française qui accepte `people_search` a maintenant 159 lettres à envoyer.
 - La CI lance le contrôle des contacts depuis la branche de base. Avant, une PR pouvait réécrire ce script et masquer une adresse qu'elle modifiait.
 - Le contrôle signale au relecteur une adresse ou un formulaire dont le domaine ne figure pas dans les `domaines` de la fiche : il doit alors prouver le lien avec le courtier. Il lit ces domaines dans la branche de base et affiche toute modification du champ `domaines`.
 - Le schéma refuse un `formulaire_url` qui ne commence pas par `http://` ou `https://` suivi d'un nom d'hôte.
