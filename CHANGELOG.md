@@ -1,5 +1,11 @@
 # Journal des versions
 
+## Non publié
+
+### Registre
+
+- RealtyHop : la fiche écrit à `privacy@realtyhop.com`, l'adresse que donne la politique de confidentialité du site. L'ancienne adresse n'y figure pas.
+
 ## v0.4.0 (29 décembre 2026)
 
 Cette version poursuit les corrections de l'audit et ouvre Libroubli aux assistants IA. Elle retire la commande `libroubli migrer` : lisez la rubrique « Retrait » si vous venez du prototype.
