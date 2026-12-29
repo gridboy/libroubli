@@ -2,7 +2,7 @@
 
 **Get your personal data erased from data brokers, from your own mailbox.**
 
-Libroubli is a free command-line tool. It knows more than 500 data brokers, picks the law that protects you (GDPR or CCPA), writes each erasure request and opens it as a draft in your mail client. You read the draft and send it yourself. Libroubli then tracks the legal deadlines and prepares the reminders.
+Libroubli is a free command-line tool. It knows more than 600 data brokers, picks the law that protects you (GDPR or CCPA), writes each erasure request and opens it as a draft in your mail client. You read the draft and send it yourself. Libroubli then tracks the legal deadlines and prepares the reminders.
 
 The full documentation is in French: [README](README.md), [step-by-step guide](GUIDE.md) and [wiki](https://github.com/gridboy/libroubli/wiki). The command names, prompts and messages of the tool are in French too. Letters to brokers outside France, Belgium, Switzerland and Luxembourg are in English.
 
