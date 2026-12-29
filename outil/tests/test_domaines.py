@@ -1,9 +1,7 @@
-import socket
 
 import pytest
 
 from libroubli.domaines import LISTE_BLANCHE_DEFAUT, est_conserve
-from libroubli.migration import domaine_de
 from libroubli.registre import Courtier
 
 
@@ -11,20 +9,6 @@ def _courtier(*domaines: str) -> Courtier:
     return Courtier(id="c", nom="C", domaines=tuple(domaines), pays="US",
                     categorie="people_search", methode="email", email=None,
                     formulaire_url=None, groupe=None, notes=None)
-
-
-def test_domaine_sous_domaine(monkeypatch):
-    def interdit(*a, **k):
-        raise AssertionError("accès réseau")
-    monkeypatch.setattr(socket.socket, "connect", interdit)
-    assert domaine_de("https://fr.linkedin.com/in/x") == "linkedin.com"
-    assert domaine_de("privacy@Lusha.com") == "lusha.com"
-    assert domaine_de("https://www.exemple.co.uk/") == "exemple.co.uk"
-    assert domaine_de("privacy@peopleconnect.us.com") == "peopleconnect.us.com"
-
-
-def test_domaine_sans_suffixe_public():
-    assert domaine_de("http://Localhost:8080/x") == "localhost"
 
 
 def test_liste_blanche_defaut():

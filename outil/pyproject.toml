@@ -9,7 +9,7 @@ description = "Envoie des demandes d'effacement RGPD/CCPA aux courtiers en donnÃ
 requires-python = ">=3.11"
 license = "EUPL-1.2"
 license-files = ["LICENSE"]
-dependencies = ["PyYAML", "Jinja2", "tldextract"]
+dependencies = ["PyYAML", "Jinja2"]
 
 [project.optional-dependencies]
 test = ["pytest", "jsonschema"]

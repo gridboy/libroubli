@@ -236,18 +236,8 @@ D'autres outils peuvent réutiliser ce registre librement.
 | `libroubli verifier [--confirmer] [--max N] [--max-heure N]` | Prépare les demandes d'accès qui vérifient l'effacement. |
 | `libroubli statut [--json]` | Liste vos demandes, leur statut, leur échéance et la date de la demande d'accès. Sous le tableau, la rubrique « À faire » donne la suite des demandes bloquées et l'adresse où porter plainte. |
 | `libroubli marquer ID STATUT` | Change un statut : `envoyee`, `relancee`, `confirmee`, `refusee`, `action_requise`. `ID` est l'id du courtier ou la référence de la lettre, qui marque tous les courtiers qu'elle couvre. `non_envoyee` retire une demande confirmée par erreur. `prolongee` repousse l'échéance quand le courtier annonce un délai supplémentaire. `envoyee` sur un courtier à formulaire note la démarche que vous venez de faire. |
-| `libroubli migrer --depuis DIR --pays XX [--etat XX]` | Reprend le profil et l'historique du prototype. |
 
 Les options `--registre DIR` et `--donnees DIR` s'appliquent à toutes les commandes. `envoyer`, `relancer` et `verifier` acceptent aussi `--json` en simulation : la sortie liste les lettres prévues sans leur texte, pour un script ou un assistant.
-
-<details>
-<summary>Migrer depuis le prototype</summary>
-
-`libroubli migrer --depuis DIR --pays FR` reprend votre identité et votre suivi. `DIR` contient vos fichiers `identite.json`, `suivi.json` et `sites.json` : le prototype les écrivait à la racine du dépôt. Pour un profil américain, ajoutez `--etat XX`.
-
-La migration n'accepte aucune catégorie à votre place. Ajoutez celles de votre choix à `consentement_categories` dans `profil.json`. La commande vous rappelle les catégories disponibles. N'utilisez pas `libroubli init --force` après une migration : cette commande remplace tout le profil.
-
-</details>
 
 ## Feuille de route
 
