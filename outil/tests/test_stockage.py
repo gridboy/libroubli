@@ -68,7 +68,7 @@ def test_relance_change_statut(st):
     assert a["statut"] == "relancee"
     assert a["envoyee_le"] == "2026-12-15"
     assert a["relancee_le"] == "2027-01-20"
-    assert a["echeance"] == "2027-02-04"
+    assert a["echeance"] == "2027-02-03"  # 14 jours après la relance, pas un nouveau délai légal
     assert a["ref"] == "REF-1"
     assert st.a_relancer(date(2027, 3, 1)) == []
 
@@ -100,12 +100,53 @@ def test_changer_statut_courtier_inconnu(st):
         st.changer_statut("zz", "refusee")
 
 
-def test_destinataire_non_stocke_en_clair(tmp_path):
+def test_destinataire_note_en_minuscules(st):
+    st.enregistrer_envoi(lettre(), J0)
+    assert par_id(st)["a"]["destinataire"] == "privacy@example.com"
+
+
+def test_deja_demande_faux_si_l_adresse_a_change_sans_reponse(st):
+    st.enregistrer_envoi(lettre(), J0)
+    assert st.deja_demande("a") and st.deja_demande("a", "PRIVACY@example.com")
+    assert not st.deja_demande("a", "dpo@autre.example")
+    st.changer_statut("a", "confirmee")  # le courtier a répondu : l'ancienne adresse marchait
+    assert st.deja_demande("a", "dpo@autre.example")
+
+
+def test_adresse_corrigee_remet_la_demande_a_zero(st):
+    st.enregistrer_envoi(lettre(), J0)
+    st.enregistrer_envoi(lettre(ref="REF-2"), date(2027, 1, 20))  # relance, même adresse
+    st.enregistrer_acces(lettre(), date(2027, 2, 10))
+    st.enregistrer_envoi(lettre(dest="dpo@autre.example", ref="REF-3"), date(2027, 2, 20))
+    a = par_id(st)["a"]
+    assert (a["statut"], a["envoyee_le"], a["echeance"], a["ref"]) == (
+        "envoyee", "2027-02-20", "2027-03-22", "REF-3")
+    assert a["relancee_le"] is None and a["acces_le"] is None
+    assert a["destinataire"] == "dpo@autre.example"
+
+
+def test_base_ancienne_recoit_la_colonne_destinataire(tmp_path):
+    import sqlite3
     chemin = tmp_path / "h.db"
+    cx = sqlite3.connect(chemin)
+    cx.execute("CREATE TABLE demandes (id INTEGER PRIMARY KEY, courtier_id TEXT NOT NULL UNIQUE,"
+               " loi_id TEXT NOT NULL, statut TEXT NOT NULL, envoyee_le TEXT NOT NULL,"
+               " echeance TEXT NOT NULL, relancee_le TEXT, ref TEXT, maj_le TEXT NOT NULL)")
+    cx.execute("INSERT INTO demandes (courtier_id, loi_id, statut, envoyee_le, echeance, maj_le)"
+               " VALUES ('a','rgpd','envoyee','2026-10-01','2026-10-31','2026-10-01')")
+    cx.commit()
+    cx.close()
     with Stockage(chemin) as s:
-        s.enregistrer_envoi(lettre(), J0)
-    brut = chemin.read_bytes().lower()
-    assert b"privacy@example.com" not in brut
+        # Adresse d'origine inconnue : on ne peut pas conclure qu'elle a changé.
+        assert s.deja_demande("a", "dpo@autre.example")
+        assert s.demandes()[0]["destinataire"] is None
+
+
+def test_supprimer_par_id_ou_par_reference(st):
+    st.enregistrer_envoi(lettre(), J0)
+    assert st.supprimer("a") == ["a"]
+    assert st.supprimer("REF-1") == ["b"]
+    assert st.supprimer("REF-1") == [] and st.demandes() == []
 
 
 def test_fichier_cree_en_0600(tmp_path):

@@ -2,6 +2,19 @@
 
 ## Non publié
 
+### Suivi des demandes
+
+- Quand le registre corrige l'adresse d'un courtier qui ne vous a pas répondu, `libroubli envoyer` lui adresse une nouvelle demande. Avant, `libroubli relancer` écrivait à la nouvelle adresse « je vous ai demandé le… », alors que ce courtier n'avait rien reçu. C'était le cas d'arrests.org, de CoreLogic et de Mississippi People Records. L'historique note pour cela l'adresse du courtier à laquelle chaque lettre part : cette adresse figure déjà dans le registre public.
+- `libroubli marquer ID non_envoyee` retire une demande confirmée par erreur. `libroubli envoyer` propose de nouveau la lettre.
+- `libroubli marquer ID envoyee` note une démarche faite par formulaire et calcule son échéance. `statut`, `marquer` et `relancer` suivent alors ce courtier, et `relancer` rappelle l'adresse du formulaire à l'échéance.
+- `libroubli statut` affiche une rubrique « À faire » : relance restée sans réponse, refus, action attendue de votre part. Elle donne l'adresse où porter plainte, celle de la CNIL pour un résident français.
+- Après une relance, l'échéance tombe 14 jours plus tard. Avant, Libroubli recomptait un mois, ou 45 jours pour le CCPA, alors que la lettre laisse 8 jours ou 10 jours ouvrés. Vos relances déjà enregistrées gardent leur échéance.
+
+### Lettres
+
+- Le champ `pages` du profil range par courtier les pages qui vous affichent. La lettre adressée à ce courtier les cite, et lui seul les reçoit.
+- Une lettre commune à plusieurs sites ne réunit plus que des courtiers du même pays et du même `vise_ue`. La loi citée vaut ainsi pour chacun. Aucun groupe du registre actuel ne change.
+
 ### Registre
 
 - La CI lance le contrôle des contacts depuis la branche de base. Avant, une PR pouvait réécrire ce script et masquer une adresse qu'elle modifiait.

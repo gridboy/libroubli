@@ -42,7 +42,7 @@ Libroubli est un commun numérique : le code, le registre des courtiers et les m
 - **Une seule lettre par adresse.** Beaucoup de sites appartiennent au même groupe. Libroubli réunit par exemple les 50 sites d'arrests.org en une seule demande.
 - **Vos sites à conserver restent intacts.** LinkedIn, GitHub, Wikipédia et les registres d'entreprises que vous désignez ne reçoivent jamais de demande.
 - **Le suivi des délais.** Chaque demande porte une référence unique et une échéance : un mois pour le RGPD, 45 jours pour le CCPA. Libroubli prépare la relance quand le délai expire.
-- **Le minimum de données.** Une lettre cite votre nom et votre adresse de contact. Elle ajoute votre adresse postale ou votre téléphone seulement si le courtier les exige pour vous retrouver. Un courtier qui ne vous connaissait pas n'apprend donc ni vos autres adresses email ni votre domicile.
+- **Le minimum de données.** Une lettre cite votre nom et votre adresse de contact. Elle ajoute votre adresse postale ou votre téléphone seulement si le courtier les exige pour vous retrouver, et les pages qui vous affichent sur son site si vous les avez notées dans `pages`. Un courtier qui ne vous connaissait pas n'apprend donc ni vos autres adresses email ni votre domicile.
 - **La vérification de l'effacement.** Quand un courtier confirme l'effacement, ou ne répond pas à la relance, Libroubli prépare une demande d'accès (article 15 du RGPD, « right to know » du CCPA). Le courtier doit alors dire s'il détient encore des données sur vous, d'où elles viennent et à qui il les a transmises.
 
 Exemple de lettre, pour une résidente française qui écrit à un courtier américain :
@@ -188,12 +188,12 @@ Libroubli écrit aux courtiers qui ont confirmé l'effacement ou laissé la rela
 
 - Libroubli ne contacte aucun serveur. Seule votre messagerie envoie les lettres.
 - Votre profil se trouve dans `~/.local/share/libroubli/profil.json`, lisible par vous seul (droits 0600). Changez ce dossier avec `--donnees DIR` ou `LIBROUBLI_DONNEES`.
-- L'historique tient dans une base SQLite locale. Libroubli y note l'identifiant des courtiers contactés, sans leur adresse email.
+- L'historique tient dans une base SQLite locale. Libroubli y note l'identifiant de chaque courtier contacté et l'adresse, publique, à laquelle votre lettre est partie. Si le registre corrige cette adresse avant la réponse du courtier, `libroubli envoyer` prépare une nouvelle demande.
 - Les messages d'erreur citent le champ en cause, jamais sa valeur.
 
 ## Ce que Libroubli ne fait pas encore
 
-- **Les formulaires.** 187 courtiers n'acceptent qu'un formulaire web. `libroubli apercu` vous donne l'adresse du formulaire et le texte à coller.
+- **Les formulaires.** 187 courtiers n'acceptent qu'un formulaire web. `libroubli apercu` vous donne l'adresse du formulaire et le texte à coller. Vous remplissez le formulaire vous-même, puis `libroubli marquer ID envoyee` ouvre le suivi de l'échéance.
 - **Les captchas et les vérifications d'identité.** Certains courtiers les exigent. Vous les traitez vous-même.
 - **La lecture des réponses.** Vous indiquez le résultat avec `libroubli marquer`.
 - **La détection.** Libroubli ne cherche pas encore où vos données apparaissent. Il écrit aux courtiers des catégories que vous avez acceptées, y compris à ceux qui ne vous connaissent pas. Chaque lettre leur apprend votre nom et votre adresse de contact : utilisez une adresse réservée à ces demandes.
@@ -222,8 +222,8 @@ D'autres outils peuvent réutiliser ce registre librement.
 | `libroubli envoyer [--confirmer] [--max N] [--max-heure N] [--categorie C]` | Simule l'envoi, ou ouvre les brouillons avec `--confirmer`. |
 | `libroubli relancer [--confirmer] [--max N] [--max-heure N]` | Prépare les relances des demandes en retard. |
 | `libroubli verifier [--confirmer] [--max N] [--max-heure N]` | Prépare les demandes d'accès qui vérifient l'effacement. |
-| `libroubli statut` | Liste vos demandes, leur statut, leur échéance et la date de la demande d'accès. |
-| `libroubli marquer ID STATUT` | Change un statut : `envoyee`, `relancee`, `confirmee`, `refusee`, `action_requise`. `ID` est l'id du courtier ou la référence de la lettre, qui marque tous les courtiers qu'elle couvre. |
+| `libroubli statut` | Liste vos demandes, leur statut, leur échéance et la date de la demande d'accès. Sous le tableau, la rubrique « À faire » donne la suite des demandes bloquées et l'adresse où porter plainte. |
+| `libroubli marquer ID STATUT` | Change un statut : `envoyee`, `relancee`, `confirmee`, `refusee`, `action_requise`. `ID` est l'id du courtier ou la référence de la lettre, qui marque tous les courtiers qu'elle couvre. `non_envoyee` retire une demande confirmée par erreur. `envoyee` sur un courtier à formulaire note la démarche que vous venez de faire. |
 | `libroubli migrer --depuis DIR --pays XX [--etat XX]` | Reprend le profil et l'historique du prototype. |
 
 Les options `--registre DIR` et `--donnees DIR` s'appliquent à toutes les commandes.

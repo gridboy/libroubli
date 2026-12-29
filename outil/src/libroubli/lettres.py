@@ -52,11 +52,13 @@ class Lettre:
 
 def regrouper(courtiers: Iterable[Courtier]) -> list[list[Courtier]]:
     """Un groupe par adresse email (casse ignorée), dans l'ordre de première apparition.
-    Les courtiers sans email sont exclus."""
-    groupes: dict[str, list[Courtier]] = {}
+    Les courtiers sans email sont exclus. Le pays et `vise_ue` entrent dans la clé :
+    la loi d'une lettre vaut ainsi pour tous ses courtiers."""
+    groupes: dict[tuple, list[Courtier]] = {}
     for c in courtiers:
         if c.email:
-            groupes.setdefault(c.email.lower(), []).append(c)
+            cle = (c.email.lower(), c.pays.split("-")[0], c.vise_ue)
+            groupes.setdefault(cle, []).append(c)
     return list(groupes.values())
 
 
@@ -84,7 +86,8 @@ def rediger(profil: Profil, groupe: list[Courtier], registre: Registre,
                       undefined=StrictUndefined, keep_trailing_newline=True)
     corps = env.get_template(f"{choix.loi_id}/{choix.langue}/{type_}.txt.j2").render(
         profil=profil, courtiers=groupe,
-        noms_courtiers=", ".join(dict.fromkeys(c.nom for c in groupe)), urls=[],
+        noms_courtiers=", ".join(dict.fromkeys(c.nom for c in groupe)),
+        urls=list(dict.fromkeys(u for c in groupe for u in profil.pages.get(c.id, []))),
         date_envoi=date_txt, loi=registre.lois[choix.loi_id], choix=choix, ref=ref, plainte=plainte,
         identifiants_requis=identifiants)
     # Le bloc d'identité se termine par un saut de ligne : on évite la double ligne vide.

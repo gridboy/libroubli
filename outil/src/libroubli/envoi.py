@@ -128,7 +128,7 @@ def traiter_lot(lettres: list[Lettre], stockage: Stockage, messagerie: Messageri
         longueur_max = longueur_max_mailto()
     if not relance and not acces:
         lettres = [l for l in lettres
-                   if not all(stockage.deja_demande(c) for c in l.courtier_ids)]
+                   if not all(stockage.deja_demande(c, l.destinataire) for c in l.courtier_ids)]
     marge = max(0, max_par_jour - stockage.envois_du_jour(aujourdhui))
     limite_horaire = False
     if max_par_heure is not None:

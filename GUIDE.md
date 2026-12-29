@@ -133,7 +133,8 @@ Pour recommencer depuis le début : `libroubli init --force`. Cette commande éc
   "conserver_domaines": ["monentreprise.fr"],
   "consentement_categories": ["people_search"],
   "email_contact": "elodie@example.org",
-  "citer_tous_emails": false
+  "citer_tous_emails": false,
+  "pages": {"radaris": ["https://radaris.com/p/Elodie/Exemple/"]}
 }
 ```
 
@@ -146,6 +147,9 @@ Pour recommencer depuis le début : `libroubli init --force`. Cette commande éc
 | `conserver_domaines` | Les sites qui ne doivent **jamais** recevoir de demande. |
 | `consentement_categories` | Les catégories acceptées à la question précédente. Ajoutez ou retirez-en ici. |
 | `citer_tous_emails` | `false` par défaut : les lettres ne citent que `email_contact`. Mettez `true` pour citer toutes vos adresses. |
+| `pages` | Les pages qui vous affichent, rangées par identifiant de courtier. Seule la lettre adressée à ce courtier les cite. |
+
+**Notez les pages qui vous affichent.** Un site de recherche de personnes classe ses fiches par nom et par ville : avec votre nom et une adresse email qu'il n'a jamais vue, il peut répondre qu'il ne vous trouve pas. Si vous avez trouvé votre fiche sur son site, copiez son adresse dans `pages`. La lettre la cite sous « Pages me concernant », et le courtier sait quelle fiche effacer.
 
 Une lettre ne contient votre téléphone, votre adresse, votre ville ou vos alias que si le courtier les exige pour vous identifier. Les autres lettres s'en tiennent à votre nom et à votre adresse de contact. Si votre profil ne contient pas une donnée exigée, le terminal nomme le courtier et le champ à remplir.
 
@@ -253,7 +257,13 @@ libroubli apercu --courtier acxiom-fr
 
 La commande affiche l'adresse du formulaire et le texte à coller dans le champ de message. Remplissez le formulaire vous-même dans votre navigateur.
 
-Libroubli ne garde pas encore trace de ces demandes : notez-les de votre côté.
+Une fois le formulaire envoyé, notez la démarche :
+
+```
+libroubli marquer acxiom-fr envoyee
+```
+
+Libroubli enregistre la date du jour et calcule l'échéance. Le courtier apparaît dans `libroubli statut`, et vous notez sa réponse comme pour une lettre. À l'échéance, `libroubli relancer` vous rappelle l'adresse du formulaire : Libroubli ne peut pas relancer ce courtier à votre place.
 
 ## 8. Suivre les réponses
 
@@ -282,7 +292,10 @@ libroubli marquer 3f41f29a refusee
 | `confirmee` | Le courtier confirme l'effacement. |
 | `refusee` | Le courtier refuse ou affirme ne détenir aucune donnée. |
 | `action_requise` | Le courtier vous demande quelque chose : vérifier votre identité, remplir un formulaire, cliquer un lien de confirmation. |
-| `envoyee` et `relancee` | Libroubli les pose lui-même. Utilisez `envoyee` pour annuler un marquage par erreur. |
+| `envoyee` et `relancee` | Libroubli les pose lui-même. Utilisez `envoyee` pour annuler un marquage par erreur, ou pour noter une démarche faite par formulaire (étape 7). |
+| `non_envoyee` | Vous avez confirmé une lettre qui n'est pas partie. Libroubli retire la demande et `libroubli envoyer` propose de nouveau la lettre. |
+
+Sous le tableau, `libroubli statut` affiche une rubrique « À faire » pour les demandes bloquées : relance restée sans réponse, refus, action attendue de votre part. Elle donne l'adresse où porter plainte quand la loi invoquée désigne une autorité.
 
 Répondez aux courtiers depuis votre adresse de contact, en gardant la référence dans l'objet. Un courtier peut exiger une preuve d'identité s'il a un doute raisonnable sur qui vous êtes. Ne lui envoyez que le strict nécessaire, et masquez sur une pièce d'identité le numéro et la photo s'ils ne lui servent pas.
 
@@ -297,9 +310,11 @@ libroubli relancer --confirmer
 
 La relance concerne les demandes au statut `envoyee` dont l'échéance est passée. Elle reprend la référence et la date de la première lettre, et rappelle le délai légal. Le déroulé est le même qu'à l'étape 6 : brouillons par lots, confirmation, plafonds d'envoi.
 
-Libroubli relance une seule fois : la demande passe au statut `relancee`. Pour un courtier résident de l'Union européenne ou qui vise le public européen, la relance mentionne la possibilité d'une plainte auprès de l'autorité de protection des données. En France, c'est la CNIL : https://www.cnil.fr/fr/plaintes.
+Libroubli relance une seule fois : la demande passe au statut `relancee`, avec une nouvelle échéance 14 jours plus tard. La lettre laisse 8 jours au courtier sous le RGPD et 10 jours ouvrés sous le CCPA. Pour un courtier résident de l'Union européenne ou qui vise le public européen, la relance mentionne la possibilité d'une plainte auprès de l'autorité de protection des données. En France, c'est la CNIL : https://www.cnil.fr/fr/plaintes.
 
 Lancez `libroubli relancer` une fois par semaine : la commande ne fait rien tant qu'aucune échéance n'est dépassée.
+
+**Si le registre a corrigé l'adresse d'un courtier.** Votre première lettre est partie vers une adresse qui ne fonctionnait pas : le courtier ne l'a pas reçue, et une relance lui reprocherait un silence dont il n'est pas responsable. `libroubli relancer` vous le signale, et `libroubli envoyer` prépare une nouvelle demande à la bonne adresse. Le délai légal repart de ce nouvel envoi.
 
 ## 10. Vérifier l'effacement
 
@@ -327,7 +342,7 @@ Libroubli range tout dans `~/.local/share/libroubli/`, sur toutes les plateforme
 | Fichier | Contenu |
 |---|---|
 | `profil.json` | Votre identité et vos préférences. |
-| `libroubli.sqlite` | L'historique : courtier, loi, statut, dates, référence. Libroubli n'y copie pas l'adresse email des courtiers. |
+| `libroubli.sqlite` | L'historique : courtier, loi, statut, dates, référence, et l'adresse du courtier à laquelle la lettre est partie. Cette adresse figure déjà dans le registre public. |
 
 Le dossier et les fichiers ne sont lisibles que par votre compte. Libroubli n'envoie rien sur Internet : seule votre messagerie envoie les lettres.
 
@@ -349,7 +364,7 @@ Pour tout effacer : supprimez le dossier `~/.local/share/libroubli/`.
 | `Presse-papiers indisponible : ...` | Installez `wl-copy` ou `xclip` sous Linux. |
 | `libroubli.exe` bloqué sous Windows (« stratégie Device Guard », « Accès refusé ») | Lancez `.venv\Scripts\python -m libroubli` à la place de `libroubli` (étape 2). |
 | `Courtier inconnu : ...` | Vérifiez l'identifiant avec `ls registre/courtiers`. |
-| `Aucune demande pour : ...` | Ce courtier n'a pas de demande enregistrée : lettre non confirmée, ou courtier à formulaire. |
+| `Aucune demande pour : ...` | Ce courtier n'a pas de demande enregistrée : lettre non confirmée, ou identifiant mal écrit. Pour un courtier à formulaire, seul `marquer ID envoyee` ouvre le suivi. |
 | `Aucune lettre à envoyer.` | Toutes les demandes sont parties, ou tous les courtiers restants passent par un formulaire (étape 7). |
 
 Un courtier a changé d'adresse ou manque au registre ? [Signalez-le](https://github.com/gridboy/libroubli/issues/new?labels=courtier).
