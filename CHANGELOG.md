@@ -7,6 +7,7 @@
 - RealtyHop : la fiche écrit à `privacy@realtyhop.com`, l'adresse que donne la politique de confidentialité du site. L'ancienne adresse n'y figure pas.
 - FreePeopleSearch.io et USPeopleSearch : Libroubli ne leur écrit plus. Les deux sites ont refusé la connexion depuis un accès internet français, personne n'a pu lire leur politique de confidentialité ni confirmer l'adresse de leur fiche.
 - FuryForums : la politique de confidentialité du site confirme `privacy@verticalscope.com`.
+- TeamUnify, devenu SportsEngine Motion : la fiche écrit à `privacy@sportsengine.com`, l'adresse de la politique de confidentialité de SportsEngine. L'ancienne adresse, chez NBCUniversal, n'y figure pas.
 - OpenGovNY : le site ne publie ni page de confidentialité ni adresse email. La fiche renvoie vers son formulaire de contact, `libroubli apercu` donne le texte à y coller.
 
 ## v0.4.0 (29 décembre 2026)
