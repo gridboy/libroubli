@@ -16,7 +16,7 @@ Libroubli est un commun numérique : le code, le registre des courtiers et les m
 
 **Site de présentation : https://gridboy.github.io/libroubli/**
 
-![Libroubli ouvre trois brouillons, l'utilisatrice confirme leur envoi, le bilan compte 3 lettres confirmées et 158 restantes](docs/captures/envoyer.svg)
+![Libroubli ouvre trois brouillons, l'utilisatrice confirme leur envoi, le bilan compte 3 lettres confirmées et 156 restantes](docs/captures/envoyer.svg)
 
 ## Sommaire
 
@@ -141,7 +141,7 @@ libroubli apercu --courtier apollo
 libroubli envoyer
 ```
 
-Cette commande simule l'envoi et liste les lettres prévues, sans rien ouvrir. Pour une résidente française qui accepte la catégorie des sites de recherche de personnes, elle prévoit 161 lettres.
+Cette commande simule l'envoi et liste les lettres prévues, sans rien ouvrir. Pour une résidente française qui accepte la catégorie des sites de recherche de personnes, elle prévoit 159 lettres.
 
 **4. Envoyez.**
 
@@ -182,12 +182,12 @@ Libroubli écrit aux courtiers qui ont confirmé l'effacement ou laissé la rela
 - **Rien ne s'enregistre sans vous.** Une demande compte comme envoyée seulement après votre confirmation. Si vous interrompez la session, les lettres non confirmées reviennent au lancement suivant.
 - **Simulation par défaut.** Sans `--confirmer`, aucune commande n'ouvre de brouillon.
 - **50 lettres par jour et 20 par heure au plus.** Les hébergeurs de messagerie bloquent les envois massifs, et certains, comme OVH, limitent aussi la cadence. Changez ces plafonds avec `--max N` et `--max-heure N`.
-- **Lettres longues.** Une lettre trop longue pour un lien `mailto:` passe par le presse-papiers : Libroubli copie le texte, vous le collez dans le brouillon. La limite est de 1800 caractères sous Windows et de 8000 ailleurs. La variable `LIBROUBLI_MAILTO_MAX` la modifie. Vérifiez que votre premier brouillon contient la lettre entière.
+- **Lettres longues.** Une lettre trop longue pour un lien `mailto:` passe par le presse-papiers : Libroubli copie le texte, vous le collez dans le brouillon. La limite est de 1800 caractères sous Windows et de 8000 ailleurs. La variable `LIBROUBLI_MAILTO_MAX` la modifie. Le terminal vous rappelle alors de coller le texte. Vérifiez que votre premier brouillon contient la lettre entière.
 
 ## Vos données restent chez vous
 
 - Libroubli ne contacte aucun serveur. Seule votre messagerie envoie les lettres.
-- Votre profil se trouve dans `~/.local/share/libroubli/profil.json`, lisible par vous seul (droits 0600). Changez ce dossier avec `--donnees DIR` ou `LIBROUBLI_DONNEES`.
+- Votre profil se trouve dans `~/.local/share/libroubli/profil.json`, lisible par vous seul : droits 0600 sous macOS et Linux, protection du dossier utilisateur sous Windows. Changez ce dossier avec `--donnees DIR` ou `LIBROUBLI_DONNEES`.
 - L'historique tient dans une base SQLite locale. Libroubli y note l'identifiant de chaque courtier contacté et l'adresse, publique, à laquelle votre lettre est partie. Si le registre corrige cette adresse avant la réponse du courtier, `libroubli envoyer` prépare une nouvelle demande.
 - Les messages d'erreur citent le champ en cause, jamais sa valeur.
 
@@ -209,7 +209,7 @@ Le registre décrit 530 courtiers dans `registre/courtiers/`, un fichier YAML pa
 | `b2b_contacts` : bases de contacts professionnels (Lusha, ZoomInfo, Apollo…) | 14 |
 | `marketing` : données marketing (Acxiom France, Criteo…) | 20 |
 
-342 courtiers acceptent une demande par email, 187 un formulaire, 1 un portail dédié. 14 fiches marquent un courtier fermé et 18 un contact injoignable : Libroubli ne leur écrit pas. Chaque fiche cite sa source et sa date de vérification. Le validateur refuse toute fiche dont le contact passe par une messagerie gratuite comme Gmail : rien ne garantit que cette adresse appartienne au courtier.
+342 courtiers acceptent une demande par email, 187 un formulaire, 1 un portail dédié. 14 fiches marquent un courtier fermé et 20 un contact injoignable : Libroubli ne leur écrit pas. Chaque fiche cite une source et une date de contrôle. Pour les fiches importées de Persprotect, la source peut être le guide Persprotect et la date celle du jeu de données, tant que personne n'a relu la fiche. `libroubli envoyer` vous prévient quand une fiche date de plus d'un an. Le validateur refuse toute fiche dont le contact passe par une messagerie gratuite comme Gmail : rien ne garantit que cette adresse appartienne au courtier.
 
 D'autres outils peuvent réutiliser ce registre librement.
 

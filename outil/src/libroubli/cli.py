@@ -174,6 +174,10 @@ def _lettres_de_suivi(profil, registre, courtiers, stockees, type_) -> list[Lett
 
 
 def _confirmer_interactif(lot: list[Ouverture]) -> set[int]:
+    if any(o.corps_copie for o in lot):
+        # Sans ce rappel, un brouillon ouvert vide part tel quel.
+        print("Le brouillon s'ouvre vide : le texte de la lettre est dans le presse-papiers. "
+              "Collez-le dans le message avant d'envoyer.")
     for i, o in enumerate(lot, 1):
         print(f"  {i}. {o.lettre.destinataire} — {o.lettre.objet}")
     numeros = {str(i): i - 1 for i in range(1, len(lot) + 1)}
@@ -291,10 +295,24 @@ def _cmd_apercu(args, donnees: Path) -> int:
     return 0
 
 
+_FICHE_PERIMEE = timedelta(days=365)
+
+
+def _perimee(c, aujourdhui: date) -> bool:
+    try:
+        return date.fromisoformat(c.verifie_le[:10]) < aujourdhui - _FICHE_PERIMEE
+    except ValueError:
+        return False
+
+
 def _cmd_envoyer(args, donnees: Path) -> int:
     registre, profil = _registre(args), _profil(donnees)
     with Stockage(donnees / "libroubli.sqlite") as st:
         courtiers = _selection(profil, registre, args.categorie, st)
+        perimees = sum(_perimee(c, date.today()) for c in courtiers)
+        if perimees:
+            print(f"{perimees} fiche(s) du registre datent de plus d'un an : une adresse a pu "
+                  "changer. Mettez Libroubli à jour (git pull) avant d'envoyer.")
         return _lancer_lot(args, profil, st, _lettres(profil, registre, courtiers))
 
 
