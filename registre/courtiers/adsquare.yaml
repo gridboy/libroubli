@@ -1,0 +1,11 @@
+id: adsquare
+nom: Adsquare
+domaines: [adsquare.com]
+pays: DE
+categorie: marketing
+methode: formulaire
+formulaire_url: https://adsquare.com/privacy
+source_url: https://adsquare.com/privacy
+verifie_le: "2026-12-29"
+vise_ue: true
+notes: "Le formulaire se trouve sur la page de confidentialité. Identifie surtout les personnes par cookie ou identifiant publicitaire : une demande par nom et email peut rester sans effet."

@@ -1,0 +1,11 @@
+id: onaudience
+nom: OnAudience
+domaines: [onaudience.com]
+pays: GB
+categorie: marketing
+methode: email
+email: privacy@privacy.onaudience.com
+source_url: https://onaudience.com/privacy-policy/
+verifie_le: "2026-12-29"
+vise_ue: inconnu
+notes: "La politique donne cette adresse pour son délégué à la protection des données. Identifie surtout les personnes par cookie ou identifiant publicitaire : une demande par nom et email peut rester sans effet."

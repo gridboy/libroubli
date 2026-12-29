@@ -1,0 +1,11 @@
+id: quadrant
+nom: Quadrant
+domaines: [quadrant.io]
+pays: SG
+categorie: marketing
+methode: email
+email: privacy@quadrant.io
+source_url: https://www.quadrant.io/privacy-policy
+verifie_le: "2026-12-29"
+vise_ue: inconnu
+notes: "Vend des données de localisation mobile, rattachées à un identifiant publicitaire : une demande par nom et email peut rester sans effet."

@@ -1,0 +1,11 @@
+id: semasio
+nom: Semasio
+domaines: [semasio.com]
+pays: DE
+categorie: marketing
+methode: email
+email: privacy@semasio.com
+source_url: https://www.semasio.com/legal/semasio-privacy-policy
+verifie_le: "2026-12-29"
+vise_ue: true
+notes: "Identifie surtout les personnes par cookie ou identifiant publicitaire : une demande par nom et email peut rester sans effet."
