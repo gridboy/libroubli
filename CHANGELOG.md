@@ -1,6 +1,8 @@
 # Journal des versions
 
-## Non publié
+## v0.3.0 (29 décembre 2026)
+
+Cette version suit un audit complet du projet. Elle rend le suivi de vos demandes plus sûr après l'envoi, et protège mieux les adresses du registre. Le registre garde 530 courtiers, dont 34 marqués fermés ou injoignables.
 
 ### Suivi des demandes
 
@@ -9,11 +11,6 @@
 - `libroubli marquer ID envoyee` note une démarche faite par formulaire et calcule son échéance. `statut`, `marquer` et `relancer` suivent alors ce courtier, et `relancer` rappelle l'adresse du formulaire à l'échéance.
 - `libroubli statut` affiche une rubrique « À faire » : relance restée sans réponse, refus, action attendue de votre part. Elle donne l'adresse où porter plainte, celle de la CNIL pour un résident français.
 - Après une relance, l'échéance tombe 14 jours plus tard. Avant, Libroubli recomptait un mois, ou 45 jours pour le CCPA, alors que la lettre laisse 8 jours ou 10 jours ouvrés. Vos relances déjà enregistrées gardent leur échéance.
-
-### Documentation
-
-- Le README et le GUIDE précisent que les droits 0600 du profil valent sous macOS et Linux. Sous Windows, le dossier utilisateur protège le fichier.
-- Le README ne dit plus que chaque fiche porte sa date de vérification : pour une fiche importée et jamais relue, c'est la date du jeu de données Persprotect.
 
 ### Lettres
 
@@ -31,6 +28,19 @@
 - La CI lance le contrôle des contacts depuis la branche de base. Avant, une PR pouvait réécrire ce script et masquer une adresse qu'elle modifiait.
 - Le contrôle signale au relecteur une adresse ou un formulaire dont le domaine ne figure pas dans les `domaines` de la fiche : il doit alors prouver le lien avec le courtier. Il lit ces domaines dans la branche de base et affiche toute modification du champ `domaines`.
 - Le schéma refuse un `formulaire_url` qui ne commence pas par `http://` ou `https://` suivi d'un nom d'hôte.
+
+### Documentation
+
+- Le README et le GUIDE précisent que les droits 0600 du profil valent sous macOS et Linux. Sous Windows, le dossier utilisateur protège le fichier.
+- Le README ne dit plus que chaque fiche porte sa date de vérification : pour une fiche importée et jamais relue, c'est la date du jeu de données Persprotect.
+
+### Mise à jour
+
+Depuis le dossier `libroubli` : `git pull`, puis `.venv/bin/pip install ./outil` (`.venv\Scripts\pip install .\outil` sous Windows). Votre profil et votre historique restent compatibles : Libroubli ajoute la colonne de l'adresse à la base à la première ouverture.
+
+Libroubli ne connaît pas l'adresse à laquelle vos lettres d'avant cette version sont parties. Si vous aviez écrit à arrests.org avant la v0.2.0, à CoreLogic ou à Mississippi People Records avant la v0.2.1, votre lettre n'a pas atteint le courtier. Retirez la demande avec `libroubli marquer ID non_envoyee`, puis relancez `libroubli envoyer`.
+
+Vous aviez écrit à Kiwi Searches ou à PhoneNumberInfo.us ? Votre lettre n'a pas pu arriver. Libroubli ne relance plus ces deux courtiers.
 
 ## v0.2.1 (29 décembre 2026)
 
