@@ -8,6 +8,7 @@
 
 ### Envoi
 
+- Pour un résident de Californie, `libroubli envoyer` signale DROP, la plateforme publique qui transmet une seule demande d'effacement à tous les courtiers enregistrés dans l'État.
 - `libroubli envoyer --vise-ue` n'écrit qu'aux courtiers installés dans l'EEE ou dont la fiche établit qu'ils visent le public européen. Pour un résident de l'UE ou de l'EEE, la simulation compte les courtiers retenus sans ce lien. Le comportement par défaut ne change pas.
 - Quand le registre manque, le message dit de lancer la commande depuis le dossier `libroubli`.
 
@@ -15,6 +16,10 @@
 
 - La lettre RGPD en anglais adressée à un courtier de l'EEE ne dit plus « As an EU resident », faux pour un résident d'Islande, du Liechtenstein ou de Norvège. Elle dit « I live in the European Economic Area ».
 - Les lettres CCPA et volontaires ne demandent plus deux fois de répondre à votre adresse.
+
+### Retrait
+
+- La commande `libroubli migrer` disparaît, avec la dépendance `tldextract`. Elle reprenait les fichiers du prototype `effgga.py`. La version 0.3.0 est la dernière à la contenir : si vous avez encore ces fichiers, migrez avec elle avant de mettre à jour.
 
 ### Registre
 

@@ -119,7 +119,7 @@ class Stockage:
 
     def importer_demande(self, courtier_id: str, loi_id: str, statut: str, envoyee_le: date,
                          echeance: date, relancee_le: date | None = None) -> None:
-        """Ajoute une demande historique (migration). Une demande existante reste intacte."""
+        """Ajoute une demande à une date donnée (formulaire déjà rempli). Une demande existante reste intacte."""
         if statut not in STATUTS:
             raise ValueError(f"statut inconnu : {statut!r} (attendu : {', '.join(STATUTS)})")
         j = envoyee_le.isoformat()

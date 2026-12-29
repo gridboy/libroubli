@@ -72,12 +72,6 @@ def _parser() -> argparse.ArgumentParser:
                         "prolongee repousse l'échéance quand le courtier annonce un délai")
     st = sub.add_parser("statut", help="liste les demandes")
     st.add_argument("--json", action="store_true", help="sortie au format JSON")
-    mg = sub.add_parser("migrer", help="reprend les fichiers du prototype")
-    mg.add_argument("--depuis", type=Path, required=True, metavar="DIR",
-                    help="dossier contenant identite.json, sites.json et suivi.json")
-    mg.add_argument("--pays", required=True, metavar="XX", help="pays de résidence (ex. FR)")
-    mg.add_argument("--etat", metavar="XX", help="État américain à 2 lettres (requis pour --pays US)")
-    mg.add_argument("--force", action="store_true", help="écrase un profil existant")
     return p
 
 
@@ -119,6 +113,11 @@ def _injoignable(c) -> bool:
         return False
     print(f"Ignoré : {c.nom} ({_RAISON_INJOIGNABLE[c.sante]}, voir sa fiche)")
     return True
+
+
+_DROP = ("Vous résidez en Californie : la plateforme publique DROP transmet une seule demande "
+         "d'effacement à tous les courtiers enregistrés dans l'État. "
+         "https://privacy.ca.gov/drop/")
 
 
 def _lie_a_l_europe(c) -> bool:
@@ -348,6 +347,8 @@ def _cmd_envoyer(args, donnees: Path) -> int:
             print(f"{sans_lien} courtier(s) retenu(s) sont installés hors de l'EEE, sans lien "
                   "établi avec le public européen : ils ne vous connaissent peut-être pas, et "
                   "votre lettre leur apprend votre nom. Ajoutez --vise-ue pour les écarter.")
+        if profil.etat_residence == "CA":
+            print(_DROP)
         perimees = sum(_perimee(c, date.today()) for c in courtiers)
         if perimees:
             print(f"{perimees} fiche(s) du registre datent de plus d'un an : une adresse a pu "
@@ -514,47 +515,9 @@ def _cmd_statut(args, donnees: Path) -> int:
     return 0
 
 
-def _cmd_migrer(args, donnees: Path) -> int:
-    from libroubli.migration import migrer  # charge tldextract, lent et inutile ailleurs
-    chemin = donnees / "profil.json"
-    if chemin.exists() and not args.force:
-        raise ConfigInvalide(f"Un profil existe déjà ({chemin}). Utilisez --force pour l'écraser.")
-    pays = args.pays.strip().upper()
-    etat = args.etat.strip().upper() if args.etat else None
-    if pays == "US" and not etat:
-        raise ConfigInvalide("--etat est requis avec --pays US (code d'État à 2 lettres).")
-    registre = _registre(args)
-    source = args.depuis
-    non_reprises: list[str] = []
-    try:
-        inconnus = migrer(source / "identite.json", source / "suivi.json",
-                          source / "sites.json", registre, donnees, pays, etat, non_reprises)
-    except FileNotFoundError as e:
-        raise ConfigInvalide(f"Fichier du prototype introuvable : {Path(e.filename).name}") from None
-    except ProfilInvalide as e:
-        raise ConfigInvalide(f"Migration impossible : {e}") from None
-    except (KeyError, TypeError, ValueError, AttributeError) as e:
-        raise ConfigInvalide("Migration impossible : identite.json, sites.json ou suivi.json "
-                             f"est incomplet ou mal formé ({type(e).__name__}).") from None
-    with Stockage(donnees / "libroubli.sqlite") as st:
-        nb = len(st.demandes())
-    categories = sorted({c.categorie for c in registre.courtiers.values()})
-    print(f"Profil écrit : {chemin}")
-    print(f"{nb} demande(s) reprise(s) dans l'historique.")
-    if inconnus:
-        print(f"{len(inconnus)} site(s) absent(s) du registre, non repris : {', '.join(inconnus)}")
-    if non_reprises:
-        print(f"{len(non_reprises)} entrée(s) non reprise(s) (date ou statut manquant) : "
-              f"{', '.join(non_reprises)}")
-    print("Aucune catégorie de courtiers n'est consentie. Ajoutez les catégories de votre choix "
-          f"à consentement_categories dans {chemin}.\n"
-          f"Catégories disponibles : {', '.join(categories)}")
-    return 0
-
-
 _COMMANDES = {"init": _cmd_init, "apercu": _cmd_apercu, "envoyer": _cmd_envoyer,
               "relancer": _cmd_suivi, "verifier": _cmd_suivi, "marquer": _cmd_marquer,
-              "statut": _cmd_statut, "migrer": _cmd_migrer}
+              "statut": _cmd_statut}
 
 
 def main(argv: list[str] | None = None) -> int:

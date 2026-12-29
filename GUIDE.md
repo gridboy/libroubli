@@ -97,7 +97,7 @@ Libroubli vous pose sept questions.
 | `Adresses email (séparées par des virgules) :` | Vos adresses, y compris les anciennes et celles du travail. Les lettres ne les citent pas toutes : voir l'étape 4. |
 | `Email d'envoi et de réponse [...] :` | L'adresse email depuis laquelle vous enverrez les lettres et où le courtier répondra, pas votre adresse postale. Appuyez sur Entrée pour garder la première adresse. Elle doit figurer dans la liste précédente. |
 | `Pays de résidence (code ISO, ex. FR) :` | Le code à deux lettres de votre pays : `FR`, `BE`, `CH`, `GB`, `US`… Ce code décide de la loi citée dans les lettres. |
-| `État (2 lettres) :` | Seulement si vous avez répondu `US` : votre État, par exemple `CA` pour la Californie. |
+| `État (2 lettres) :` | Seulement si vous avez répondu `US` : votre État, par exemple `CA` pour la Californie. Si vous y résidez, la plateforme publique [DROP](https://privacy.ca.gov/drop/) transmet une seule demande à tous les courtiers enregistrés dans l'État : utilisez-la en plus de Libroubli. |
 | `Contacter sans détection les courtiers de la catégorie ... ? [o/N]` | Une question par catégorie, voir ci-dessous. |
 
 Libroubli vous repose aussitôt une question mal remplie (nom vide, email mal formé ou absent de la liste, code pays inconnu) et garde vos réponses précédentes.

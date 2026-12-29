@@ -242,14 +242,6 @@ def test_avertit_si_identifiant_exige_absent(registre_test, donnees, capsys):
     assert "absentes" not in capsys.readouterr().out
 
 
-def test_demarrage_sans_tldextract():
-    # Seule la migration du prototype a besoin de tldextract, lent à charger.
-    import subprocess
-    import sys
-    subprocess.run([sys.executable, "-c", "import sys, libroubli.cli; "
-                    "sys.exit('tldextract' in sys.modules)"], check=True)
-
-
 def test_marquer_et_statut(registre_test, donnees, capsys, monkeypatch):
     ecrire_profil(donnees)
     monkeypatch.setattr(builtins, "input", lambda invite="": "t")
@@ -387,62 +379,6 @@ def test_statut_sans_donnees(registre_test, tmp_path, capsys):
     assert "libroubli init" in capsys.readouterr().err
     assert lancer(registre_test, absent, "marquer", "fr-exemple", "confirmee") == 2
     assert not absent.exists()
-
-
-def _prototype(tmp_path):
-    d = tmp_path / "proto"
-    d.mkdir()
-    (d / "identite.json").write_text(json.dumps(
-        {"prenom": "Ada", "nom": "Lovelace", "email": "ada@secret.example",
-         "conserver_domaines": []}), encoding="utf-8")
-    (d / "sites.json").write_text(json.dumps(
-        [{"nom": "FR Exemple", "email": "dpo@fr.example"},
-         {"nom": "Absent", "email": "x@absent.example"}]), encoding="utf-8")
-    (d / "suivi.json").write_text(json.dumps(
-        {"FR Exemple": {"statut": "envoyé", "envoi": "2026-10-01"},
-         "Absent": {"statut": "envoyé", "envoi": "2026-10-01"}}), encoding="utf-8")
-    return d
-
-
-def test_migrer(registre_test, donnees, tmp_path, capsys):
-    proto = _prototype(tmp_path)
-    assert lancer(registre_test, donnees, "migrer", "--depuis", str(proto), "--pays", "FR") == 0
-    sortie = capsys.readouterr().out
-    assert "1 demande(s)" in sortie and "Absent" in sortie
-    assert "init --force" not in sortie
-    assert str(donnees / "profil.json") in sortie and "people_search" in sortie
-    assert "secret.example" not in sortie and "Lovelace" not in sortie
-    assert [d["courtier_id"] for d in demandes(donnees)] == ["fr-exemple"]
-
-
-def test_migrer_refuse_ecrasement(registre_test, donnees, tmp_path, capsys):
-    ecrire_profil(donnees)
-    proto = _prototype(tmp_path)
-    args = ("migrer", "--depuis", str(proto), "--pays", "FR")
-    assert lancer(registre_test, donnees, *args) == 2
-    assert "--force" in capsys.readouterr().err
-    assert lancer(registre_test, donnees, *args, "--force") == 0
-
-
-def test_migrer_dossier_incomplet(registre_test, donnees, tmp_path, capsys):
-    assert lancer(registre_test, donnees, "migrer", "--depuis", str(tmp_path), "--pays", "FR") == 2
-    assert "introuvable" in capsys.readouterr().err
-
-
-def test_migrer_us_demande_etat(registre_test, donnees, tmp_path, capsys):
-    proto = _prototype(tmp_path)
-    args = ("migrer", "--depuis", str(proto), "--pays", "US")
-    assert lancer(registre_test, donnees, *args) == 2
-    assert "--etat" in capsys.readouterr().err
-    assert lancer(registre_test, donnees, *args, "--etat", "ca") == 0
-
-
-def test_migrer_json_mal_forme_sans_fuite(registre_test, donnees, tmp_path, capsys):
-    proto = _prototype(tmp_path)
-    (proto / "suivi.json").write_text('{"FR Exemple": {"statut": "envoyé", "envoi": "SECRET"}}',
-                                      encoding="utf-8")
-    assert lancer(registre_test, donnees, "migrer", "--depuis", str(proto), "--pays", "FR") == 2
-    assert "SECRET" not in capsys.readouterr().err
 
 
 def _objets(donnees_msg):
@@ -795,3 +731,12 @@ def test_registre_introuvable_dit_quoi_faire(tmp_path, donnees, capsys):
     assert cli.main(["--registre", str(tmp_path / "absent"), "--donnees", str(donnees),
                      "envoyer"]) == 2
     assert "Lancez la commande depuis le dossier libroubli" in capsys.readouterr().err
+
+
+def test_envoyer_signale_drop_aux_californiens(registre_test, donnees, capsys):
+    ecrire_profil(donnees, pays_residence="US", etat_residence="CA")
+    lancer(registre_test, donnees, "envoyer")
+    assert "privacy.ca.gov/drop" in capsys.readouterr().out
+    ecrire_profil(donnees)
+    lancer(registre_test, donnees, "envoyer")
+    assert "privacy.ca.gov/drop" not in capsys.readouterr().out
