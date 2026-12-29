@@ -240,9 +240,9 @@ La migration n'accepte aucune catégorie à votre place. Ajoutez celles de votre
 ## Feuille de route
 
 - **v0.1** : registre, lettres RGPD, CCPA et volontaires, envoi par votre messagerie, relances, suivi.
-- **v0.2 (actuelle, v0.2.1)** : lettres limitées au nom et à l'adresse de contact, demande d'accès après effacement, plafond horaire, courtiers fermés signalés, `marquer` par référence. Détail dans le [CHANGELOG](CHANGELOG.md).
-- **v0.3** : suivi des demandes par formulaire, lecture et classement des réponses, préparation des plaintes auprès de l'autorité.
-- **v0.4** : détection de vos données en ligne, score d'exposition, envoi planifié.
+- **v0.2** : lettres limitées au nom et à l'adresse de contact, demande d'accès après effacement, plafond horaire, courtiers fermés signalés, `marquer` par référence.
+- **v0.3 (actuelle, v0.3.0)** : suivi des démarches par formulaire, nouvelle demande quand le registre corrige une adresse, rubrique « À faire » avec l'adresse de plainte, pages citées par courtier, contrôle renforcé des adresses du registre. Détail dans le [CHANGELOG](CHANGELOG.md).
+- **v0.4** : lecture et classement des réponses, préparation des plaintes auprès de l'autorité, détection de vos données en ligne, score d'exposition, envoi planifié.
 - **v1.0** : interface web locale et guide d'installation pour les personnes qui n'utilisent pas le terminal.
 
 ## Contribuer
