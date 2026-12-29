@@ -1,0 +1,11 @@
+id: evorra
+nom: Evorra
+domaines: [evorra.com]
+pays: GB
+categorie: marketing
+methode: email
+email: privacy@evorra.com
+source_url: https://evorra.com/privacy-data-policies/product-privacy-policy/
+verifie_le: "2026-12-29"
+vise_ue: inconnu
+notes: "Identifie surtout les personnes par cookie ou identifiant publicitaire : une demande par nom et email peut rester sans effet."

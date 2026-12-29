@@ -1,0 +1,11 @@
+id: cision
+nom: Cision
+domaines: [cision.com]
+pays: US
+categorie: b2b_contacts
+methode: email
+email: privacy@cision.com
+source_url: https://www.cision.com/legal/privacy-policy/
+verifie_le: "2026-12-29"
+vise_ue: inconnu
+notes: "Base de contacts de journalistes et d'influenceurs."

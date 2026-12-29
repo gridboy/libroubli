@@ -1,0 +1,11 @@
+id: captify
+nom: Captify
+domaines: [captifytechnologies.com, captify.co.uk]
+pays: GB
+categorie: marketing
+methode: email
+email: data.requests@captify.co.uk
+source_url: https://www.captifytechnologies.com/data-subject-rights-request/
+verifie_le: "2026-12-29"
+vise_ue: inconnu
+notes: "La page demande de préciser COPY, DELETE ou COPY AND DELETE dans l'email. Identifie surtout les personnes par cookie ou identifiant publicitaire : une demande par nom et email peut rester sans effet."

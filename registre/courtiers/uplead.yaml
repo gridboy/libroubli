@@ -1,0 +1,11 @@
+id: uplead
+nom: UpLead
+domaines: [uplead.com]
+pays: US
+categorie: b2b_contacts
+methode: email
+email: privacy@uplead.com
+source_url: https://www.uplead.com/privacy-policy-2021/
+verifie_le: "2026-12-29"
+vise_ue: inconnu
+notes: "La politique réserve un paragraphe aux personnes situées dans l'EEE et au Royaume-Uni."

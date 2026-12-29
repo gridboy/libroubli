@@ -1,0 +1,11 @@
+id: media-net
+nom: Media.net
+domaines: [media.net]
+pays: AE
+categorie: marketing
+methode: email
+email: privacy@media.net
+source_url: https://www.media.net/privacy-policy/
+verifie_le: "2026-12-29"
+vise_ue: inconnu
+notes: "Identifie surtout les personnes par cookie ou identifiant publicitaire : une demande par nom et email peut rester sans effet."

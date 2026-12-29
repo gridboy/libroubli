@@ -5,7 +5,7 @@
 [![Licence EUPL 1.2](https://img.shields.io/badge/licence-EUPL%201.2-003399)](LICENSE)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-3776AB)](outil/pyproject.toml)
 [![CI](https://github.com/gridboy/libroubli/actions/workflows/ci.yml/badge.svg)](https://github.com/gridboy/libroubli/actions/workflows/ci.yml)
-[![Registre : 514 courtiers](https://img.shields.io/badge/registre-514%20courtiers-2E7D32)](registre/courtiers)
+[![Registre : 530 courtiers](https://img.shields.io/badge/registre-530%20courtiers-2E7D32)](registre/courtiers)
 [![RGPD et CCPA](https://img.shields.io/badge/droit-RGPD%20%C2%B7%20CCPA-6A1B9A)](#quelle-loi-pour-vous)
 
 Des centaines de sites collectent votre nom, votre adresse, votre téléphone et votre adresse email, puis les revendent ou les affichent à qui les cherche. Le RGPD vous donne le droit d'exiger l'effacement (article 17). Le faire à la main, site par site, prend des semaines.
@@ -191,7 +191,7 @@ Libroubli écrit aux courtiers qui ont confirmé l'effacement ou laissé la rela
 
 ## Ce que Libroubli ne fait pas encore
 
-- **Les formulaires.** 186 courtiers n'acceptent qu'un formulaire web. `libroubli apercu` vous donne l'adresse du formulaire et le texte à coller.
+- **Les formulaires.** 187 courtiers n'acceptent qu'un formulaire web. `libroubli apercu` vous donne l'adresse du formulaire et le texte à coller.
 - **Les captchas et les vérifications d'identité.** Certains courtiers les exigent. Vous les traitez vous-même.
 - **La lecture des réponses.** Vous indiquez le résultat avec `libroubli marquer`.
 - **La détection.** Libroubli ne cherche pas encore où vos données apparaissent. Il écrit aux courtiers des catégories que vous avez acceptées, y compris à ceux qui ne vous connaissent pas. Chaque lettre leur apprend votre nom et votre adresse de contact : utilisez une adresse réservée à ces demandes.
@@ -199,15 +199,15 @@ Libroubli écrit aux courtiers qui ont confirmé l'effacement ou laissé la rela
 
 ## Le registre des courtiers
 
-Le registre décrit 514 courtiers dans `registre/courtiers/`, un fichier YAML par courtier :
+Le registre décrit 530 courtiers dans `registre/courtiers/`, un fichier YAML par courtier :
 
 | Catégorie | Courtiers |
 |---|---|
 | `people_search` : sites de recherche de personnes | 496 |
-| `b2b_contacts` : bases de contacts professionnels (Lusha, ZoomInfo, Apollo…) | 11 |
-| `marketing` : données marketing (Acxiom France, Criteo…) | 7 |
+| `b2b_contacts` : bases de contacts professionnels (Lusha, ZoomInfo, Apollo…) | 14 |
+| `marketing` : données marketing (Acxiom France, Criteo…) | 20 |
 
-327 courtiers acceptent une demande par email, 186 un formulaire, 1 un portail dédié. 14 fiches marquent un courtier fermé et 18 un contact injoignable : Libroubli ne leur écrit pas. Chaque fiche cite sa source et sa date de vérification. Le validateur refuse toute fiche dont le contact passe par une messagerie gratuite comme Gmail : rien ne garantit que cette adresse appartienne au courtier.
+342 courtiers acceptent une demande par email, 187 un formulaire, 1 un portail dédié. 14 fiches marquent un courtier fermé et 18 un contact injoignable : Libroubli ne leur écrit pas. Chaque fiche cite sa source et sa date de vérification. Le validateur refuse toute fiche dont le contact passe par une messagerie gratuite comme Gmail : rien ne garantit que cette adresse appartienne au courtier.
 
 D'autres outils peuvent réutiliser ce registre librement.
 
