@@ -5,7 +5,7 @@ domaines:
 pays: US
 categorie: people_search
 methode: formulaire
-formulaire_url: https://www.lotame.com/about-lotame/privacy/lotames-opt-out/
-source_url: https://www.lotame.com/about-lotame/privacy/lotames-opt-out/
-verifie_le: '2026-12-15'
+formulaire_url: https://legal.epsilon.com/dsr/
+source_url: https://www.lotame.com/privacy/
+verifie_le: '2026-12-29'
 licence_source: Persprotect, CC BY 4.0

@@ -151,7 +151,7 @@ Une lettre ne contient votre téléphone, votre adresse, votre ville ou vos alia
 | Une adresse jetable (quelques heures ou quelques jours) | Non : elle expire avant la réponse du courtier, qui a un mois, voire 45 jours. |
 | Firefox Relay | Non : un masque ne peut que répondre, pas écrire le premier message. |
 | iCloud « Masquer mon adresse e-mail » | Non : Mail crée une adresse différente pour chaque destinataire, alors que la lettre demande de répondre à votre adresse de contact. |
-| SimpleLogin ou les alias de Proton Pass | Possible avec un abonnement payant, mais il faut créer un contact par courtier : peu pratique pour 170 lettres. |
+| SimpleLogin ou les alias de Proton Pass | Possible avec un abonnement payant, mais il faut créer un contact par courtier : peu pratique pour 160 lettres. |
 
 Pourquoi ne pas hacher l'email ou le téléphone dans la lettre ? Pour vérifier un hash, le courtier doit pouvoir refaire le calcul, et il retrouve alors un numéro de téléphone en quelques secondes. Le RGPD considère d'ailleurs une donnée hachée comme une donnée personnelle pseudonymisée (considérant 26). Enfin, un courtier peut refuser une demande qu'il ne peut pas relier à une personne (articles 11.2 et 12.2).
 
@@ -216,7 +216,7 @@ Libroubli procède ainsi :
 
 Les hébergeurs de messagerie bloquent les comptes qui envoient trop de mails, sur la journée mais aussi sur l'heure. Un utilisateur a vu son hébergeur OVH refuser l'expéditeur après une trentaine de lettres envoyées en un peu plus d'une heure, alors que 40 lettres parties de Gmail le même jour sont passées. Libroubli applique donc deux plafonds :
 
-- **50 lettres par jour**, à changer avec `--max N`. Relancez `libroubli envoyer --confirmer` le lendemain pour continuer. La catégorie `people_search` représente environ 171 lettres : comptez quatre jours.
+- **50 lettres par jour**, à changer avec `--max N`. Relancez `libroubli envoyer --confirmer` le lendemain pour continuer. La catégorie `people_search` représente environ 161 lettres : comptez quatre jours.
 - **20 lettres sur 60 minutes glissantes**, à changer avec `--max-heure N`. Quand ce plafond arrête l'envoi, le terminal affiche l'heure à partir de laquelle relancer la commande : `Plafond horaire atteint : relancez la commande après 11:42 pour continuer.`
 
 Les deux plafonds comptent les lettres confirmées, relances et demandes d'accès comprises.
@@ -233,7 +233,7 @@ Si votre messagerie coupe les lettres, abaissez la limite : `LIBROUBLI_MAILTO_MA
 
 ## 7. Traiter les courtiers à formulaire
 
-185 courtiers refusent les demandes par email et imposent un formulaire web. `envoyer` les ignore. Pour chacun :
+186 courtiers refusent les demandes par email et imposent un formulaire web. `envoyer` les ignore. Pour chacun :
 
 ```
 libroubli apercu --courtier acxiom-fr

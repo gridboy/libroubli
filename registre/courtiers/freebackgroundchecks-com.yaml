@@ -8,5 +8,7 @@ methode: email
 email: privacy@freebackgroundchecks.com
 formulaire_url: https://freebackgroundchecks.com/optout/
 source_url: https://freebackgroundchecks.com/optout/
-verifie_le: '2026-12-15'
+verifie_le: '2026-12-29'
 licence_source: Persprotect, CC BY 4.0
+sante: blocked
+notes: "Injoignable : les serveurs DNS de freebackgroundchecks.com ne répondent plus (SERVFAIL chez deux résolveurs publics, vérifié le 2026-12-29). À recontrôler : la panne peut être passagère."

@@ -4,9 +4,10 @@ domaines:
 - mississippipeoplerecords.org
 pays: US
 categorie: people_search
-methode: email
-email: privacy@mississippi.org
+methode: formulaire
 formulaire_url: https://mississippipeoplerecords.org/privacy-policy
 source_url: https://mississippipeoplerecords.org/privacy-policy
-verifie_le: '2026-12-15'
+verifie_le: '2026-12-29'
 licence_source: Persprotect, CC BY 4.0
+sante: blocked
+notes: "Injoignable : le site répond 404 (vérifié le 2026-12-29). L'adresse privacy@mississippi.org est retirée : rien ne relie ce domaine au courtier."

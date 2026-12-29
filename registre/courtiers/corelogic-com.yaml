@@ -5,8 +5,7 @@ domaines:
 pays: US
 categorie: people_search
 methode: email
-email: privacy@corelogic.com
-formulaire_url: https://www.corelogic.com/ccpa
-source_url: https://www.corelogic.com/ccpa
-verifie_le: '2026-12-15'
+email: privacy@cotality.com
+source_url: https://www.cotality.com/legal/privacy-policy
+verifie_le: '2026-12-29'
 licence_source: Persprotect, CC BY 4.0

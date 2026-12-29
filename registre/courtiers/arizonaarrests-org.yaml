@@ -6,8 +6,7 @@ pays: US
 categorie: people_search
 methode: email
 email: info@arrests.org
-formulaire_url: https://www.arizonaarrests.org/request-portal
-source_url: https://www.arizonaarrests.org/request-portal
-verifie_le: '2026-12-17'
+source_url: https://www.arizonaarrests.org/privacy
+verifie_le: '2026-12-29'
 groupe: arrests-org
 licence_source: Persprotect, CC BY 4.0
