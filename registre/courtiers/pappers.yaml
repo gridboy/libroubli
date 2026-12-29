@@ -1,0 +1,12 @@
+id: pappers
+nom: Pappers
+domaines: [pappers.fr]
+pays: FR
+categorie: b2b_contacts
+methode: email
+email: contact@pappers.fr
+formulaire_url: https://www.pappers.fr/reclamation
+source_url: https://www.pappers.fr/protection-des-donnees
+verifie_le: "2026-12-29"
+vise_ue: true
+notes: "La politique de protection des données demande d'utiliser le formulaire de réclamation et donne cette adresse comme autre voie. Pappers republie les informations du registre national des entreprises : une demande ne concerne que les dirigeants et associés qui y figurent."

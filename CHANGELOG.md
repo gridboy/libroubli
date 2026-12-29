@@ -5,6 +5,7 @@
 ### Registre
 
 - Neuf courtiers européens ou tournés vers l'Europe entrent au registre, chacun avec le contact que publie sa propre politique de confidentialité : Dropcontact, Altares (Dun & Bradstreet), Creditsafe, Yasni, Sirdata, Equativ, Outbrain, Taboola et Quantcast. `--vise-ue` les retient tous. Le registre compte 539 courtiers.
+- Six autres courtiers européens entrent au registre, sur la même règle : SignalHire (Pologne), Kompass, Pappers, PagesJaunes (Solocal), Zeotap (Allemagne) et 192.com (Royaume-Uni, formulaire seul). `--vise-ue` retient les cinq premiers. Le registre compte 545 courtiers.
 - RealtyHop : la fiche écrit à `privacy@realtyhop.com`, l'adresse que donne la politique de confidentialité du site. L'ancienne adresse n'y figure pas.
 - FreePeopleSearch.io et USPeopleSearch : Libroubli ne leur écrit plus. Les deux sites ont refusé la connexion depuis un accès internet français, personne n'a pu lire leur politique de confidentialité ni confirmer l'adresse de leur fiche.
 - FuryForums : la politique de confidentialité du site confirme `privacy@verticalscope.com`.

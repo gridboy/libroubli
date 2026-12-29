@@ -1,0 +1,11 @@
+id: kompass
+nom: Kompass
+domaines: [kompass.com]
+pays: FR
+categorie: b2b_contacts
+methode: email
+email: dpo@kompass.com
+source_url: https://fr.kompass.com/l/general%20data%20use%20policy
+verifie_le: "2026-12-29"
+vise_ue: true
+notes: "Adresse du délégué à la protection des données de Kompass, citée par la politique d'utilisation des données. Éditeur : Kompass International, à Sèvres, filiale d'Expandi Limited, dont le délégué répond à dpo@expandigroup.com."

@@ -5,7 +5,7 @@
 [![Licence EUPL 1.2](https://img.shields.io/badge/licence-EUPL%201.2-003399)](LICENSE)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-3776AB)](outil/pyproject.toml)
 [![CI](https://github.com/gridboy/libroubli/actions/workflows/ci.yml/badge.svg)](https://github.com/gridboy/libroubli/actions/workflows/ci.yml)
-[![Registre : 539 courtiers](https://img.shields.io/badge/registre-539%20courtiers-2E7D32)](registre/courtiers)
+[![Registre : 545 courtiers](https://img.shields.io/badge/registre-545%20courtiers-2E7D32)](registre/courtiers)
 [![RGPD et CCPA](https://img.shields.io/badge/droit-RGPD%20%C2%B7%20CCPA-6A1B9A)](#quelle-loi-pour-vous)
 
 Des centaines de sites collectent votre nom, votre adresse, votre téléphone et votre adresse email, puis les revendent ou les affichent à qui les cherche. Le RGPD vous donne le droit d'exiger l'effacement (article 17). Le faire à la main, site par site, prend des semaines.
@@ -18,7 +18,7 @@ Libroubli est un commun numérique : le code, le registre des courtiers et les m
 
 *English summary: [README.en.md](README.en.md).*
 
-![Libroubli ouvre trois brouillons, l'utilisatrice confirme leur envoi, le bilan compte 3 lettres confirmées et 143 restantes](docs/captures/envoyer.svg)
+![Libroubli ouvre trois brouillons, l'utilisatrice confirme leur envoi, le bilan compte 3 lettres confirmées et 144 restantes](docs/captures/envoyer.svg)
 
 ## Sommaire
 
@@ -144,7 +144,7 @@ libroubli apercu --courtier apollo
 libroubli envoyer
 ```
 
-Cette commande simule l'envoi et liste les lettres prévues, sans rien ouvrir. Pour une résidente française qui accepte la catégorie des sites de recherche de personnes, elle prévoit 146 lettres.
+Cette commande simule l'envoi et liste les lettres prévues, sans rien ouvrir. Pour une résidente française qui accepte la catégorie des sites de recherche de personnes, elle prévoit 147 lettres.
 
 **4. Envoyez.**
 
@@ -196,7 +196,7 @@ Libroubli écrit aux courtiers qui ont confirmé l'effacement ou laissé la rela
 
 ## Ce que Libroubli ne fait pas encore
 
-- **Les formulaires.** 194 courtiers n'acceptent qu'un formulaire web. `libroubli apercu` vous donne l'adresse du formulaire et le texte à coller. Vous remplissez le formulaire vous-même, puis `libroubli marquer ID envoyee` ouvre le suivi de l'échéance.
+- **Les formulaires.** 195 courtiers n'acceptent qu'un formulaire web. `libroubli apercu` vous donne l'adresse du formulaire et le texte à coller. Vous remplissez le formulaire vous-même, puis `libroubli marquer ID envoyee` ouvre le suivi de l'échéance.
 - **Les captchas et les vérifications d'identité.** Certains courtiers les exigent. Vous les traitez vous-même.
 - **La lecture des réponses.** Vous indiquez le résultat avec `libroubli marquer`.
 - **La détection.** Libroubli ne cherche pas encore où vos données apparaissent. Il écrit aux courtiers des catégories que vous avez acceptées, y compris à ceux qui ne vous connaissent pas. Chaque lettre leur apprend votre nom et votre adresse de contact : utilisez une adresse réservée à ces demandes. Si vous résidez dans l'UE ou l'EEE, `libroubli envoyer --vise-ue` écarte les courtiers installés ailleurs dont rien n'établit qu'ils visent le public européen. La simulation vous dit combien de courtiers cela concerne.
@@ -213,15 +213,15 @@ Libroubli ne fournit pas de serveur MCP : la ligne de commande suffit à un assi
 
 ## Le registre des courtiers
 
-Le registre décrit 539 courtiers dans `registre/courtiers/`, un fichier YAML par courtier :
+Le registre décrit 545 courtiers dans `registre/courtiers/`, un fichier YAML par courtier :
 
 | Catégorie | Courtiers |
 |---|---|
-| `people_search` : sites de recherche de personnes | 497 |
-| `b2b_contacts` : bases de contacts professionnels (Lusha, ZoomInfo, Apollo…) | 17 |
-| `marketing` : données marketing (Acxiom France, Criteo…) | 25 |
+| `people_search` : sites de recherche de personnes | 499 |
+| `b2b_contacts` : bases de contacts professionnels (Lusha, ZoomInfo, Apollo…) | 20 |
+| `marketing` : données marketing (Acxiom France, Criteo…) | 26 |
 
-344 courtiers acceptent une demande par email, 194 un formulaire, 1 un portail dédié. 18 fiches marquent un courtier fermé et 25 un contact injoignable : Libroubli ne leur écrit pas. Chaque fiche cite une source et une date de contrôle. Pour les fiches importées de Persprotect, la source peut être le guide Persprotect et la date celle du jeu de données, tant que personne n'a relu la fiche. `libroubli envoyer` vous prévient quand une fiche date de plus d'un an. Le validateur refuse toute fiche dont le contact passe par une messagerie gratuite comme Gmail : rien ne garantit que cette adresse appartienne au courtier.
+349 courtiers acceptent une demande par email, 195 un formulaire, 1 un portail dédié. 18 fiches marquent un courtier fermé et 25 un contact injoignable : Libroubli ne leur écrit pas. Chaque fiche cite une source et une date de contrôle. Pour les fiches importées de Persprotect, la source peut être le guide Persprotect et la date celle du jeu de données, tant que personne n'a relu la fiche. `libroubli envoyer` vous prévient quand une fiche date de plus d'un an. Le validateur refuse toute fiche dont le contact passe par une messagerie gratuite comme Gmail : rien ne garantit que cette adresse appartienne au courtier.
 
 D'autres outils peuvent réutiliser ce registre librement.
 

@@ -1,0 +1,10 @@
+id: 192-com
+nom: 192.com
+domaines: [192.com]
+pays: GB
+categorie: people_search
+methode: formulaire
+formulaire_url: https://www.192.com/help/contact/
+source_url: https://www.192.com/misc/privacy-policy/
+verifie_le: "2026-12-29"
+notes: "Formulaire de contact cité par la notice de confidentialité, qui promet le retrait gratuit d'une fiche. L'annuaire publie des données de résidents du Royaume-Uni (listes électorales, annuaires). Éditeur : 192.com Ltd, à Londres."
