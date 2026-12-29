@@ -1,0 +1,11 @@
+id: taboola
+nom: Taboola
+domaines: [taboola.com]
+pays: IL
+categorie: marketing
+methode: formulaire
+formulaire_url: https://accessrequest.taboola.com/access
+source_url: https://policies.taboola.com/privacy-policy/
+verifie_le: "2026-12-29"
+vise_ue: true
+notes: "La politique de confidentialité renvoie vers ce portail pour l'accès et l'effacement. Responsable : Taboola.com Ltd., en Israël. Elle nomme un représentant dans l'UE : Lionheart Squared (Europe) Ltd., à Dublin. Identifie surtout les personnes par cookie ou identifiant publicitaire : une demande par nom et email peut rester sans effet."

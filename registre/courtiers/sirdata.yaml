@@ -1,0 +1,12 @@
+id: sirdata
+nom: Sirdata
+domaines: [sirdata.com, sirdata.io, sirdata.fr]
+pays: FR
+categorie: marketing
+methode: email
+email: dpo@sirdata.fr
+formulaire_url: https://www.sirdata.io/exercice-des-droits/
+source_url: https://www.sirdata.io/vie-privee/
+verifie_le: "2026-12-29"
+vise_ue: true
+notes: "Adresse du délégué à la protection des données et formulaire d'exercice des droits, cités par la politique de confidentialité. Éditeur : Sirdata SAS, à Paris. Identifie surtout les personnes par cookie ou identifiant publicitaire : une demande par nom et email peut rester sans effet."

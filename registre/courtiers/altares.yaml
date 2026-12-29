@@ -1,0 +1,11 @@
+id: altares
+nom: Altares (Dun & Bradstreet)
+domaines: [altares.com]
+pays: FR
+categorie: b2b_contacts
+methode: email
+email: dpo@altares.com
+source_url: https://www.altares.com/fr/mentions-legales-cgu-altares/donnees-personnelles/
+verifie_le: "2026-12-29"
+vise_ue: true
+notes: "Adresse du délégué à la protection des données, donnée par la page « Données personnelles ». Éditeur : Altares – D&B, à La Défense."

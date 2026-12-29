@@ -1,0 +1,11 @@
+id: quantcast
+nom: Quantcast
+domaines: [quantcast.com]
+pays: US
+categorie: marketing
+methode: formulaire
+formulaire_url: https://www.quantcast.com/privacy/data-subject-rights/
+source_url: https://www.quantcast.com/privacy-choices/
+verifie_le: "2026-12-29"
+vise_ue: true
+notes: "La page « Privacy Choices » renvoie vers ce formulaire pour l'accès et l'effacement, et consacre une section aux résidents de l'EEE. Identifie surtout les personnes par cookie ou identifiant publicitaire : une demande par nom et email peut rester sans effet."

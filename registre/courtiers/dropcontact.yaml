@@ -1,0 +1,11 @@
+id: dropcontact
+nom: Dropcontact
+domaines: [dropcontact.com, dropcontact.io]
+pays: FR
+categorie: b2b_contacts
+methode: email
+email: data@dropcontact.io
+source_url: https://www.dropcontact.com/personal-data-charter
+verifie_le: "2026-12-29"
+vise_ue: true
+notes: "Adresse donnée par la charte des données personnelles pour l'accès, la rectification et l'effacement (sections 11 à 13). Éditeur : Dropcontact, à Aulnay-sous-Bois."

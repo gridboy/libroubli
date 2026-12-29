@@ -1,0 +1,11 @@
+id: yasni
+nom: Yasni
+domaines: [yasni.de]
+pays: DE
+categorie: people_search
+methode: email
+email: datenschutz@yasni.de
+source_url: https://www.yasni.de/datenschutz
+verifie_le: "2026-12-29"
+vise_ue: true
+notes: "Adresse du délégué à la protection des données de yasni GmbH, à Francfort. La page reconnaît le droit à l'effacement et dit examiner sans délai les demandes de suppression de contenus."
