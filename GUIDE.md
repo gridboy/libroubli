@@ -233,7 +233,7 @@ Libroubli procède ainsi :
 
 Les hébergeurs de messagerie bloquent les comptes qui envoient trop de mails, sur la journée mais aussi sur l'heure. Un utilisateur a vu son hébergeur OVH refuser l'expéditeur après une trentaine de lettres envoyées en un peu plus d'une heure, alors que 40 lettres parties de Gmail le même jour sont passées. Libroubli applique donc deux plafonds :
 
-- **50 lettres par jour**, à changer avec `--max N`. Relancez `libroubli envoyer --confirmer` le lendemain pour continuer. La catégorie `people_search` représente environ 159 lettres : comptez quatre jours.
+- **50 lettres par jour**, à changer avec `--max N`. Relancez `libroubli envoyer --confirmer` le lendemain pour continuer. La catégorie `people_search` représente environ 150 lettres : comptez trois jours.
 - **20 lettres sur 60 minutes glissantes**, à changer avec `--max-heure N`. Quand ce plafond arrête l'envoi, le terminal affiche l'heure à partir de laquelle relancer la commande : `Plafond horaire atteint : relancez la commande après 11:42 pour continuer.`
 
 Les deux plafonds comptent les lettres confirmées, relances et demandes d'accès comprises.

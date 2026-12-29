@@ -18,7 +18,7 @@ Libroubli est un commun numérique : le code, le registre des courtiers et les m
 
 *English summary: [README.en.md](README.en.md).*
 
-![Libroubli ouvre trois brouillons, l'utilisatrice confirme leur envoi, le bilan compte 3 lettres confirmées et 156 restantes](docs/captures/envoyer.svg)
+![Libroubli ouvre trois brouillons, l'utilisatrice confirme leur envoi, le bilan compte 3 lettres confirmées et 147 restantes](docs/captures/envoyer.svg)
 
 ## Sommaire
 
@@ -144,7 +144,7 @@ libroubli apercu --courtier apollo
 libroubli envoyer
 ```
 
-Cette commande simule l'envoi et liste les lettres prévues, sans rien ouvrir. Pour une résidente française qui accepte la catégorie des sites de recherche de personnes, elle prévoit 159 lettres.
+Cette commande simule l'envoi et liste les lettres prévues, sans rien ouvrir. Pour une résidente française qui accepte la catégorie des sites de recherche de personnes, elle prévoit 150 lettres.
 
 **4. Envoyez.**
 
@@ -243,8 +243,9 @@ Les options `--registre DIR` et `--donnees DIR` s'appliquent à toutes les comma
 
 - **v0.1** : registre, lettres RGPD, CCPA et volontaires, envoi par votre messagerie, relances, suivi.
 - **v0.2** : lettres limitées au nom et à l'adresse de contact, demande d'accès après effacement, plafond horaire, courtiers fermés signalés, `marquer` par référence.
-- **v0.3 (actuelle, v0.3.0)** : suivi des démarches par formulaire, nouvelle demande quand le registre corrige une adresse, rubrique « À faire » avec l'adresse de plainte, pages citées par courtier, contrôle renforcé des adresses du registre. Détail dans le [CHANGELOG](CHANGELOG.md).
-- **v0.4** : lecture et classement des réponses, préparation des plaintes auprès de l'autorité, détection de vos données en ligne, score d'exposition, envoi planifié.
+- **v0.3** : suivi des démarches par formulaire, nouvelle demande quand le registre corrige une adresse, rubrique « À faire » avec l'adresse de plainte, pages citées par courtier, contrôle renforcé des adresses du registre. Détail dans le [CHANGELOG](CHANGELOG.md).
+- **v0.4 (actuelle, v0.4.0)** : règles et sorties `--json` pour les assistants IA, option `--vise-ue`, statut `prolongee`, contrôle hebdomadaire des serveurs de messagerie, dix-neuf fiches corrigées, retrait de `migrer`. Détail dans le [CHANGELOG](CHANGELOG.md).
+- **v0.5** : lecture et classement des réponses, préparation des plaintes auprès de l'autorité, détection de vos données en ligne, score d'exposition, envoi planifié.
 - **v1.0** : interface web locale et guide d'installation pour les personnes qui n'utilisent pas le terminal.
 
 ## Contribuer
