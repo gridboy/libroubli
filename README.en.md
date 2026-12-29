@@ -25,6 +25,10 @@ Residents of the European Union, Iceland, Liechtenstein, Norway, the United King
 - Deadline tracking, one reminder per silent broker, then an access request to check the erasure.
 - Letters carry your name and one contact address. They add a postal address or a phone number only when the broker needs it to find you.
 
+## With an AI assistant
+
+[`AGENTS.md`](AGENTS.md) sets the rules for an assistant such as Claude Code, Codex or Cursor. The assistant runs simulations and reads `--json` output, which carries neither your name nor the text of the letters. You read and send every letter yourself.
+
 ## What it does not do
 
 - It does not check which brokers hold your data. It writes to every broker in the categories you accept, so some brokers learn your name and contact address. Use an address reserved for these requests.

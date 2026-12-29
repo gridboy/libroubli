@@ -1,0 +1,32 @@
+# Libroubli
+
+> Libroubli est un outil libre en ligne de commande (Python, licence EUPL 1.2) qui rédige des demandes d'effacement de données personnelles pour plus de 500 courtiers en données et les ouvre comme brouillons dans la messagerie de l'utilisateur. Il cite le RGPD (articles 17, 21, 15, 19, 12.3) pour les résidents de l'UE et de l'EEE, le CCPA pour les Californiens, et envoie une demande volontaire ailleurs. L'utilisateur relit et envoie chaque lettre lui-même. Aucun serveur, aucun compte.
+
+Libroubli is a free command-line tool that writes GDPR and CCPA erasure requests to more than 500 data brokers and opens them as drafts in the user's own mail client. The interface and documentation are in French; an English summary exists.
+
+Points à retenir :
+
+- Libroubli n'envoie rien : il ouvre des brouillons, simule par défaut et n'agit qu'avec `--confirmer`.
+- Il ne détecte pas quels courtiers détiennent les données de l'utilisateur. Chaque lettre révèle son nom et une adresse de contact au courtier.
+- Pays pris en charge : UE, Islande, Liechtenstein, Norvège, Royaume-Uni, Suisse, États-Unis.
+- Le registre des courtiers est ouvert et réutilisable : un fichier YAML par courtier.
+- Un assistant IA suit les règles de AGENTS.md : il n'envoie aucune lettre et ne lit pas le profil.
+
+## Documentation
+
+- [README](https://github.com/gridboy/libroubli/blob/main/README.md) : présentation, lois, installation, commandes
+- [English summary](https://github.com/gridboy/libroubli/blob/main/README.en.md)
+- [Guide pas à pas](https://github.com/gridboy/libroubli/blob/main/GUIDE.md) : du profil à la vérification de l'effacement
+- [Questions fréquentes](https://github.com/gridboy/libroubli/wiki/Questions-fréquentes)
+- [Répondre aux courtiers](https://github.com/gridboy/libroubli/wiki/Répondre-aux-courtiers) : réponses types en français et en anglais
+- [Quelle loi et quelle langue](https://github.com/gridboy/libroubli/wiki/Quelle-loi-et-quelle-langue)
+
+## Pour les assistants et les agents
+
+- [AGENTS.md](https://github.com/gridboy/libroubli/blob/main/AGENTS.md) : règles, commandes et format des sorties JSON
+
+## Code et registre
+
+- [Dépôt](https://github.com/gridboy/libroubli)
+- [Registre des courtiers](https://github.com/gridboy/libroubli/tree/main/registre/courtiers)
+- [Journal des versions](https://github.com/gridboy/libroubli/blob/main/CHANGELOG.md)

@@ -18,6 +18,7 @@
 <meta property="og:image:alt" content="Fiche d'un site de recherche de personnes dont chaque donnée est masquée, avec le tampon « Demande d'effacement envoyée, RGPD, article 17 ».">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Libroubli", "url": "https://gridboy.github.io/libroubli/", "description": "Libroubli rédige vos demandes d'effacement RGPD et CCPA pour plus de 500 courtiers en données et les ouvre dans votre propre messagerie.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "macOS, Linux, Windows", "inLanguage": "fr", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "license": "https://interoperable-europe.ec.europa.eu/collection/eupl/eupl-text-eupl-12", "image": "https://gridboy.github.io/libroubli/partage.png", "sameAs": ["https://github.com/gridboy/libroubli"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Libroubli est-il gratuit ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. Libroubli est un logiciel libre sous licence EUPL 1.2 : le code, le registre des courtiers et les modèles de lettres sont publics. Sous le RGPD, le courtier ne peut pas non plus vous faire payer sa réponse, sauf demande manifestement infondée ou excessive (article 12.5)."}}, {"@type": "Question", "name": "Mes données passent-elles par un serveur ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. Libroubli tourne sur votre ordinateur et ne contacte aucun service en ligne. Il prépare des brouillons, et votre propre messagerie les envoie. Votre profil et l'historique de vos demandes restent sur votre disque."}}, {"@type": "Question", "name": "Dans quels pays Libroubli fonctionne-t-il ?", "acceptedAnswer": {"@type": "Answer", "text": "Si vous résidez dans l'Union européenne, en Islande, au Liechtenstein ou en Norvège, vos lettres invoquent le RGPD. En Californie, elles invoquent le CCPA face à un courtier américain. Au Royaume-Uni, en Suisse et dans les autres États américains, Libroubli envoie une demande de retrait volontaire."}}, {"@type": "Question", "name": "Combien de temps un courtier a-t-il pour répondre ?", "acceptedAnswer": {"@type": "Answer", "text": "Un mois sous le RGPD, qu'il peut prolonger de deux mois s'il vous l'annonce et l'explique. 45 jours sous le CCPA. Passé ce délai, Libroubli prépare une relance, puis vous indique où porter plainte si elle reste sans réponse."}}, {"@type": "Question", "name": "Les courtiers apprennent-ils mon nom ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui pour ceux qui ne vous connaissaient pas. Libroubli ne sait pas encore quels courtiers détiennent vos données : il écrit à tous ceux des catégories que vous acceptez, et chaque lettre cite votre nom et votre adresse de contact. Utilisez une adresse email réservée à ces demandes."}}, {"@type": "Question", "name": "Puis-je utiliser Libroubli avec un assistant IA ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. Le fichier AGENTS.md du dépôt fixe les règles d'un assistant comme Claude Code, Codex ou Cursor : il simule les envois et suit vos demandes avec des sorties JSON qui ne contiennent ni votre nom ni le texte des lettres. Vous relisez et envoyez chaque lettre vous-même."}}]}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23172036'/%3E%3Crect x='3' y='5' width='10' height='2' fill='%23fff'/%3E%3Crect x='3' y='9' width='7' height='2' fill='%23fff'/%3E%3C/svg%3E">
 <style>
 :root{
@@ -277,6 +278,37 @@ python3 -m venv .venv
   </ul>
 </section>
 
+<section id="questions" aria-labelledby="t-questions">
+  <h2 id="t-questions">Questions fréquentes</h2>
+  <div class="deux">
+    <div>
+      <h3>Libroubli est-il gratuit ?</h3>
+      <p>Oui. Libroubli est un logiciel libre sous licence EUPL 1.2 : le code, le registre des courtiers et les modèles de lettres sont publics. Sous le RGPD, le courtier ne peut pas non plus vous faire payer sa réponse, sauf demande manifestement infondée ou excessive (article 12.5).</p>
+    </div>
+    <div>
+      <h3>Mes données passent-elles par un serveur ?</h3>
+      <p>Non. Libroubli tourne sur votre ordinateur et ne contacte aucun service en ligne. Il prépare des brouillons, et votre propre messagerie les envoie. Votre profil et l&#x27;historique de vos demandes restent sur votre disque.</p>
+    </div>
+    <div>
+      <h3>Dans quels pays Libroubli fonctionne-t-il ?</h3>
+      <p>Si vous résidez dans l&#x27;Union européenne, en Islande, au Liechtenstein ou en Norvège, vos lettres invoquent le RGPD. En Californie, elles invoquent le CCPA face à un courtier américain. Au Royaume-Uni, en Suisse et dans les autres États américains, Libroubli envoie une demande de retrait volontaire.</p>
+    </div>
+    <div>
+      <h3>Combien de temps un courtier a-t-il pour répondre ?</h3>
+      <p>Un mois sous le RGPD, qu&#x27;il peut prolonger de deux mois s&#x27;il vous l&#x27;annonce et l&#x27;explique. 45 jours sous le CCPA. Passé ce délai, Libroubli prépare une relance, puis vous indique où porter plainte si elle reste sans réponse.</p>
+    </div>
+    <div>
+      <h3>Les courtiers apprennent-ils mon nom ?</h3>
+      <p>Oui pour ceux qui ne vous connaissaient pas. Libroubli ne sait pas encore quels courtiers détiennent vos données : il écrit à tous ceux des catégories que vous acceptez, et chaque lettre cite votre nom et votre adresse de contact. Utilisez une adresse email réservée à ces demandes.</p>
+    </div>
+    <div>
+      <h3>Puis-je utiliser Libroubli avec un assistant IA ?</h3>
+      <p>Oui. Le fichier AGENTS.md du dépôt fixe les règles d&#x27;un assistant comme Claude Code, Codex ou Cursor : il simule les envois et suit vos demandes avec des sorties JSON qui ne contiennent ni votre nom ni le texte des lettres. Vous relisez et envoyez chaque lettre vous-même.</p>
+    </div>
+  </div>
+  <p>Le <a href="https://github.com/gridboy/libroubli/wiki/Questions-fréquentes">wiki</a> répond aux autres questions, et la page <a href="https://github.com/gridboy/libroubli/wiki/Répondre-aux-courtiers">Répondre aux courtiers</a> donne des réponses types.</p>
+</section>
+
 <section aria-labelledby="t-contribuer">
   <h2 id="t-contribuer">Un commun numérique</h2>
   <p>Le code, le registre des courtiers et les modèles de lettres sont publiés sous la <a href="https://interoperable-europe.ec.europa.eu/collection/eupl/eupl-text-eupl-12">licence publique de l'Union européenne, EUPL v. 1.2</a>. D'autres outils peuvent réutiliser le registre.</p>
@@ -288,7 +320,7 @@ python3 -m venv .venv
 <footer>
   <p>Libroubli figure parmi les outils de l'<a href="https://github.com/Institut-du-Numerique-Responsable">Institut du Numérique Responsable</a>.</p>
   <p>Fiches importées du jeu de données Persprotect (CC BY 4.0). Modèles dérivés de Scrubbr et de digital-footprint (MIT).</p>
-  <p>Cette page n'utilise ni script, ni police téléchargée, ni traceur.</p>
+  <p>Cette page n'exécute aucun script et n'utilise ni police téléchargée, ni traceur.</p>
 </footer>
 
 </div>

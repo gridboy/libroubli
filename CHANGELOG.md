@@ -2,8 +2,15 @@
 
 ## Non publié
 
+### Assistants IA
+
+- `AGENTS.md` fixe les règles d'un assistant qui vous aide à utiliser Libroubli : il simule et suit vos demandes, vous relisez et envoyez chaque lettre. Le skill `.claude/skills/libroubli/` charge ces règles dans Claude Code.
+- `libroubli statut --json` et l'option `--json` de `envoyer`, `relancer` et `verifier` donnent une sortie lisible par un programme. Elle ne contient ni votre nom ni le texte des lettres, et `--json` refuse `--confirmer`.
+
 ### Documentation
 
+- La page d'accueil répond à six questions fréquentes, avec leurs données structurées, et le site publie `llms.txt`, un résumé destiné aux assistants IA.
+- Le GUIDE gagne une étape 14, « Utiliser Libroubli avec un assistant IA ».
 - La page d'accueil porte une image de partage, une adresse canonique et des données structurées. Le site publie `robots.txt` et `sitemap.xml`.
 - `README.en.md` résume le projet en anglais.
 - `CONTRIBUTING.md` explique comment signaler un courtier, corriger une fiche et proposer une modification. `CITATION.cff` indique comment citer le projet.

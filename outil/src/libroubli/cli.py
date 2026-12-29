@@ -2,7 +2,9 @@
 from __future__ import annotations
 
 import argparse
+import contextlib
 import dataclasses
+import json
 import os
 import sqlite3
 import sys
@@ -55,6 +57,8 @@ def _parser() -> argparse.ArgumentParser:
                        help="plafond de lettres par jour (défaut 50)")
         s.add_argument("--max-heure", type=int, default=20, metavar="N",
                        help="plafond de lettres sur 60 minutes glissantes (défaut 20)")
+        s.add_argument("--json", action="store_true",
+                       help="simulation au format JSON, sans le texte des lettres")
         if nom == "envoyer":
             s.add_argument("--categorie")
     m = sub.add_parser("marquer", help="change le statut d'une demande")
@@ -62,7 +66,8 @@ def _parser() -> argparse.ArgumentParser:
                    help="id du courtier, ou référence de la lettre (ex. 3f41f29a)")
     m.add_argument("statut", choices=(*STATUTS, "non_envoyee"),
                    help="non_envoyee retire la demande : la lettre sera proposée à nouveau")
-    sub.add_parser("statut", help="liste les demandes")
+    st = sub.add_parser("statut", help="liste les demandes")
+    st.add_argument("--json", action="store_true", help="sortie au format JSON")
     mg = sub.add_parser("migrer", help="reprend les fichiers du prototype")
     mg.add_argument("--depuis", type=Path, required=True, metavar="DIR",
                     help="dossier contenant identite.json, sites.json et suivi.json")
@@ -195,7 +200,21 @@ def _confirmer_interactif(lot: list[Ouverture]) -> set[int]:
                 "répondez à nouveau.")
 
 
+def _ecrire_json(args, donnees) -> None:
+    """Écrit sur la vraie sortie standard : en mode JSON, `main` envoie les messages
+    destinés aux humains sur la sortie d'erreur."""
+    print(json.dumps(donnees, ensure_ascii=False, indent=2), file=args.sortie)
+
+
 def _lancer_lot(args, profil, stockage, lettres, relance=False, acces=False) -> int:
+    if args.json:
+        if args.confirmer:
+            raise ConfigInvalide("--json ne s'emploie qu'en simulation, sans --confirmer.")
+        # Ni corps ni identité : un programme qui lit cette sortie n'apprend pas qui vous êtes.
+        _ecrire_json(args, {"simulation": True, "lettres": [
+            {"destinataire": l.destinataire, "objet": l.objet, "loi": l.choix.loi_id,
+             "langue": l.choix.langue, "courtiers": list(l.courtier_ids)} for l in lettres]})
+        return 0
     if not lettres:
         print("Aucune lettre à envoyer.")
         return 0
@@ -443,6 +462,10 @@ def _suites(lignes: list[dict], plainte, aujourdhui: str) -> list[str]:
 def _cmd_statut(args, donnees: Path) -> int:
     with Stockage(_base(donnees)) as st:
         lignes = st.demandes()
+    if args.json:
+        suites = _suites(lignes, _plainte(args, donnees), date.today().isoformat())
+        _ecrire_json(args, {"demandes": lignes, "a_faire": [s.removeprefix("- ") for s in suites]})
+        return 0
     if not lignes:
         print("Aucune demande enregistrée.")
         return 0
@@ -504,7 +527,12 @@ _COMMANDES = {"init": _cmd_init, "apercu": _cmd_apercu, "envoyer": _cmd_envoyer,
 def main(argv: list[str] | None = None) -> int:
     args = _parser().parse_args(argv)
     donnees = _dossier_donnees(args)
+    args.sortie = sys.stdout
     try:
+        if getattr(args, "json", False):
+            # La sortie standard ne porte que le JSON.
+            with contextlib.redirect_stdout(sys.stderr):
+                return _COMMANDES[args.commande](args, donnees)
         return _COMMANDES[args.commande](args, donnees)
     except ConfigInvalide as e:
         _erreur(str(e))

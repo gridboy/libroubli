@@ -723,3 +723,33 @@ def test_lettre_longue_rappelle_de_coller(registre_test, donnees, capsys, monkey
     monkeypatch.setattr(builtins, "input", lambda invite="": "")
     lancer(registre_test, donnees, "envoyer", "--confirmer", "--max", "1")
     assert "Collez-le dans le message" in capsys.readouterr().out
+
+
+def test_envoyer_json_sans_identite_ni_corps(registre_test, donnees, capsys):
+    ecrire_profil(donnees, conserver_domaines=["us.example"])
+    assert lancer(registre_test, donnees, "envoyer", "--json") == 0
+    sortie = capsys.readouterr()
+    resultat = json.loads(sortie.out)  # rien d'autre que du JSON sur la sortie standard
+    assert resultat["simulation"] is True
+    assert {l["destinataire"] for l in resultat["lettres"]} == {
+        "dpo@fr.example", "privacy@reseau.example"}
+    assert resultat["lettres"][0].keys() == {"destinataire", "objet", "loi", "langue", "courtiers"}
+    assert "Lovelace" not in sortie.out and "ada@moi.example" not in sortie.out
+    assert "Conservé : US Exemple" in sortie.err
+    assert FausseMessagerie.instances == [] and demandes(donnees) == []
+
+
+def test_json_refuse_avec_confirmer(registre_test, donnees, capsys):
+    ecrire_profil(donnees)
+    assert lancer(registre_test, donnees, "envoyer", "--json", "--confirmer") == 2
+    assert FausseMessagerie.instances == [] and demandes(donnees) == []
+    assert capsys.readouterr().out == ""
+
+
+def test_statut_json(registre_test, donnees, capsys):
+    ecrire_profil(donnees)
+    _demande(donnees, "fr-exemple", statut="relancee")
+    assert lancer(registre_test, donnees, "statut", "--json") == 0
+    resultat = json.loads(capsys.readouterr().out)
+    assert resultat["demandes"][0]["courtier_id"] == "fr-exemple"
+    assert "cnil.fr/fr/plaintes" in resultat["a_faire"][0]

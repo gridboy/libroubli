@@ -19,6 +19,7 @@ Les exemples utilisent une personne fictive, Élodie Exemple, qui habite en Fran
 11. [Vos données sur votre disque](#11-vos-données-sur-votre-disque)
 12. [En cas de problème](#12-en-cas-de-problème)
 13. [Les modèles de la CNIL](#13-les-modèles-de-la-cnil)
+14. [Utiliser Libroubli avec un assistant IA](#14-utiliser-libroubli-avec-un-assistant-ia)
 
 ## 1. Avant de commencer
 
@@ -381,3 +382,22 @@ La CNIL publie ses propres [modèles de courriers](https://www.cnil.fr/fr/modele
 - [demander l'origine, une copie et la suppression de ses données](https://www.cnil.fr/fr/modele/courrier/demander-lorigine-une-copie-et-la-suppression-de-ses-donnees).
 
 Pour vérifier qu'un moteur de recherche n'affiche plus un lien sur vous, installez l'extension [dereferencement](https://github.com/LINCnil/dereferencement) du laboratoire d'innovation de la CNIL.
+
+## 14. Utiliser Libroubli avec un assistant IA
+
+Un assistant de terminal comme Claude Code, Codex ou Cursor peut vous accompagner. Ouvrez-le dans le dossier `libroubli` : il y lit [`AGENTS.md`](AGENTS.md), qui lui fixe ses règles. Claude Code charge aussi le skill `.claude/skills/libroubli/`.
+
+Dites-lui par exemple : « Aide-moi à envoyer mes demandes d'effacement avec Libroubli. »
+
+| L'assistant fait | Vous faites |
+|---|---|
+| Il simule : `libroubli envoyer --json` | Vous créez votre profil : `libroubli init` |
+| Il suit vos demandes : `libroubli statut --json` | Vous lancez `libroubli envoyer --confirmer`, relisez et envoyez |
+| Il note ce que vous lui rapportez : `libroubli marquer` | Vous lui dites quelles lettres sont parties et ce que les courtiers répondent |
+| Il vous signale les relances et les plaintes possibles | Vous lancez `libroubli relancer --confirmer` |
+
+**Ce que l'assistant apprend de vous.** Les sorties `--json` listent les destinataires, les objets et les courtiers. Elles ne contiennent ni votre nom, ni vos adresses, ni le texte des lettres. Si vous demandez à l'assistant d'ouvrir `profil.json` ou de relire une lettre, ce contenu part chez le fournisseur de l'assistant : décidez-le en connaissance de cause.
+
+**Ce que l'assistant ne doit pas faire.** Envoyer un mail à votre place, lancer `--confirmer`, remplir un formulaire de courtier, noter une lettre comme envoyée sans que vous le lui disiez. S'il le propose, refusez.
+
+Les mêmes sorties servent à un script : `libroubli statut --json` donne vos demandes et la rubrique `a_faire`.
