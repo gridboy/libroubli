@@ -7,8 +7,12 @@
 - RealtyHop : la fiche écrit à `privacy@realtyhop.com`, l'adresse que donne la politique de confidentialité du site. L'ancienne adresse n'y figure pas.
 - FreePeopleSearch.io et USPeopleSearch : Libroubli ne leur écrit plus. Les deux sites ont refusé la connexion depuis un accès internet français, personne n'a pu lire leur politique de confidentialité ni confirmer l'adresse de leur fiche.
 - FuryForums : la politique de confidentialité du site confirme `privacy@verticalscope.com`.
-- TeamUnify, devenu SportsEngine Motion : la fiche écrit à `privacy@sportsengine.com`, l'adresse de la politique de confidentialité de SportsEngine. L'ancienne adresse, chez NBCUniversal, n'y figure pas.
+- TeamUnify, devenu SportsEngine Motion : la fiche écrit à `privacy@sportsengine.com`, l'adresse de la politique de confidentialité de SportsEngine. L'ancienne adresse, chez NBCUniversal, n'y figure pas. La fiche donne aussi le formulaire de demande de SportsEngine.
 - AnswerLady : Libroubli ne lui écrit plus. La politique de confidentialité de PeopleFinders ne cite pas ce site, et réserve l'adresse de la fiche aux membres qui corrigent leur compte.
+- Neustar : la fiche écrit à `privacy@transunion.com`, l'adresse que sa notice donne aux résidents de l'EEE. La notice nomme un représentant dans l'UE : `--vise-ue` retient désormais ce courtier.
+- DexKnows : la fiche écrit à `dpo@thryv.com`, le délégué à la protection des données de Thryv. Sa politique nomme un représentant dans l'UE : `--vise-ue` retient aussi ce courtier.
+- PropertyRecs : Libroubli ne lui écrit plus. Le site et son formulaire bloquent les connexions depuis la France.
+- PeopleFinders et TransUnion : leur fiche cite maintenant leur propre politique de confidentialité, qui confirme le formulaire.
 - OpenGovNY : le site ne publie ni page de confidentialité ni adresse email. La fiche renvoie vers son formulaire de contact, `libroubli apercu` donne le texte à y coller.
 
 ## v0.4.0 (29 décembre 2026)

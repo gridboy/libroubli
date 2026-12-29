@@ -18,7 +18,7 @@ Libroubli est un commun numérique : le code, le registre des courtiers et les m
 
 *English summary: [README.en.md](README.en.md).*
 
-![Libroubli ouvre trois brouillons, l'utilisatrice confirme leur envoi, le bilan compte 3 lettres confirmées et 143 restantes](docs/captures/envoyer.svg)
+![Libroubli ouvre trois brouillons, l'utilisatrice confirme leur envoi, le bilan compte 3 lettres confirmées et 142 restantes](docs/captures/envoyer.svg)
 
 ## Sommaire
 
@@ -144,7 +144,7 @@ libroubli apercu --courtier apollo
 libroubli envoyer
 ```
 
-Cette commande simule l'envoi et liste les lettres prévues, sans rien ouvrir. Pour une résidente française qui accepte la catégorie des sites de recherche de personnes, elle prévoit 146 lettres.
+Cette commande simule l'envoi et liste les lettres prévues, sans rien ouvrir. Pour une résidente française qui accepte la catégorie des sites de recherche de personnes, elle prévoit 145 lettres.
 
 **4. Envoyez.**
 
@@ -221,7 +221,7 @@ Le registre décrit 530 courtiers dans `registre/courtiers/`, un fichier YAML pa
 | `b2b_contacts` : bases de contacts professionnels (Lusha, ZoomInfo, Apollo…) | 14 |
 | `marketing` : données marketing (Acxiom France, Criteo…) | 20 |
 
-337 courtiers acceptent une demande par email, 192 un formulaire, 1 un portail dédié. 18 fiches marquent un courtier fermé et 24 un contact injoignable : Libroubli ne leur écrit pas. Chaque fiche cite une source et une date de contrôle. Pour les fiches importées de Persprotect, la source peut être le guide Persprotect et la date celle du jeu de données, tant que personne n'a relu la fiche. `libroubli envoyer` vous prévient quand une fiche date de plus d'un an. Le validateur refuse toute fiche dont le contact passe par une messagerie gratuite comme Gmail : rien ne garantit que cette adresse appartienne au courtier.
+337 courtiers acceptent une demande par email, 192 un formulaire, 1 un portail dédié. 18 fiches marquent un courtier fermé et 25 un contact injoignable : Libroubli ne leur écrit pas. Chaque fiche cite une source et une date de contrôle. Pour les fiches importées de Persprotect, la source peut être le guide Persprotect et la date celle du jeu de données, tant que personne n'a relu la fiche. `libroubli envoyer` vous prévient quand une fiche date de plus d'un an. Le validateur refuse toute fiche dont le contact passe par une messagerie gratuite comme Gmail : rien ne garantit que cette adresse appartienne au courtier.
 
 D'autres outils peuvent réutiliser ce registre librement.
 

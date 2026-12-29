@@ -6,6 +6,7 @@ pays: US
 categorie: people_search
 methode: formulaire
 formulaire_url: https://www.transunion.com/consumer-privacy
-source_url: https://persprotect.com/data-broker-opt-out/transunionmarketing
-verifie_le: '2026-12-15'
+source_url: https://www.transunion.com/privacy/transunion
+verifie_le: '2026-12-29'
 licence_source: Persprotect, CC BY 4.0
+notes: "La notice de confidentialité renvoie vers ce formulaire (« US State Privacy Rights ») pour l'accès, la rectification et l'effacement. Vérifié le 2026-12-29."
