@@ -20,7 +20,7 @@ Libroubli est un commun numérique : le code, le registre des courtiers et les m
 
 ## Sommaire
 
-**Première utilisation ? Suivez le [guide pas à pas](GUIDE.md)** : installation, création du profil, envoi, suivi et relances.
+**Première utilisation ? Suivez le [guide pas à pas](GUIDE.md)** : installation, création du profil, envoi, suivi et relances. Le [wiki](https://github.com/gridboy/libroubli/wiki) répond aux questions fréquentes et aide à traiter les réponses des courtiers.
 
 - [Ce que Libroubli fait pour vous](#ce-que-libroubli-fait-pour-vous)
 - [Quelle loi pour vous](#quelle-loi-pour-vous)
