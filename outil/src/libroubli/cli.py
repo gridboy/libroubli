@@ -7,12 +7,13 @@ import os
 import sqlite3
 import sys
 from collections import Counter
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 
 import yaml
 
 from libroubli.domaines import est_conserve
+from libroubli.juridiction import choisir
 from libroubli.envoi import (MessagerieIndisponible, MessagerieSysteme,
                              Ouverture, PressePapiersIndisponible, traiter_lot)
 from libroubli.lettres import Lettre, regrouper, rediger
@@ -59,7 +60,8 @@ def _parser() -> argparse.ArgumentParser:
     m = sub.add_parser("marquer", help="change le statut d'une demande")
     m.add_argument("courtier_id", metavar="ID",
                    help="id du courtier, ou référence de la lettre (ex. 3f41f29a)")
-    m.add_argument("statut", choices=STATUTS)
+    m.add_argument("statut", choices=(*STATUTS, "non_envoyee"),
+                   help="non_envoyee retire la demande : la lettre sera proposée à nouveau")
     sub.add_parser("statut", help="liste les demandes")
     mg = sub.add_parser("migrer", help="reprend les fichiers du prototype")
     mg.add_argument("--depuis", type=Path, required=True, metavar="DIR",
@@ -133,7 +135,7 @@ def _selection(profil, registre, categorie=None, stockage=None, courtier_id=None
             continue
         if _injoignable(c):
             continue
-        if stockage is not None and stockage.deja_demande(c.id):
+        if stockage is not None and stockage.deja_demande(c.id, c.email):
             continue
         retenus.append(c)
     return retenus
@@ -306,8 +308,14 @@ def _cmd_suivi(args, donnees: Path) -> int:
         courtiers = []
         for i in (st.a_verifier if acces else st.a_relancer)(date.today()):
             c = registre.courtiers.get(i)
-            if c is None or c.methode != "email":
-                print(f"Ignoré : {i} (absent du registre ou sans contact par email)")
+            if c is None:
+                print(f"Ignoré : {i} (absent du registre)")
+            elif c.methode != "email":
+                print(f"{c.nom} : échéance dépassée. Ce courtier passe par un formulaire, "
+                      f"refaites la démarche vous-même : {c.formulaire_url}")
+            elif not st.deja_demande(i, c.email):
+                print(f"{c.nom} : le registre a corrigé son adresse depuis votre envoi. "
+                      "Lancez « libroubli envoyer » pour lui adresser une nouvelle demande.")
             elif est_conserve(c, profil.conserver_domaines):
                 print(f"Conservé : {c.nom}")
             elif not _injoignable(c):
@@ -326,21 +334,92 @@ def _base(donnees: Path) -> Path:
     return chemin
 
 
+def _noter_formulaire(args, donnees: Path, cle: str) -> bool:
+    """Ouvre le suivi d'une démarche faite par formulaire : `marquer ID envoyee` sur un
+    courtier sans contact par email crée la demande, datée d'aujourd'hui."""
+    if args.statut != "envoyee" or not (donnees / "profil.json").exists():
+        return False
+    registre = _registre(args)
+    c = registre.courtiers.get(cle)
+    if c is None or c.methode == "email":
+        return False
+    choix = choisir(_profil(donnees), c, registre)
+    jour = date.today()
+    with Stockage(donnees / "libroubli.sqlite") as st:
+        st.importer_demande(c.id, choix.loi_id, "envoyee", jour,
+                            jour + timedelta(days=choix.delai_jours))
+    print(f"{c.id} : démarche par formulaire notée, échéance le "
+          f"{jour + timedelta(days=choix.delai_jours):%d/%m/%Y}")
+    return True
+
+
 def _cmd_marquer(args, donnees: Path) -> int:
     cle = args.courtier_id.strip()
-    with Stockage(_base(donnees)) as st:
-        try:
-            st.changer_statut(cle, args.statut)
-            ids = [cle]
-        except KeyError:
-            # Référence de la lettre, telle qu'elle figure dans l'objet : « [ref 3f41f29a] ».
-            ref = cle.removeprefix("[").removesuffix("]").removeprefix("ref").strip()
-            ids = st.changer_statut_par_ref(ref, args.statut)
-            if not ids:
-                raise ConfigInvalide(f"Aucune demande pour : {cle}") from None
+    # Référence de la lettre, telle qu'elle figure dans l'objet : « [ref 3f41f29a] ».
+    ref = cle.removeprefix("[").removesuffix("]").removeprefix("ref").strip()
+    if not (donnees / "libroubli.sqlite").exists():
+        if _noter_formulaire(args, donnees, cle):
+            return 0
+        _base(donnees)
+    with Stockage(donnees / "libroubli.sqlite") as st:
+        if args.statut == "non_envoyee":
+            ids = st.supprimer(cle) or st.supprimer(ref)
+        else:
+            try:
+                st.changer_statut(cle, args.statut)
+                ids = [cle]
+            except KeyError:
+                ids = st.changer_statut_par_ref(ref, args.statut)
+    if not ids:
+        if _noter_formulaire(args, donnees, cle):
+            return 0
+        raise ConfigInvalide(f"Aucune demande pour : {cle}")
     for i in ids:
-        print(f"{i} : {args.statut}")
+        if args.statut == "non_envoyee":
+            print(f"{i} : demande retirée, « libroubli envoyer » proposera de nouveau la lettre")
+        else:
+            print(f"{i} : {args.statut}")
     return 0
+
+
+_AUTORITES_UE = "https://www.edpb.europa.eu/about-edpb/about-edpb/members_fr"
+
+
+def _plainte(args, donnees: Path):
+    """Fonction loi_id -> adresse de plainte, ou None. Le registre et le profil sont
+    facultatifs ici : `statut` doit s'afficher sans eux."""
+    try:
+        registre, profil = _registre(args), _profil(donnees)
+    except ConfigInvalide:
+        return lambda loi_id: None
+
+    def url(loi_id: str) -> str | None:
+        loi = registre.lois.get(loi_id)
+        if loi is None or loi.autorite_par_defaut is None:
+            return None
+        if loi_id == "rgpd" and profil.pays_residence != "FR":
+            return _AUTORITES_UE
+        autorite = registre.autorites.get(loi.autorite_par_defaut)
+        return autorite.plainte_url if autorite else None
+    return url
+
+
+def _suites(lignes: list[dict], plainte, aujourdhui: str) -> list[str]:
+    """Ce qu'il reste à faire pour les demandes bloquées."""
+    suites = []
+    for d in lignes:
+        url = plainte(d["loi_id"])
+        recours = f" Plainte possible : {url}" if url else ""
+        if d["statut"] == "relancee" and d["echeance"] < aujourdhui:
+            suites.append(f"- {d['courtier_id']} : relance sans réponse depuis le "
+                          f"{d['echeance']}.{recours}")
+        elif d["statut"] == "refusee":
+            suites.append(f"- {d['courtier_id']} : refus. Demandez-en le motif s'il manque."
+                          f"{recours}")
+        elif d["statut"] == "action_requise":
+            suites.append(f"- {d['courtier_id']} : le courtier attend une action de votre part. "
+                          "Une fois faite, remettez la demande à « envoyee ».")
+    return suites
 
 
 def _cmd_statut(args, donnees: Path) -> int:
@@ -355,6 +434,9 @@ def _cmd_statut(args, donnees: Path) -> int:
     largeurs = [max(len(r[i]) for r in rows) for i in range(len(entete))]
     for r in rows:
         print("  ".join(v.ljust(w) for v, w in zip(r, largeurs)).rstrip())
+    suites = _suites(lignes, _plainte(args, donnees), date.today().isoformat())
+    if suites:
+        print("\nÀ faire :\n" + "\n".join(suites))
     return 0
 
 

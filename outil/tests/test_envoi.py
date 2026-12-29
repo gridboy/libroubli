@@ -1,4 +1,5 @@
 import shutil
+from dataclasses import replace
 from datetime import date, datetime, timedelta
 from urllib.parse import parse_qs, unquote, urlsplit
 
@@ -161,7 +162,8 @@ def test_lettres_longues_une_par_une(st):
 def test_premiere_demande_saute_courtiers_deja_demandes(st):
     traiter_lot([lettre(0, ids=("a", "b"))], st, FausseMessagerie(), tout, J0)
     m = FausseMessagerie()
-    bilan = traiter_lot([lettre(1, ids=("a", "b")), lettre(2, ids=("b", "c"))],
+    meme_adresse = replace(lettre(1, ids=("a", "b")), destinataire="dpo0@ex.example")
+    bilan = traiter_lot([meme_adresse, lettre(2, ids=("b", "c"))],
                         st, m, tout, date(2026, 12, 16))
     assert len(m.liens()) == 1 and m.liens()[0].startswith("mailto:dpo2@")
     assert bilan == Bilan(1, 0, 0)
@@ -312,3 +314,13 @@ def test_plafond_horaire_non_confirmees_ne_comptent_pas(st):
     bilan = traiter_lot([lettre(i) for i in range(5)], st, FausseMessagerie(), tout, J0,
                         max_par_heure=5, horloge=h)
     assert bilan.confirmees == 5
+
+
+def test_adresse_corrigee_la_demande_repart(st):
+    traiter_lot([lettre(0, ids=("a",))], st, FausseMessagerie(), tout, J0)
+    m = FausseMessagerie()
+    bilan = traiter_lot([lettre(1, ids=("a",))], st, m, tout, date(2026, 12, 20))
+    assert m.liens()[0].startswith("mailto:dpo1@") and bilan == Bilan(1, 0, 0)
+    d = st.demandes()[0]
+    assert (d["statut"], d["envoyee_le"], d["ref"], d["destinataire"]) == (
+        "envoyee", "2026-12-20", "R1", "dpo1@ex.example")

@@ -259,3 +259,19 @@ def test_acces_volontaire_n_invoque_aucun_droit(registre):
     lettre = rediger(p, _groupe(registre, "us-exemple"), registre, type_="acces")
     assert lettre.choix.loi_id == "volontaire"
     assert "Article" not in lettre.corps and "§" not in lettre.corps
+
+
+def test_regrouper_separe_les_pays_et_vise_ue(registre):
+    a, b = _groupe(registre, "us-reseau-a", "us-reseau-b")
+    assert len(regrouper([a, replace(b, pays="FR")])) == 2
+    assert len(regrouper([a, replace(b, vise_ue="true")])) == 2
+    assert len(regrouper([a, replace(b, pays="US-CA")])) == 1
+
+
+def test_pages_citees_pour_leur_seul_courtier(registre):
+    profil = _profil(pages={"us-reseau-a": ["https://reseau-a.example/jean-dupont"]})
+    groupe = rediger(profil, _groupe(registre, "us-reseau-a", "us-reseau-b"), registre)
+    assert "https://reseau-a.example/jean-dupont" in groupe.corps
+    assert "Pages concerning me" in groupe.corps
+    autre = rediger(profil, _groupe(registre, "us-exemple"), registre)
+    assert "reseau-a.example" not in autre.corps and "Pages concerning me" not in autre.corps

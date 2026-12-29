@@ -180,3 +180,9 @@ def test_sauver_profil_ferme_le_fichier_si_chmod_echoue(tmp_path, monkeypatch):
     assert ouverts
     with pytest.raises(OSError):
         os.fstat(ouverts[0])  # descripteur fermé
+
+
+@pytest.mark.parametrize("pages", [["https://x.example"], {"a": "https://x.example"}, {"a": [1]}])
+def test_pages_mal_formees(pages):
+    with pytest.raises(ProfilInvalide, match="champ pages"):
+        Profil(prenom="A", nom="B", emails=["a@b.example"], pays_residence="FR", pages=pages)

@@ -56,6 +56,8 @@ class Profil:
     # Faux : les lettres ne citent que email_contact, pour ne pas révéler
     # les autres adresses à un courtier qui ne les connaît peut-être pas.
     citer_tous_emails: bool = False
+    # Pages qui vous affichent, par id de courtier : seule la lettre de ce courtier les cite.
+    pages: dict[str, list[str]] = field(default_factory=dict)
 
     def __post_init__(self) -> None:
         for nom in ("prenom", "nom"):
@@ -66,6 +68,10 @@ class Profil:
             valeur = getattr(self, nom)
             if not isinstance(valeur, list) or not all(isinstance(v, str) for v in valeur):
                 raise ProfilInvalide(f"champ {nom} : liste de chaînes attendue")
+        if not isinstance(self.pages, dict) or not all(
+                isinstance(k, str) and isinstance(v, list) and all(isinstance(u, str) for u in v)
+                for k, v in self.pages.items()):
+            raise ProfilInvalide("champ pages : objet « id de courtier » vers liste d'adresses attendu")
         self.conserver_domaines = [
             h for h in (normaliser_hote(d) for d in self.conserver_domaines) if h]
         if not isinstance(self.pays_residence, str):

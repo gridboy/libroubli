@@ -615,3 +615,91 @@ def test_lancement_python_m():
     sortie = subprocess.run([sys.executable, "-m", "libroubli", "--help"],
                             capture_output=True, text=True, check=True).stdout
     assert sortie.startswith("usage: libroubli")
+
+
+def _demande(donnees, courtier, statut="envoyee", echeance="2026-10-31", destinataire=None):
+    with Stockage(donnees / "libroubli.sqlite") as st:
+        st._cx.execute(
+            "INSERT INTO demandes (courtier_id, loi_id, statut, envoyee_le, echeance, ref,"
+            " maj_le, destinataire) VALUES (?, 'rgpd', ?, '2026-10-01', ?, 'abc',"
+            " '2026-10-01', ?)", (courtier, statut, echeance, destinataire))
+        st._cx.commit()
+
+
+def test_adresse_corrigee_pas_de_relance_mais_nouvelle_demande(registre_test, donnees, capsys,
+                                                               monkeypatch):
+    ecrire_profil(donnees)
+    _demande(donnees, "fr-exemple", destinataire="ancienne@fr.example")
+    assert lancer(registre_test, donnees, "relancer") == 0
+    sortie = capsys.readouterr().out
+    assert "a corrigé son adresse" in sortie and "Aucune lettre à envoyer" in sortie
+    monkeypatch.setattr(builtins, "input", lambda invite="": "t")
+    assert lancer(registre_test, donnees, "envoyer", "--confirmer", "--max", "1") == 0
+    lien = FausseMessagerie.instances[-1].ouverts[0]
+    assert lien.startswith("mailto:dpo@fr.example") and "RELANCE" not in lien
+    d = demandes(donnees)[0]
+    assert d["statut"] == "envoyee" and d["destinataire"] == "dpo@fr.example"
+    assert d["envoyee_le"] != "2026-10-01"
+
+
+def test_marquer_non_envoyee_rouvre_la_lettre(registre_test, donnees, capsys, monkeypatch):
+    ecrire_profil(donnees)
+    monkeypatch.setattr(builtins, "input", lambda invite="": "t")
+    lancer(registre_test, donnees, "envoyer", "--confirmer")
+    ref = next(d["ref"] for d in demandes(donnees) if d["courtier_id"] == "us-reseau-a")
+    assert lancer(registre_test, donnees, "marquer", f"[ref {ref}]", "non_envoyee") == 0
+    assert {d["courtier_id"] for d in demandes(donnees)} == {"fr-exemple", "us-exemple"}
+    capsys.readouterr()
+    lancer(registre_test, donnees, "envoyer")
+    assert "privacy@reseau.example" in capsys.readouterr().out
+    assert lancer(registre_test, donnees, "marquer", "inconnu", "non_envoyee") == 2
+
+
+def _courtier_formulaire(registre_test):
+    (registre_test / "courtiers" / "us-formulaire.yaml").write_text(
+        "id: us-formulaire\nnom: US Formulaire\ndomaines: [form.example]\npays: US\n"
+        "categorie: people_search\nmethode: formulaire\n"
+        "formulaire_url: https://form.example/optout\n"
+        "source_url: https://form.example/optout\nverifie_le: '2026-12-15'\n",
+        encoding="utf-8")
+
+
+def test_marquer_envoyee_ouvre_le_suivi_d_un_formulaire(registre_test, donnees, capsys):
+    _courtier_formulaire(registre_test)
+    ecrire_profil(donnees)
+    assert lancer(registre_test, donnees, "marquer", "us-formulaire", "envoyee") == 0
+    assert "démarche par formulaire notée" in capsys.readouterr().out
+    d = demandes(donnees)[0]
+    assert (d["courtier_id"], d["loi_id"], d["statut"]) == ("us-formulaire", "rgpd", "envoyee")
+    # Un courtier joignable par email passe par `envoyer`, pas par `marquer`.
+    assert lancer(registre_test, donnees, "marquer", "fr-exemple", "envoyee") == 2
+    assert lancer(registre_test, donnees, "marquer", "us-formulaire", "confirmee") == 0
+
+
+def test_relancer_renvoie_au_formulaire(registre_test, donnees, capsys):
+    _courtier_formulaire(registre_test)
+    ecrire_profil(donnees)
+    _demande(donnees, "us-formulaire")
+    assert lancer(registre_test, donnees, "relancer") == 0
+    assert "https://form.example/optout" in capsys.readouterr().out
+
+
+def test_statut_liste_ce_qu_il_reste_a_faire(registre_test, donnees, capsys):
+    ecrire_profil(donnees)
+    _demande(donnees, "fr-exemple", statut="relancee")
+    _demande(donnees, "us-exemple", statut="action_requise")
+    _demande(donnees, "us-reseau-a", statut="envoyee", echeance="2999-01-01")
+    assert lancer(registre_test, donnees, "statut") == 0
+    sortie = capsys.readouterr().out
+    assert "À faire :" in sortie
+    assert "fr-exemple : relance sans réponse" in sortie and "cnil.fr/fr/plaintes" in sortie
+    assert "us-exemple : le courtier attend une action" in sortie
+    assert "us-reseau-a :" not in sortie
+
+
+def test_statut_sans_registre_ni_profil(tmp_path, donnees, capsys):
+    _demande(donnees, "fr-exemple", statut="relancee")
+    assert cli.main(["--registre", str(tmp_path / "absent"), "--donnees", str(donnees),
+                     "statut"]) == 0
+    sortie = capsys.readouterr().out
+    assert "relance sans réponse" in sortie and "Plainte" not in sortie
