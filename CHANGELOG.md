@@ -1,5 +1,13 @@
 # Journal des versions
 
+## Non publié
+
+### Registre
+
+- La CI lance le contrôle des contacts depuis la branche de base. Avant, une PR pouvait réécrire ce script et masquer une adresse qu'elle modifiait.
+- Le contrôle signale au relecteur une adresse ou un formulaire dont le domaine ne figure pas dans les `domaines` de la fiche : il doit alors prouver le lien avec le courtier. Il lit ces domaines dans la branche de base et affiche toute modification du champ `domaines`.
+- Le schéma refuse un `formulaire_url` qui ne commence pas par `http://` ou `https://` suivi d'un nom d'hôte.
+
 ## v0.2.1 (29 décembre 2026)
 
 Cette version met le registre à jour et corrige l'outil. Le registre passe à 530 courtiers, dont 32 marqués fermés ou injoignables.

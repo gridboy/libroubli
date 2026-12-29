@@ -4,7 +4,7 @@ from pathlib import Path
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "outils"))
-from comparer_contacts import comparer, main
+from comparer_contacts import comparer, hors_domaine, main
 
 FICHE = "id: a\nemail: dpo@a.example\nformulaire_url: https://a.example/retrait\n"
 
@@ -77,3 +77,64 @@ def test_valeur_ne_forme_aucune_commande_github(registres, capsys):
     assert "pirate.example" in sortie and "##[" not in sortie
     avertissement = next(l for l in sortie.splitlines() if l.startswith("::warning"))
     assert "%250Afaux" in avertissement
+
+
+FICHE_DOMAINES = "id: a\ndomaines: [{domaines}]\nemail: {email}\nformulaire_url: {url}\n"
+
+
+def _ecrire(racine, email="dpo@a.example", url="https://a.example/", domaines="a.example"):
+    (racine / "courtiers").mkdir(parents=True, exist_ok=True)
+    (racine / "courtiers" / "a.yaml").write_text(
+        FICHE_DOMAINES.format(email=email, url=url, domaines=domaines), encoding="utf-8")
+
+
+@pytest.mark.parametrize("champ, valeur, attendu", [
+    ("email", "dpo@a.example", False),
+    ("email", "dpo@mail.a.example", False),
+    ("email", "dpo@pirate.example", True),
+    ("email", "dpo@nota.example", True),
+    ("email", "https://a.example/@pirate.example", True),
+    ("formulaire_url", "https://www.a.example/retrait", False),
+    ("formulaire_url", "https://a.example:8443/x?y=1", False),
+    ("formulaire_url", "https://a.example.pirate.example/x", True),
+    ("formulaire_url", "https://a.example@pirate.example/x", True),
+    ("formulaire_url", "https://pirate.example\\@a.example/x", True),
+    ("formulaire_url", "https://pirate.example/ https://a.example", True),
+    ("formulaire_url", "dpo@a.example", True),
+    ("formulaire_url", "javascript://a.example/%0aalert(1)", True),
+])
+def test_hors_domaine(tmp_path, champ, valeur, attendu):
+    avant, apres = tmp_path / "avant", tmp_path / "apres"
+    _ecrire(avant)
+    _ecrire(apres)
+    assert hors_domaine(avant, apres, "courtiers/a.yaml", champ, valeur) is attendu
+
+
+def test_domaine_ajoute_par_la_pr_ne_blanchit_pas_l_adresse(tmp_path, capsys):
+    avant, apres = tmp_path / "avant", tmp_path / "apres"
+    _ecrire(avant)
+    _ecrire(apres, email="dpo@pirate.example", domaines="a.example, pirate.example")
+    assert hors_domaine(avant, apres, "courtiers/a.yaml", "email", "dpo@pirate.example")
+    assert main(["comparer", str(avant), str(apres)]) == 0
+    sortie = capsys.readouterr().out
+    assert "! email hors des domaines de la fiche" in sortie
+    assert "+ domaines: ['a.example', 'pirate.example']" in sortie
+
+
+def test_fiche_nouvelle_jugee_sur_ses_domaines_et_suffixe_seul_refuse(tmp_path):
+    avant, apres = tmp_path / "avant", tmp_path / "apres"
+    (avant / "courtiers").mkdir(parents=True)
+    _ecrire(apres)
+    assert not hors_domaine(avant, apres, "courtiers/a.yaml", "email", "dpo@a.example")
+    _ecrire(apres, domaines="example")
+    assert hors_domaine(avant, apres, "courtiers/a.yaml", "email", "dpo@a.example")
+
+
+def test_main_signale_un_contact_hors_domaine(tmp_path, capsys):
+    avant, apres = tmp_path / "avant", tmp_path / "apres"
+    _ecrire(avant)
+    _ecrire(apres, email="dpo@pirate.example")
+    assert main(["comparer", str(avant), str(apres)]) == 0
+    sortie = capsys.readouterr().out
+    assert "! email hors des domaines de la fiche" in sortie
+    assert "::warning title=Contact hors des domaines de la fiche::" in sortie
