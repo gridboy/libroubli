@@ -152,6 +152,26 @@ class Stockage:
             return False
         return not (destinataire and _adresse_changee(ligne, destinataire.lower()))
 
+    def prolonger(self, cle: str, jours_par_loi: dict[str, int]) -> list[tuple[str, str]]:
+        """Repousse l'échéance des demandes d'un courtier ou d'une référence, du nombre
+        de jours que leur loi accorde. Renvoie (id, nouvelle échéance) ; une loi sans
+        prolongation laisse la demande intacte."""
+        prolongees = []
+        with self._cx:
+            lignes = self._cx.execute(
+                "SELECT courtier_id, loi_id, echeance FROM demandes"
+                " WHERE courtier_id = ? OR ref = ? ORDER BY id", (cle, cle)).fetchall()
+            for ligne in lignes:
+                jours = jours_par_loi.get(ligne["loi_id"], 0)
+                if jours <= 0:
+                    continue
+                echeance = (date.fromisoformat(ligne["echeance"]) + timedelta(days=jours)).isoformat()
+                self._cx.execute(
+                    "UPDATE demandes SET echeance = ?, maj_le = ? WHERE courtier_id = ?",
+                    (echeance, date.today().isoformat(), ligne["courtier_id"]))
+                prolongees.append((ligne["courtier_id"], echeance))
+        return prolongees
+
     def supprimer(self, cle: str) -> list[str]:
         """Retire les demandes d'un courtier ou d'une référence ; renvoie leurs id."""
         with self._cx:

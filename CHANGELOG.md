@@ -2,6 +2,24 @@
 
 ## Non publié
 
+### Suivi des demandes
+
+- `libroubli marquer ID prolongee` repousse l'échéance quand un courtier annonce un délai supplémentaire : 60 jours pour le RGPD, 45 pour le CCPA. Avant, il fallait détourner le statut `action_requise`.
+
+### Envoi
+
+- `libroubli envoyer --vise-ue` n'écrit qu'aux courtiers installés dans l'EEE ou dont la fiche établit qu'ils visent le public européen. Pour un résident de l'UE ou de l'EEE, la simulation compte les courtiers retenus sans ce lien. Le comportement par défaut ne change pas.
+- Quand le registre manque, le message dit de lancer la commande depuis le dossier `libroubli`.
+
+### Lettres
+
+- La lettre RGPD en anglais adressée à un courtier de l'EEE ne dit plus « As an EU resident », faux pour un résident d'Islande, du Liechtenstein ou de Norvège. Elle dit « I live in the European Economic Area ».
+- Les lettres CCPA et volontaires ne demandent plus deux fois de répondre à votre adresse.
+
+### Registre
+
+- Chaque lundi, un contrôle cherche les domaines de contact sans serveur de messagerie auprès de deux résolveurs DNS, et ouvre une issue s'il en trouve.
+
 ### Assistants IA
 
 - `AGENTS.md` fixe les règles d'un assistant qui vous aide à utiliser Libroubli : il simule et suit vos demandes, vous relisez et envoyez chaque lettre. Le skill `.claude/skills/libroubli/` charge ces règles dans Claude Code.

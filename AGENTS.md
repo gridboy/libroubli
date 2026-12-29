@@ -28,12 +28,13 @@ Lancez les commandes depuis le dossier du dépôt, qui contient `./registre`. So
 | Étape | Qui lance | Commande |
 |---|---|---|
 | Créer le profil | la personne | `libroubli init` |
-| Voir ce qui partirait | vous | `libroubli envoyer --json` |
+| Voir ce qui partirait | vous | `libroubli envoyer --json`, avec `--vise-ue` si elle veut écarter les courtiers sans lien avec l'Europe |
 | Relire une lettre | la personne | `libroubli apercu --courtier ID` |
 | Envoyer | la personne | `libroubli envoyer --confirmer --max 3`, puis sans `--max` |
 | Voir où en sont les demandes | vous | `libroubli statut --json` |
 | Noter une réponse | vous, sur ses indications | `libroubli marquer ID confirmee` |
 | Annuler une confirmation par erreur | vous, sur ses indications | `libroubli marquer ID non_envoyee` |
+| Noter un délai annoncé par le courtier | vous, sur ses indications | `libroubli marquer ID prolongee` |
 | Noter un formulaire rempli | vous, sur ses indications | `libroubli marquer ID envoyee` |
 | Voir les relances dues | vous | `libroubli relancer --json` |
 | Relancer | la personne | `libroubli relancer --confirmer` |

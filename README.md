@@ -199,7 +199,7 @@ Libroubli écrit aux courtiers qui ont confirmé l'effacement ou laissé la rela
 - **Les formulaires.** 187 courtiers n'acceptent qu'un formulaire web. `libroubli apercu` vous donne l'adresse du formulaire et le texte à coller. Vous remplissez le formulaire vous-même, puis `libroubli marquer ID envoyee` ouvre le suivi de l'échéance.
 - **Les captchas et les vérifications d'identité.** Certains courtiers les exigent. Vous les traitez vous-même.
 - **La lecture des réponses.** Vous indiquez le résultat avec `libroubli marquer`.
-- **La détection.** Libroubli ne cherche pas encore où vos données apparaissent. Il écrit aux courtiers des catégories que vous avez acceptées, y compris à ceux qui ne vous connaissent pas. Chaque lettre leur apprend votre nom et votre adresse de contact : utilisez une adresse réservée à ces demandes.
+- **La détection.** Libroubli ne cherche pas encore où vos données apparaissent. Il écrit aux courtiers des catégories que vous avez acceptées, y compris à ceux qui ne vous connaissent pas. Chaque lettre leur apprend votre nom et votre adresse de contact : utilisez une adresse réservée à ces demandes. Si vous résidez dans l'UE ou l'EEE, `libroubli envoyer --vise-ue` écarte les courtiers installés ailleurs dont rien n'établit qu'ils visent le public européen. La simulation vous dit combien de courtiers cela concerne.
 - **Les sites de fuites et les forums de piratage.** Ces sites ignorent les demandes légales, et Libroubli ne les traite pas.
 
 ## Avec un assistant IA
@@ -231,11 +231,11 @@ D'autres outils peuvent réutiliser ce registre librement.
 |---|---|
 | `libroubli init [--force]` | Crée votre profil. `--force` remplace le profil entier. |
 | `libroubli apercu [--courtier ID] [--categorie C]` | Affiche les lettres sans rien envoyer. |
-| `libroubli envoyer [--confirmer] [--max N] [--max-heure N] [--categorie C]` | Simule l'envoi, ou ouvre les brouillons avec `--confirmer`. |
+| `libroubli envoyer [--confirmer] [--max N] [--max-heure N] [--categorie C] [--vise-ue]` | Simule l'envoi, ou ouvre les brouillons avec `--confirmer`. `--vise-ue` garde les seuls courtiers installés dans l'EEE ou qui visent le public européen. |
 | `libroubli relancer [--confirmer] [--max N] [--max-heure N]` | Prépare les relances des demandes en retard. |
 | `libroubli verifier [--confirmer] [--max N] [--max-heure N]` | Prépare les demandes d'accès qui vérifient l'effacement. |
 | `libroubli statut [--json]` | Liste vos demandes, leur statut, leur échéance et la date de la demande d'accès. Sous le tableau, la rubrique « À faire » donne la suite des demandes bloquées et l'adresse où porter plainte. |
-| `libroubli marquer ID STATUT` | Change un statut : `envoyee`, `relancee`, `confirmee`, `refusee`, `action_requise`. `ID` est l'id du courtier ou la référence de la lettre, qui marque tous les courtiers qu'elle couvre. `non_envoyee` retire une demande confirmée par erreur. `envoyee` sur un courtier à formulaire note la démarche que vous venez de faire. |
+| `libroubli marquer ID STATUT` | Change un statut : `envoyee`, `relancee`, `confirmee`, `refusee`, `action_requise`. `ID` est l'id du courtier ou la référence de la lettre, qui marque tous les courtiers qu'elle couvre. `non_envoyee` retire une demande confirmée par erreur. `prolongee` repousse l'échéance quand le courtier annonce un délai supplémentaire. `envoyee` sur un courtier à formulaire note la démarche que vous venez de faire. |
 | `libroubli migrer --depuis DIR --pays XX [--etat XX]` | Reprend le profil et l'historique du prototype. |
 
 Les options `--registre DIR` et `--donnees DIR` s'appliquent à toutes les commandes. `envoyer`, `relancer` et `verifier` acceptent aussi `--json` en simulation : la sortie liste les lettres prévues sans leur texte, pour un script ou un assistant.
