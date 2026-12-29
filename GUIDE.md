@@ -262,7 +262,7 @@ Si votre messagerie coupe les lettres, abaissez la limite : `LIBROUBLI_MAILTO_MA
 
 ## 7. Traiter les courtiers à formulaire
 
-191 courtiers refusent les demandes par email et imposent un formulaire web. `envoyer` les ignore. Pour chacun :
+192 courtiers refusent les demandes par email et imposent un formulaire web. `envoyer` les ignore. Pour chacun :
 
 ```
 libroubli apercu --courtier acxiom-fr

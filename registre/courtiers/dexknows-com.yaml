@@ -5,8 +5,10 @@ domaines:
 pays: US
 categorie: people_search
 methode: email
-email: clientcareemail@thryv.com
+email: dpo@thryv.com
 formulaire_url: https://privacyportal-cdn.onetrust.com/dsarwebform/dd6500c7-03cb-45b0-8bed-97ece55a892d/cfcefb69-41db-4aee-bd00-c702df72ee0f.html
-source_url: https://privacyportal-cdn.onetrust.com/dsarwebform/dd6500c7-03cb-45b0-8bed-97ece55a892d/cfcefb69-41db-4aee-bd00-c702df72ee0f.html
-verifie_le: '2026-12-15'
+source_url: https://www.thryv.com/privacy/
+verifie_le: '2026-12-29'
 licence_source: Persprotect, CC BY 4.0
+vise_ue: true
+notes: "Le pied de page de DexKnows renvoie vers la politique de confidentialité de Thryv, qui cite DexKnows parmi ses sites. Elle donne cette adresse pour joindre le délégué à la protection des données, s'adresse aux résidents de l'EEE et nomme un représentant dans l'UE (VeraSafe, Irlande). Elle propose aussi le formulaire de la fiche. clientcareemail@thryv.com n'y figure pas. Vérifié le 2026-12-29."

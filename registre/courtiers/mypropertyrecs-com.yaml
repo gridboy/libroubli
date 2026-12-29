@@ -8,5 +8,7 @@ methode: email
 email: support@propertyrecs.com
 formulaire_url: https://dashboard.propertyrecs.com/opt-out
 source_url: https://dashboard.propertyrecs.com/opt-out
-verifie_le: '2026-12-15'
+verifie_le: '2026-12-29'
 licence_source: Persprotect, CC BY 4.0
+sante: blocked
+notes: "Contact non établi : le site et son formulaire de retrait refusent les connexions depuis la France (erreur 403 de CloudFront, accès bloqué par pays). Rien ne confirme l'adresse de la fiche. Vérifié le 2026-12-29."

@@ -5,8 +5,9 @@ domaines:
 pays: US
 categorie: people_search
 methode: email
-email: privacy-realtyhop@renthop.com
+email: privacy@realtyhop.com
 formulaire_url: https://www.realtyhop.com/resources/realtyhop-redaction-request-system/
-source_url: https://persprotect.com/data-broker-opt-out/realtyhop
-verifie_le: '2026-12-15'
+source_url: https://privacy.realtyhop.com/privacy-policy
+verifie_le: '2026-12-29'
 licence_source: Persprotect, CC BY 4.0
+notes: "Adresse donnée par la politique de confidentialité pour une demande d'accès ou d'effacement. Elle remplace privacy-realtyhop@renthop.com, absente de cette page. Vérifié le 2026-12-29."

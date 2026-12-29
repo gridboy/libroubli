@@ -5,8 +5,10 @@ domaines:
 pays: US
 categorie: people_search
 methode: email
-email: privacy@team.neustar
+email: privacy@transunion.com
 formulaire_url: https://privacychoices.home.neustar/
-source_url: https://privacychoices.home.neustar/
-verifie_le: '2026-12-15'
+source_url: https://www.transunion.com/privacy/neustar
+verifie_le: '2026-12-29'
 licence_source: Persprotect, CC BY 4.0
+vise_ue: true
+notes: "Notice de confidentialité de Neustar, sur le site de TransUnion. Elle dit honorer les droits du RGPD, nomme un représentant dans l'UE (Neustar GmbH, Hambourg) et donne cette adresse aux résidents de l'EEE qui n'accèdent pas à son portail. Elle remplace privacy@team.neustar, absente de la page. Vérifié le 2026-12-29."

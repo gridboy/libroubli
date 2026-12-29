@@ -6,6 +6,7 @@ pays: US
 categorie: people_search
 methode: formulaire
 formulaire_url: https://www.peoplefinders.com/opt-out
-source_url: https://persprotect.com/data-broker-opt-out/peoplefinders
-verifie_le: '2026-12-15'
+source_url: https://www.peoplefinders.com/about/privacy
+verifie_le: '2026-12-29'
 licence_source: Persprotect, CC BY 4.0
+notes: "La politique de confidentialité renvoie le public vers ce formulaire de retrait. Vérifié le 2026-12-29."
