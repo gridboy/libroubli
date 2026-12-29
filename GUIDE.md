@@ -70,6 +70,18 @@ Sous Windows 11, le Contrôle intelligent des applications (Smart App Control) o
 
 Remplacez `libroubli` par `.venv\Scripts\python -m libroubli` dans toutes les commandes du guide. Ne désactivez pas le Contrôle intelligent des applications : sur beaucoup d'ordinateurs, Windows ne le réactive qu'après une réinitialisation du système.
 
+### Mettre à jour
+
+Le registre change souvent : des courtiers ferment ou changent d'adresse. Avant une série d'envois, depuis le dossier `libroubli` :
+
+```
+git pull
+.venv/bin/pip install ./outil           # macOS et Linux
+.venv\Scripts\pip install .\outil       # Windows
+```
+
+Votre profil et votre historique se trouvent hors de ce dossier : la mise à jour n'y touche pas.
+
 ## 3. Créer votre profil
 
 ```
@@ -176,7 +188,7 @@ La lettre :
 - liste les informations qui permettent au courtier de vous retrouver ;
 - porte une référence unique entre crochets dans l'objet, par exemple `[ref 698dde23]`.
 
-Libroubli écrit en français aux courtiers installés en France, en Belgique, en Suisse et au Luxembourg, et en anglais aux autres.
+Si vous résidez dans l'Union européenne ou l'EEE, Libroubli écrit en français aux courtiers installés en France, en Belgique, en Suisse et au Luxembourg, et en anglais aux autres. Si vous résidez au Royaume-Uni, en Suisse ou aux États-Unis, toutes vos lettres sont en anglais.
 
 `libroubli apercu --categorie people_search` affiche les lettres de toute une catégorie, soit plusieurs centaines. Réservez cette commande à une recherche, par exemple `libroubli apercu --categorie people_search | grep formulaire`.
 
