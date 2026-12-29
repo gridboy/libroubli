@@ -4,9 +4,9 @@ domaines:
 - searchbug.com
 pays: US
 categorie: people_search
-methode: email
-email: support@searchbug.zohodesk.com
-formulaire_url: https://www.searchbug.com/ccpa.aspx
-source_url: https://persprotect.com/data-broker-opt-out/searchbug
-verifie_le: '2026-12-15'
+methode: formulaire
+formulaire_url: https://www.searchbug.com/privacy-requests.aspx
+source_url: https://www.searchbug.com/privacy.aspx
+verifie_le: '2026-12-29'
 licence_source: Persprotect, CC BY 4.0
+notes: "La politique de confidentialité renvoie vers un portail de demandes. L'ancienne adresse support@searchbug.zohodesk.com n'y figure pas. Vérifié le 2026-12-29."

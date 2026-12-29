@@ -4,8 +4,9 @@ domaines:
 - bayparcels.com
 pays: US
 categorie: people_search
-methode: email
-email: info@baycollective.com
-source_url: https://persprotect.com/data-broker-opt-out
-verifie_le: '2026-12-15'
+methode: formulaire
+formulaire_url: https://bayparcels.com/redact/
+source_url: https://bayparcels.com/redact/
+verifie_le: '2026-12-29'
 licence_source: Persprotect, CC BY 4.0
+notes: "Le site refuse les demandes par email : « We do not accept any redaction requests via email. » Vérifié le 2026-12-29."

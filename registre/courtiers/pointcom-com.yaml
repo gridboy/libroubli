@@ -5,7 +5,8 @@ domaines:
 pays: US
 categorie: people_search
 methode: email
-email: policies@point.com
-source_url: https://persprotect.com/data-broker-opt-out
-verifie_le: '2026-12-15'
+email: legal@pointcom.com
+source_url: https://pointcom.com/privacy
+verifie_le: '2026-12-29'
 licence_source: Persprotect, CC BY 4.0
+notes: "Adresse donnée par la politique de confidentialité pour s'opposer à la vente des données. Elle remplace policies@point.com, absente du site. Vérifié le 2026-12-29."

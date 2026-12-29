@@ -5,7 +5,8 @@ domaines:
 pays: US
 categorie: people_search
 methode: email
-email: support@searchpublicrecords.com
-source_url: https://persprotect.com/data-broker-opt-out
-verifie_le: '2026-12-15'
+email: contact@publicrecordssearcher.com
+source_url: https://www.publicrecordssearcher.com/contact.php
+verifie_le: '2026-12-29'
 licence_source: Persprotect, CC BY 4.0
+notes: "Contact général du site, qui ne donne aucune adresse réservée aux demandes d'effacement. Il remplace support@searchpublicrecords.com, absente du site. Vérifié le 2026-12-29."
