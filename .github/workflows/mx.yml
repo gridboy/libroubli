@@ -1,0 +1,51 @@
+name: mx
+
+# Chaque lundi : un domaine de contact sans serveur de messagerie ne reçoit plus
+# les lettres. Hors de la CI des PR, où une panne DNS bloquerait une fusion.
+on:
+  schedule:
+    - cron: "17 5 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  mx:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - name: Chercher les domaines sans MX
+        id: mx
+        run: |
+          pip install -r registre/requirements.txt
+          {
+            echo "Le contrôle hebdomadaire n'a trouvé aucun enregistrement MX pour ces domaines, auprès de 1.1.1.1 et de 8.8.8.8 :"
+            echo
+          } > "$RUNNER_TEMP/corps.md"
+          if python registre/outils/verifier_mx.py registre >> "$RUNNER_TEMP/corps.md"; then
+            echo "trouve=non" >> "$GITHUB_OUTPUT"
+          else
+            echo "trouve=oui" >> "$GITHUB_OUTPUT"
+          fi
+          {
+            echo
+            echo "Vérifiez chaque domaine à la main, puis marquez la fiche \`sante: blocked\` avec une note datée, ou corrigez son adresse à partir de la page de confidentialité du courtier."
+          } >> "$RUNNER_TEMP/corps.md"
+          cat "$RUNNER_TEMP/corps.md"
+      - name: Ouvrir ou compléter l'issue
+        if: steps.mx.outputs.trouve == 'oui'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TITRE: "Registre : domaines de contact sans serveur de messagerie"
+        run: |
+          numero=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "in:title \"$TITRE\"" --json number --jq '.[0].number // empty')
+          if [ -n "$numero" ]; then
+            gh issue comment "$numero" --repo "$GITHUB_REPOSITORY" --body-file "$RUNNER_TEMP/corps.md"
+          else
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "$TITRE" --label registre --body-file "$RUNNER_TEMP/corps.md"
+          fi

@@ -242,6 +242,16 @@ Votre adresse est hébergée chez OVH ou un autre hébergeur mutualisé ? Gardez
 
 Pour n'envoyer qu'une catégorie : `libroubli envoyer --confirmer --categorie people_search`.
 
+### Écrire seulement aux courtiers liés à l'Europe
+
+La plupart des sites de recherche de personnes sont américains et indexent surtout des résidents américains. Si vous résidez dans l'UE ou l'EEE, la simulation vous dit combien de courtiers retenus sont installés hors de l'EEE sans lien établi avec le public européen. Ceux-là ne vous connaissent peut-être pas, et votre lettre leur apprend votre nom.
+
+```
+libroubli envoyer --vise-ue
+```
+
+Avec `--vise-ue`, Libroubli n'écrit qu'aux courtiers installés dans l'EEE et à ceux dont la fiche porte `vise_ue: true`. Vous envoyez beaucoup moins de lettres : une seule fiche de `people_search` porte aujourd'hui cette mention. Sans l'option, Libroubli écrit à tous, comme avant.
+
 ### Les lettres trop longues
 
 Un lien `mailto:` a une taille limite : 1 800 caractères sous Windows, 8 000 ailleurs. Au-delà, Libroubli ouvre un brouillon avec le destinataire et l'objet seulement, et copie le texte dans le presse-papiers. Le terminal vous le rappelle. Collez le texte dans le corps du message avant d'envoyer : un brouillon parti vide ne contient ni votre demande ni votre nom. Libroubli traite ces lettres une à une.
@@ -296,6 +306,7 @@ libroubli marquer 3f41f29a refusee
 | `refusee` | Le courtier refuse ou affirme ne détenir aucune donnée. |
 | `action_requise` | Le courtier vous demande quelque chose : vérifier votre identité, remplir un formulaire, cliquer un lien de confirmation. |
 | `envoyee` et `relancee` | Libroubli les pose lui-même. Utilisez `envoyee` pour annuler un marquage par erreur, ou pour noter une démarche faite par formulaire (étape 7). |
+| `prolongee` | Le courtier annonce qu'il lui faut plus de temps. Libroubli repousse l'échéance de 60 jours pour le RGPD et de 45 jours pour le CCPA, sans changer le statut. |
 | `non_envoyee` | Vous avez confirmé une lettre qui n'est pas partie. Libroubli retire la demande et `libroubli envoyer` propose de nouveau la lettre. |
 
 Sous le tableau, `libroubli statut` affiche une rubrique « À faire » pour les demandes bloquées : relance restée sans réponse, refus, action attendue de votre part. Elle donne l'adresse où porter plainte quand la loi invoquée désigne une autorité.
@@ -359,7 +370,8 @@ Pour tout effacer : supprimez le dossier `~/.local/share/libroubli/`.
 |---|---|
 | `Profil introuvable. Lancez « libroubli init » pour le créer.` | Créez le profil (étape 3), ou vérifiez `--donnees` et `LIBROUBLI_DONNEES`. |
 | `Un profil existe déjà (...). Utilisez --force pour l'écraser.` | Modifiez `profil.json` à la main, ou relancez `libroubli init --force`. |
-| `Registre inutilisable (registre) : ...` | Lancez la commande depuis le dossier `libroubli`, ou indiquez `--registre`. |
+| `Registre introuvable (registre). ...` | Lancez la commande depuis le dossier `libroubli`, ou indiquez `--registre`. |
+| `Registre inutilisable (registre) : ...` | Une fiche du registre est abîmée. Mettez Libroubli à jour avec `git pull`. |
 | `Profil invalide : champ pays_residence : pays non pris en charge` | Votre pays n'est pas encore pris en charge (voir étape 1). |
 | `Profil invalide : champ email_contact : doit figurer dans emails` | Ajoutez l'adresse de contact à la liste `emails`. |
 | `Aucune catégorie de courtiers n'est consentie : rien ne sera préparé.` | Ajoutez une catégorie à `consentement_categories` (étape 4). |

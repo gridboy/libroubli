@@ -15,7 +15,7 @@ from pathlib import Path
 import yaml
 
 from libroubli.domaines import est_conserve
-from libroubli.juridiction import choisir
+from libroubli.juridiction import PAYS_RGPD, choisir
 from libroubli.envoi import (MessagerieIndisponible, MessagerieSysteme,
                              Ouverture, PressePapiersIndisponible, traiter_lot)
 from libroubli.lettres import Lettre, regrouper, rediger
@@ -61,11 +61,15 @@ def _parser() -> argparse.ArgumentParser:
                        help="simulation au format JSON, sans le texte des lettres")
         if nom == "envoyer":
             s.add_argument("--categorie")
+            s.add_argument("--vise-ue", action="store_true",
+                           help="seulement les courtiers installés dans l'EEE ou qui visent "
+                                "le public européen")
     m = sub.add_parser("marquer", help="change le statut d'une demande")
     m.add_argument("courtier_id", metavar="ID",
                    help="id du courtier, ou référence de la lettre (ex. 3f41f29a)")
-    m.add_argument("statut", choices=(*STATUTS, "non_envoyee"),
-                   help="non_envoyee retire la demande : la lettre sera proposée à nouveau")
+    m.add_argument("statut", choices=(*STATUTS, "non_envoyee", "prolongee"),
+                   help="non_envoyee retire la demande : la lettre sera proposée à nouveau ; "
+                        "prolongee repousse l'échéance quand le courtier annonce un délai")
     st = sub.add_parser("statut", help="liste les demandes")
     st.add_argument("--json", action="store_true", help="sortie au format JSON")
     mg = sub.add_parser("migrer", help="reprend les fichiers du prototype")
@@ -87,6 +91,9 @@ def _registre(args):
     racine = args.registre or Path(os.environ.get("LIBROUBLI_REGISTRE") or "registre")
     try:
         return charger_registre(racine)
+    except FileNotFoundError:
+        raise ConfigInvalide(f"Registre introuvable ({racine}). Lancez la commande depuis le "
+                             "dossier libroubli, ou indiquez --registre.") from None
     except ValueError as e:  # message du registre public : id de fiche, aucune donnée perso
         raise ConfigInvalide(f"Registre inutilisable ({racine}) : {e}") from None
     except (OSError, KeyError, TypeError, ValueError, yaml.YAMLError) as e:
@@ -114,7 +121,13 @@ def _injoignable(c) -> bool:
     return True
 
 
-def _selection(profil, registre, categorie=None, stockage=None, courtier_id=None, email_seul=True):
+def _lie_a_l_europe(c) -> bool:
+    """Courtier installé dans l'EEE, ou dont la fiche établit qu'il vise le public européen."""
+    return c.pays.split("-")[0] in PAYS_RGPD or c.vise_ue == "true"
+
+
+def _selection(profil, registre, categorie=None, stockage=None, courtier_id=None, email_seul=True,
+               vise_ue=False):
     """Courtiers visés ; affiche les courtiers conservés. Aucun consentement : liste vide."""
     if courtier_id:
         if courtier_id not in registre.courtiers:
@@ -134,6 +147,8 @@ def _selection(profil, registre, categorie=None, stockage=None, courtier_id=None
         if not courtier_id and c.categorie not in profil.consentement_categories:
             continue
         if email_seul and c.methode != "email":
+            continue
+        if vise_ue and not _lie_a_l_europe(c):
             continue
         if est_conserve(c, profil.conserver_domaines):
             print(f"Conservé : {c.nom}")
@@ -327,7 +342,12 @@ def _perimee(c, aujourdhui: date) -> bool:
 def _cmd_envoyer(args, donnees: Path) -> int:
     registre, profil = _registre(args), _profil(donnees)
     with Stockage(donnees / "libroubli.sqlite") as st:
-        courtiers = _selection(profil, registre, args.categorie, st)
+        courtiers = _selection(profil, registre, args.categorie, st, vise_ue=args.vise_ue)
+        sans_lien = sum(not _lie_a_l_europe(c) for c in courtiers)
+        if sans_lien and profil.pays_residence in PAYS_RGPD:
+            print(f"{sans_lien} courtier(s) retenu(s) sont installés hors de l'EEE, sans lien "
+                  "établi avec le public européen : ils ne vous connaissent peut-être pas, et "
+                  "votre lettre leur apprend votre nom. Ajoutez --vise-ue pour les écarter.")
         perimees = sum(_perimee(c, date.today()) for c in courtiers)
         if perimees:
             print(f"{perimees} fiche(s) du registre datent de plus d'un an : une adresse a pu "
@@ -398,6 +418,19 @@ def _cmd_marquer(args, donnees: Path) -> int:
         if _noter_formulaire(args, donnees, cle):
             return 0
         _base(donnees)
+    if args.statut == "prolongee":
+        jours = {loi.id: loi.prolongation_jours for loi in _registre(args).lois.values()}
+        with Stockage(donnees / "libroubli.sqlite") as st:
+            connues = {d["courtier_id"] for d in st.demandes() if cle in (d["courtier_id"], d["ref"])
+                       or ref == d["ref"]}
+            prolongees = st.prolonger(cle, jours) or st.prolonger(ref, jours)
+        if not connues:
+            raise ConfigInvalide(f"Aucune demande pour : {cle}")
+        for i, echeance in prolongees:
+            print(f"{i} : échéance repoussée au {echeance}")
+        for i in sorted(connues - {i for i, _ in prolongees}):
+            print(f"{i} : la loi de cette demande ne prévoit pas de prolongation")
+        return 0
     with Stockage(donnees / "libroubli.sqlite") as st:
         if args.statut == "non_envoyee":
             ids = st.supprimer(cle) or st.supprimer(ref)

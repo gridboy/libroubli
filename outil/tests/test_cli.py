@@ -753,3 +753,45 @@ def test_statut_json(registre_test, donnees, capsys):
     resultat = json.loads(capsys.readouterr().out)
     assert resultat["demandes"][0]["courtier_id"] == "fr-exemple"
     assert "cnil.fr/fr/plaintes" in resultat["a_faire"][0]
+
+
+def test_marquer_prolongee_repousse_l_echeance(registre_test, donnees, capsys):
+    ecrire_profil(donnees)
+    _demande(donnees, "fr-exemple", echeance="2026-10-31")
+    assert lancer(registre_test, donnees, "marquer", "abc", "prolongee") == 0
+    assert "échéance repoussée au 2026-12-30" in capsys.readouterr().out  # 60 jours, RGPD
+    d = demandes(donnees)[0]
+    assert d["echeance"] == "2026-12-30" and d["statut"] == "envoyee"
+    assert lancer(registre_test, donnees, "marquer", "inconnu", "prolongee") == 2
+
+
+def test_prolongee_sans_effet_pour_une_demande_volontaire(registre_test, donnees, capsys):
+    ecrire_profil(donnees)
+    with Stockage(donnees / "libroubli.sqlite") as st:
+        st.importer_demande("us-exemple", "volontaire", "envoyee",
+                            cli.date(2026, 10, 1), cli.date(2026, 10, 31))
+    assert lancer(registre_test, donnees, "marquer", "us-exemple", "prolongee") == 0
+    assert "ne prévoit pas de prolongation" in capsys.readouterr().out
+    assert demandes(donnees)[0]["echeance"] == "2026-10-31"
+
+
+def test_vise_ue_ecarte_les_courtiers_sans_lien_avec_l_europe(registre_test, donnees, capsys):
+    ecrire_profil(donnees)
+    lancer(registre_test, donnees, "envoyer")
+    sortie = capsys.readouterr().out
+    assert "3 courtier(s) retenu(s) sont installés hors de l'EEE" in sortie
+    assert "privacy@us.example" in sortie
+    fiche = registre_test / "courtiers" / "us-reseau-a.yaml"
+    fiche.write_text(fiche.read_text(encoding="utf-8") + "vise_ue: true\n", encoding="utf-8")
+    lancer(registre_test, donnees, "envoyer", "--vise-ue")
+    sortie = capsys.readouterr().out
+    assert "dpo@fr.example" in sortie and "us-reseau-a" in sortie
+    assert "privacy@us.example" not in sortie and "us-reseau-b" not in sortie
+    assert "hors de l'EEE" not in sortie
+
+
+def test_registre_introuvable_dit_quoi_faire(tmp_path, donnees, capsys):
+    ecrire_profil(donnees)
+    assert cli.main(["--registre", str(tmp_path / "absent"), "--donnees", str(donnees),
+                     "envoyer"]) == 2
+    assert "Lancez la commande depuis le dossier libroubli" in capsys.readouterr().err
