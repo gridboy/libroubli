@@ -5,6 +5,7 @@
 ### Registre
 
 - RealtyHop : la fiche écrit à `privacy@realtyhop.com`, l'adresse que donne la politique de confidentialité du site. L'ancienne adresse n'y figure pas.
+- FreePeopleSearch.io et USPeopleSearch : Libroubli ne leur écrit plus. Les deux sites bloquent les connexions depuis la France, personne n'a pu lire leur politique de confidentialité ni confirmer l'adresse de leur fiche.
 
 ## v0.4.0 (29 décembre 2026)
 

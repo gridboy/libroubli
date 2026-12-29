@@ -7,5 +7,7 @@ categorie: people_search
 methode: email
 email: contact@freepeoplesearch.com
 source_url: https://persprotect.com/data-broker-opt-out
-verifie_le: '2026-12-15'
+verifie_le: '2026-12-29'
 licence_source: Persprotect, CC BY 4.0
+sante: blocked
+notes: "Contact non établi : le site refuse la connexion depuis la France (page de blocage Cloudflare), sa politique de confidentialité reste illisible. Rien ne confirme contact@freepeoplesearch.com, hébergée sur un autre domaine. Vérifié le 2026-12-29."
