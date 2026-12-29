@@ -1,0 +1,11 @@
+id: sabio
+nom: Sabio
+domaines: [sabio.inc, sabioctv.com]
+pays: US
+categorie: marketing
+methode: formulaire
+formulaire_url: https://www.sabioctv.com/do-not-sell-my-info
+source_url: https://www.sabioctv.com/privacypolicy
+verifie_le: "2026-12-29"
+vise_ue: true
+notes: "Formulaire de retrait cité par la politique de confidentialité, qui consacre une section aux résidents de l'EEE, du Royaume-Uni et de la Suisse. Éditeur : Sabio, Inc., à Encino (Californie). Publicité sur télévision connectée : Sabio identifie surtout les personnes par appareil ou identifiant publicitaire, et une demande par nom et email peut rester sans effet. Courtier inscrit au registre californien des courtiers en données (CPPA, 2025)."
