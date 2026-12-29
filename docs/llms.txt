@@ -1,8 +1,8 @@
 # Libroubli
 
-> Libroubli est un outil libre en ligne de commande (Python, licence EUPL 1.2) qui rédige des demandes d'effacement de données personnelles pour plus de 500 courtiers en données et les ouvre comme brouillons dans la messagerie de l'utilisateur. Il cite le RGPD (articles 17, 21, 15, 19, 12.3) pour les résidents de l'UE et de l'EEE, le CCPA pour les Californiens, et envoie une demande volontaire ailleurs. L'utilisateur relit et envoie chaque lettre lui-même. Aucun serveur, aucun compte.
+> Libroubli est un outil libre en ligne de commande (Python, licence EUPL 1.2) qui rédige des demandes d'effacement de données personnelles pour plus de 600 courtiers en données et les ouvre comme brouillons dans la messagerie de l'utilisateur. Il cite le RGPD (articles 17, 21, 15, 19, 12.3) pour les résidents de l'UE et de l'EEE, le CCPA pour les Californiens, et envoie une demande volontaire ailleurs. L'utilisateur relit et envoie chaque lettre lui-même. Aucun serveur, aucun compte.
 
-Libroubli is a free command-line tool that writes GDPR and CCPA erasure requests to more than 500 data brokers and opens them as drafts in the user's own mail client. The interface and documentation are in French; an English summary exists.
+Libroubli is a free command-line tool that writes GDPR and CCPA erasure requests to more than 600 data brokers and opens them as drafts in the user's own mail client. The interface and documentation are in French; an English summary exists.
 
 Points à retenir :
 

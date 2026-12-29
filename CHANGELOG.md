@@ -1,14 +1,18 @@
 # Journal des versions
 
-## Non publié
+## v0.5.0 (29 décembre 2026)
+
+Cette version agrandit le registre : 82 courtiers de plus, soit 612, et douze fiches corrigées. Les commandes et les lettres ne changent pas.
+
+Si vous acceptez la catégorie `marketing`, lancez `libroubli envoyer` sans `--confirmer` avant votre prochain envoi. Une résidente française passe de 18 à 76 lettres dans cette catégorie, et de 12 à 26 dans `b2b_contacts`. La plupart des nouveaux courtiers sont américains, sans lien établi avec l'Europe : `--vise-ue` les écarte et retient 32 lettres, toutes catégories confondues.
 
 ### Registre
 
-- Neuf courtiers européens ou tournés vers l'Europe entrent au registre, chacun avec le contact que publie sa propre politique de confidentialité : Dropcontact, Altares (Dun & Bradstreet), Creditsafe, Yasni, Sirdata, Equativ, Outbrain, Taboola et Quantcast. `--vise-ue` les retient tous. Le registre compte 539 courtiers.
-- Six autres courtiers européens entrent au registre, sur la même règle : SignalHire (Pologne), Kompass, Pappers, PagesJaunes (Solocal), Zeotap (Allemagne) et 192.com (Royaume-Uni, formulaire seul). `--vise-ue` retient les cinq premiers. Le registre compte 545 courtiers.
-- Truecaller (Suède), PimEyes (Émirats arabes unis) et Skrapp (Singapour) entrent au registre. Leur politique de confidentialité s'adresse aux résidents européens : `--vise-ue` les retient. Le registre compte 548 courtiers.
-- Huit courtiers inscrits au registre californien des courtiers en données (CPPA, 2025) entrent au registre : Carney Direct, FourLeaf, Semcasting, PacificEast, LeadPost, Swordfish AI, Sabio et Cybba. Le registre d'État a servi à les repérer ; chaque contact vient de la page de confidentialité du courtier. Le registre compte 556 courtiers.
-- Cinquante-six autres courtiers du registre californien entrent au registre, dont Venntel, Unacast, GroundTruth, Meltwater, Wunderkind et Internet Brands. Chaque adresse figure sur la page de confidentialité du courtier, dans un passage sur l'exercice des droits, et sur son propre domaine. Ces fiches ne portent pas `vise_ue` : `--vise-ue` les écarte. Le registre compte 612 courtiers.
+- Neuf courtiers européens ou tournés vers l'Europe entrent au registre, chacun avec le contact que publie sa propre politique de confidentialité : Dropcontact, Altares (Dun & Bradstreet), Creditsafe, Yasni, Sirdata, Equativ, Outbrain, Taboola et Quantcast. `--vise-ue` les retient tous.
+- Six autres courtiers européens entrent au registre, sur la même règle : SignalHire (Pologne), Kompass, Pappers, PagesJaunes (Solocal), Zeotap (Allemagne) et 192.com (Royaume-Uni, formulaire seul). `--vise-ue` retient les cinq premiers.
+- Truecaller (Suède), PimEyes (Émirats arabes unis) et Skrapp (Singapour) entrent au registre. Leur politique de confidentialité s'adresse aux résidents européens : `--vise-ue` les retient.
+- Huit courtiers inscrits au registre californien des courtiers en données (CPPA, 2025) entrent au registre : Carney Direct, FourLeaf, Semcasting, PacificEast, LeadPost, Swordfish AI, Sabio et Cybba. Le registre d'État a servi à les repérer ; chaque contact vient de la page de confidentialité du courtier.
+- Cinquante-six autres courtiers du registre californien entrent au registre, dont Venntel, Unacast, GroundTruth, Meltwater, Wunderkind et Internet Brands. Chaque adresse figure sur la page de confidentialité du courtier, dans un passage sur l'exercice des droits, et sur son propre domaine. Ces fiches ne portent pas `vise_ue` : `--vise-ue` les écarte. Pour cinq d'entre elles, la page réserve l'adresse à des résidents américains, et la fiche le signale.
 - RealtyHop : la fiche écrit à `privacy@realtyhop.com`, l'adresse que donne la politique de confidentialité du site. L'ancienne adresse n'y figure pas.
 - FreePeopleSearch.io et USPeopleSearch : Libroubli ne leur écrit plus. Les deux sites ont refusé la connexion depuis un accès internet français, personne n'a pu lire leur politique de confidentialité ni confirmer l'adresse de leur fiche.
 - FuryForums : la politique de confidentialité du site confirme `privacy@verticalscope.com`.

@@ -10,7 +10,7 @@
 
 Des centaines de sites collectent votre nom, votre adresse, votre téléphone et votre adresse email, puis les revendent ou les affichent à qui les cherche. Le RGPD vous donne le droit d'exiger l'effacement (article 17). Le faire à la main, site par site, prend des semaines.
 
-Libroubli fait ce travail pour vous. Il connaît plus de 500 courtiers, choisit la loi qui vous protège, rédige chaque lettre et la prépare dans votre messagerie. Vous relisez, vous envoyez. Libroubli suit ensuite les délais légaux et prépare les relances.
+Libroubli fait ce travail pour vous. Il connaît plus de 600 courtiers, choisit la loi qui vous protège, rédige chaque lettre et la prépare dans votre messagerie. Vous relisez, vous envoyez. Libroubli suit ensuite les délais légaux et prépare les relances.
 
 Libroubli est un commun numérique : le code, le registre des courtiers et les modèles de lettres restent libres, sous licence européenne EUPL.
 
@@ -244,8 +244,9 @@ Les options `--registre DIR` et `--donnees DIR` s'appliquent à toutes les comma
 - **v0.1** : registre, lettres RGPD, CCPA et volontaires, envoi par votre messagerie, relances, suivi.
 - **v0.2** : lettres limitées au nom et à l'adresse de contact, demande d'accès après effacement, plafond horaire, courtiers fermés signalés, `marquer` par référence.
 - **v0.3** : suivi des démarches par formulaire, nouvelle demande quand le registre corrige une adresse, rubrique « À faire » avec l'adresse de plainte, pages citées par courtier, contrôle renforcé des adresses du registre. Détail dans le [CHANGELOG](CHANGELOG.md).
-- **v0.4 (actuelle, v0.4.0)** : règles et sorties `--json` pour les assistants IA, option `--vise-ue`, statut `prolongee`, contrôle hebdomadaire des serveurs de messagerie, dix-neuf fiches corrigées, retrait de `migrer`. Détail dans le [CHANGELOG](CHANGELOG.md).
-- **v0.5** : lecture et classement des réponses, préparation des plaintes auprès de l'autorité, détection de vos données en ligne, score d'exposition, envoi planifié.
+- **v0.4** : règles et sorties `--json` pour les assistants IA, option `--vise-ue`, statut `prolongee`, contrôle hebdomadaire des serveurs de messagerie, dix-neuf fiches corrigées, retrait de `migrer`. Détail dans le [CHANGELOG](CHANGELOG.md).
+- **v0.5 (actuelle, v0.5.0)** : 82 courtiers ajoutés au registre, européens ou inscrits au registre californien, et douze fiches corrigées. Détail dans le [CHANGELOG](CHANGELOG.md).
+- **v0.6** : lecture et classement des réponses, préparation des plaintes auprès de l'autorité, détection de vos données en ligne, score d'exposition, envoi planifié.
 - **v1.0** : interface web locale et guide d'installation pour les personnes qui n'utilisent pas le terminal.
 
 ## Contribuer
