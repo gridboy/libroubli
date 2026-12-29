@@ -6,6 +6,8 @@ pays: US
 categorie: people_search
 methode: email
 email: customercare@peoplefinders.com
-source_url: https://persprotect.com/data-broker-opt-out
-verifie_le: '2026-12-15'
+source_url: https://www.peoplefinders.com/about/privacy
+verifie_le: '2026-12-29'
 licence_source: Persprotect, CC BY 4.0
+sante: blocked
+notes: "Contact non établi : la politique de confidentialité de PeopleFinders ne cite pas AnswerLady et réserve customercare@peoplefinders.com aux membres qui corrigent leur compte. Elle renvoie le public vers un formulaire de retrait. Vérifié le 2026-12-29."
