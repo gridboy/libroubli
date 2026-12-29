@@ -8,5 +8,7 @@ methode: email
 email: privacy@rhodeislandpeoplerecord.org
 formulaire_url: https://rhodeislandpeoplerecords.org/opt-out
 source_url: https://rhodeislandpeoplerecords.org/opt-out
-verifie_le: '2026-12-15'
+verifie_le: '2026-12-29'
 licence_source: Persprotect, CC BY 4.0
+sante: blocked
+notes: "Injoignable : le site répond 404 et le domaine de l'adresse email, rhodeislandpeoplerecord.org, n'existe pas (NXDOMAIN, vérifié le 2026-12-29)."

@@ -7,5 +7,7 @@ categorie: people_search
 methode: formulaire
 formulaire_url: https://www.californiaarrestrecords.org/request-portal
 source_url: https://www.californiaarrestrecords.org/request-portal
-verifie_le: '2026-12-15'
+verifie_le: '2026-12-29'
 licence_source: Persprotect, CC BY 4.0
+sante: blocked
+notes: "Injoignable : les serveurs DNS de californiaarrestrecords.org ne répondent plus (SERVFAIL chez deux résolveurs publics, vérifié le 2026-12-29). À recontrôler : la panne peut être passagère."

@@ -7,5 +7,7 @@ categorie: people_search
 methode: formulaire
 formulaire_url: https://www.yankeegroup.com/optout/
 source_url: https://www.yankeegroup.com/optout/
-verifie_le: '2026-12-15'
+verifie_le: '2026-12-29'
 licence_source: Persprotect, CC BY 4.0
+sante: dead
+notes: "Fermé : le domaine yankeegroup.com n'existe plus (NXDOMAIN, vérifié le 2026-12-29)."

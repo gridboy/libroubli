@@ -6,8 +6,8 @@ pays: US
 categorie: people_search
 methode: email
 email: info@arrests.org
-formulaire_url: https://www.ctarrests.org/request-portal
-source_url: https://www.ctarrests.org/request-portal
-verifie_le: '2026-12-17'
+formulaire_url: https://www.ctarrests.org/data-request
+source_url: https://www.ctarrests.org/data-request
+verifie_le: '2026-12-29'
 groupe: arrests-org
 licence_source: Persprotect, CC BY 4.0

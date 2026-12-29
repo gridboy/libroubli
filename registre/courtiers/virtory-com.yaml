@@ -7,5 +7,7 @@ categorie: people_search
 methode: formulaire
 formulaire_url: https://virtory.com/prvt/control/privacy
 source_url: https://persprotect.com/data-broker-opt-out/virtory
-verifie_le: '2026-12-15'
+verifie_le: '2026-12-29'
 licence_source: Persprotect, CC BY 4.0
+sante: dead
+notes: "Fermé : virtory.com n'a plus d'enregistrement A ni MX (vérifié le 2026-12-29)."

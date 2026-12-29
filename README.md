@@ -16,7 +16,7 @@ Libroubli est un commun numérique : le code, le registre des courtiers et les m
 
 **Site de présentation : https://gridboy.github.io/libroubli/**
 
-![Libroubli ouvre trois brouillons, l'utilisatrice confirme leur envoi, le bilan compte 3 lettres confirmées et 168 restantes](docs/captures/envoyer.svg)
+![Libroubli ouvre trois brouillons, l'utilisatrice confirme leur envoi, le bilan compte 3 lettres confirmées et 158 restantes](docs/captures/envoyer.svg)
 
 ## Sommaire
 
@@ -139,7 +139,7 @@ libroubli apercu --courtier apollo
 libroubli envoyer
 ```
 
-Cette commande simule l'envoi et liste les lettres prévues, sans rien ouvrir. Pour une résidente française qui accepte la catégorie des sites de recherche de personnes, elle prévoit 171 lettres.
+Cette commande simule l'envoi et liste les lettres prévues, sans rien ouvrir. Pour une résidente française qui accepte la catégorie des sites de recherche de personnes, elle prévoit 161 lettres.
 
 **4. Envoyez.**
 
@@ -191,7 +191,7 @@ Libroubli écrit aux courtiers qui ont confirmé l'effacement ou laissé la rela
 
 ## Ce que Libroubli ne fait pas encore
 
-- **Les formulaires.** 185 courtiers n'acceptent qu'un formulaire web. `libroubli apercu` vous donne l'adresse du formulaire et le texte à coller.
+- **Les formulaires.** 186 courtiers n'acceptent qu'un formulaire web. `libroubli apercu` vous donne l'adresse du formulaire et le texte à coller.
 - **Les captchas et les vérifications d'identité.** Certains courtiers les exigent. Vous les traitez vous-même.
 - **La lecture des réponses.** Vous indiquez le résultat avec `libroubli marquer`.
 - **La détection.** Libroubli ne cherche pas encore où vos données apparaissent. Il écrit aux courtiers des catégories que vous avez acceptées, y compris à ceux qui ne vous connaissent pas. Chaque lettre leur apprend votre nom et votre adresse de contact : utilisez une adresse réservée à ces demandes.
@@ -207,7 +207,7 @@ Le registre décrit 514 courtiers dans `registre/courtiers/`, un fichier YAML pa
 | `b2b_contacts` : bases de contacts professionnels (Lusha, ZoomInfo, Apollo…) | 11 |
 | `marketing` : données marketing (Acxiom France, Criteo…) | 7 |
 
-328 courtiers acceptent une demande par email, 185 un formulaire, 1 un portail dédié. 5 fiches marquent un courtier fermé : Libroubli ne leur écrit pas. Chaque fiche cite sa source et sa date de vérification. Le validateur refuse toute fiche dont le contact passe par une messagerie gratuite comme Gmail : rien ne garantit que cette adresse appartienne au courtier.
+327 courtiers acceptent une demande par email, 186 un formulaire, 1 un portail dédié. 14 fiches marquent un courtier fermé et 18 un contact injoignable : Libroubli ne leur écrit pas. Chaque fiche cite sa source et sa date de vérification. Le validateur refuse toute fiche dont le contact passe par une messagerie gratuite comme Gmail : rien ne garantit que cette adresse appartienne au courtier.
 
 D'autres outils peuvent réutiliser ce registre librement.
 

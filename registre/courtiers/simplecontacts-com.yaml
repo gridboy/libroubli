@@ -8,5 +8,7 @@ methode: email
 email: support@simplecontacts.com
 formulaire_url: https://www.simplecontacts.com/opt-out
 source_url: https://www.simplecontacts.com/opt-out
-verifie_le: '2026-12-15'
+verifie_le: '2026-12-29'
 licence_source: Persprotect, CC BY 4.0
+sante: dead
+notes: "Fermé : le domaine simplecontacts.com n'existe plus (NXDOMAIN, vérifié le 2026-12-29)."

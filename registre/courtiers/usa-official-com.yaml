@@ -8,5 +8,7 @@ methode: email
 email: support@usa-official.com
 formulaire_url: https://usa-official.com/optout
 source_url: https://usa-official.com/optout
-verifie_le: '2026-12-15'
+verifie_le: '2026-12-29'
 licence_source: Persprotect, CC BY 4.0
+sante: blocked
+notes: "Injoignable : les serveurs DNS de usa-official.com ne répondent plus (SERVFAIL chez deux résolveurs publics, vérifié le 2026-12-29). À recontrôler : la panne peut être passagère."

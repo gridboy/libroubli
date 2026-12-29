@@ -5,7 +5,7 @@ domaines:
 pays: US
 categorie: people_search
 methode: formulaire
-formulaire_url: https://absolutepeoplesearch.com/optout
-source_url: https://persprotect.com/data-broker-opt-out/absolutepeoplesearch
-verifie_le: '2026-12-15'
+formulaire_url: https://absolutepeoplesearch.com/public.php?funct=optout
+source_url: https://absolutepeoplesearch.com/public.php?funct=optout
+verifie_le: '2026-12-29'
 licence_source: Persprotect, CC BY 4.0
