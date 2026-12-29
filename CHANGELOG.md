@@ -1,6 +1,8 @@
 # Journal des versions
 
-## Non publié
+## v0.4.0 (29 décembre 2026)
+
+Cette version termine les corrections de l'audit et ouvre Libroubli aux assistants IA. Elle retire la commande `libroubli migrer` : lisez la rubrique « Retrait » si vous venez du prototype.
 
 ### Suivi des demandes
 
