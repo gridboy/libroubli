@@ -6,6 +6,8 @@ import os
 import sys
 from pathlib import Path
 
+from urllib.parse import urlsplit
+
 import yaml
 
 from valider import _lire_yaml
@@ -34,6 +36,28 @@ def comparer(avant: Path, apres: Path) -> list[tuple[str, str, str, str]]:
             if a.get(cle, "") != b.get(cle, "")]
 
 
+def hors_domaine(racine: Path, fiche: str, valeur: str) -> bool:
+    """Vrai si l'hôte du contact n'est ni un domaine de la fiche ni un de leurs
+    sous-domaines : le relecteur doit alors établir le lien avec le courtier."""
+    try:
+        donnees = _lire_yaml((Path(racine) / fiche).read_text(encoding="utf-8"))
+    except (OSError, yaml.YAMLError, UnicodeDecodeError):
+        return True
+    domaines = donnees.get("domaines") if isinstance(donnees, dict) else None
+    if not isinstance(domaines, list):
+        return True
+    if "://" in valeur:
+        try:
+            hote = urlsplit(valeur).hostname or ""
+        except ValueError:
+            hote = ""
+    else:
+        hote = valeur.rsplit("@", 1)[-1]
+    hote = hote.strip().lower().removeprefix("www.")
+    return not any(hote == d or hote.endswith("." + d)
+                   for d in (str(x).strip().lower().removeprefix("www.") for x in domaines))
+
+
 def _afficher(texte: str) -> str:
     """Texte d'une PR, sur une ligne et sans « ##[ » : il ne doit former aucune
     commande GitHub Actions dans le journal."""
@@ -45,7 +69,11 @@ def main(argv: list[str]) -> int:
     if len(argv) != 3:
         print("usage: comparer_contacts.py <registre-avant> <registre-après>", file=sys.stderr)
         return 2
-    changements = [tuple(map(_afficher, c)) for c in comparer(Path(argv[1]), Path(argv[2]))]
+    bruts = comparer(Path(argv[1]), Path(argv[2]))
+    # Un groupe n'a pas de domaines : seules les fiches courtiers sont comparées aux leurs.
+    etrangers = {(_afficher(f), _afficher(c)) for f, c, _, nouveau in bruts
+                 if nouveau and f.startswith("courtiers/") and hors_domaine(Path(argv[2]), f, nouveau)}
+    changements = [tuple(map(_afficher, c)) for c in bruts]
     lignes = ["## Contacts modifiés", ""]
     if changements:
         lignes += ["```diff"]
@@ -53,6 +81,8 @@ def main(argv: list[str]) -> int:
             lignes += [f"# {fiche}"]
             lignes += [f"- {champ}: {ancien}"] if ancien else []
             lignes += [f"+ {champ}: {nouveau}"] if nouveau else []
+            if (fiche, champ) in etrangers:
+                lignes += [f"! {champ} hors des domaines de la fiche : lien avec le courtier à prouver"]
         lignes += ["```", "Vérifiez chaque contact ajouté auprès de la source officielle du courtier."]
     else:
         lignes += ["Aucun email ni formulaire ajouté ou modifié."]
@@ -63,7 +93,9 @@ def main(argv: list[str]) -> int:
     for fiche, champ, _, nouveau in changements:
         if nouveau:
             message = f"{fiche} {champ} {nouveau}".replace("%", "%25")  # GitHub décode %0A
-            print(f"::warning title=Contact ajouté ou modifié::{message}")
+            titre = ("Contact hors des domaines de la fiche" if (fiche, champ) in etrangers
+                     else "Contact ajouté ou modifié")
+            print(f"::warning title={titre}::{message}")
     return 0
 
 

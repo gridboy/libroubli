@@ -60,4 +60,6 @@ jobs:
         run: |
           pip install -r registre/requirements.txt
           git worktree add --detach "$RUNNER_TEMP/base" "$(git merge-base "$BASE" HEAD)"
-          python registre/outils/comparer_contacts.py "$RUNNER_TEMP/base/registre" registre
+          # Le script vient de la branche de base : une PR ne peut pas le réécrire
+          # pour masquer un contact modifié.
+          python "$RUNNER_TEMP/base/registre/outils/comparer_contacts.py" "$RUNNER_TEMP/base/registre" registre

@@ -4,7 +4,7 @@ from pathlib import Path
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "outils"))
-from comparer_contacts import comparer, main
+from comparer_contacts import comparer, hors_domaine, main
 
 FICHE = "id: a\nemail: dpo@a.example\nformulaire_url: https://a.example/retrait\n"
 
@@ -77,3 +77,34 @@ def test_valeur_ne_forme_aucune_commande_github(registres, capsys):
     assert "pirate.example" in sortie and "##[" not in sortie
     avertissement = next(l for l in sortie.splitlines() if l.startswith("::warning"))
     assert "%250Afaux" in avertissement
+
+
+FICHE_DOMAINES = "id: a\ndomaines: [a.example]\nemail: {email}\nformulaire_url: {url}\n"
+
+
+@pytest.mark.parametrize("email, url, attendu", [
+    ("dpo@a.example", "https://a.example/retrait", (False, False)),
+    ("dpo@mail.a.example", "https://www.a.example/retrait", (False, False)),
+    ("dpo@pirate.example", "https://a.example.pirate.example/x", (True, True)),
+    ("dpo@nota.example", "https://nota.example/", (True, True)),
+])
+def test_hors_domaine(tmp_path, email, url, attendu):
+    (tmp_path / "courtiers").mkdir()
+    (tmp_path / "courtiers" / "a.yaml").write_text(
+        FICHE_DOMAINES.format(email=email, url=url), encoding="utf-8")
+    assert (hors_domaine(tmp_path, "courtiers/a.yaml", email),
+            hors_domaine(tmp_path, "courtiers/a.yaml", url)) == attendu
+
+
+def test_main_signale_un_contact_hors_domaine(registres, capsys):
+    for racine in registres:
+        (racine / "courtiers" / "a.yaml").write_text(
+            FICHE_DOMAINES.format(email="dpo@a.example", url="https://a.example/"),
+            encoding="utf-8")
+    (registres[1] / "courtiers" / "a.yaml").write_text(
+        FICHE_DOMAINES.format(email="dpo@pirate.example", url="https://a.example/"),
+        encoding="utf-8")
+    assert main(["comparer", str(registres[0]), str(registres[1])]) == 0
+    sortie = capsys.readouterr().out
+    assert "! email hors des domaines de la fiche" in sortie
+    assert "::warning title=Contact hors des domaines de la fiche::" in sortie
