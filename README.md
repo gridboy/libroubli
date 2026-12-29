@@ -20,7 +20,7 @@ Libroubli est un commun numérique : le code, le registre des courtiers et les m
 
 ## Sommaire
 
-**Première utilisation ? Suivez le [guide pas à pas](GUIDE.md)** : installation, création du profil, envoi, suivi et relances.
+**Première utilisation ? Suivez le [guide pas à pas](GUIDE.md)** : installation, création du profil, envoi, suivi et relances. Le [wiki](https://github.com/gridboy/libroubli/wiki) répond aux questions fréquentes et aide à traiter les réponses des courtiers.
 
 - [Ce que Libroubli fait pour vous](#ce-que-libroubli-fait-pour-vous)
 - [Quelle loi pour vous](#quelle-loi-pour-vous)
@@ -38,7 +38,7 @@ Libroubli est un commun numérique : le code, le registre des courtiers et les m
 
 ## Ce que Libroubli fait pour vous
 
-- **Une lettre juridique par courtier.** Libroubli cite le bon texte : articles 17, 21, 15, 19 et 12.3 du RGPD, ou sections 1798.105, 1798.120, 1798.130, 1798.110 et 1798.115 du Code civil de Californie. Il écrit en français aux courtiers français, belges, suisses et luxembourgeois, et en anglais aux autres.
+- **Une lettre juridique par courtier.** Libroubli cite le bon texte : articles 17, 21, 15, 19 et 12.3 du RGPD, ou sections 1798.105, 1798.120, 1798.130, 1798.110 et 1798.115 du Code civil de Californie. Si vous résidez dans l'Union européenne ou l'EEE, il écrit en français aux courtiers français, belges, suisses et luxembourgeois. Les autres lettres sont en anglais.
 - **Une seule lettre par adresse.** Beaucoup de sites appartiennent au même groupe. Libroubli réunit par exemple les 50 sites d'arrests.org en une seule demande.
 - **Vos sites à conserver restent intacts.** LinkedIn, GitHub, Wikipédia et les registres d'entreprises que vous désignez ne reçoivent jamais de demande.
 - **Le suivi des délais.** Chaque demande porte une référence unique et une échéance : un mois pour le RGPD, 45 jours pour le CCPA. Libroubli prépare la relance quand le délai expire.
@@ -76,7 +76,7 @@ Libroubli choisit la loi selon votre pays de résidence et celui du courtier.
 | Autre État des États-Unis | Demande volontaire | Demande volontaire |
 | Royaume-Uni, Suisse | Demande volontaire | Demande volontaire |
 
-Une demande volontaire invoque la loi applicable au courtier quand elle existe, et fait sinon appel à sa bonne volonté. La version 0.1 ne gère pas encore les autres pays.
+Une demande volontaire invoque la loi applicable au courtier quand elle existe, et fait sinon appel à sa bonne volonté. Libroubli ne gère pas encore les autres pays.
 
 Les lettres RGPD citent la CNIL pour un résident français, et l'autorité de protection des données de votre pays dans les autres cas.
 
@@ -103,6 +103,8 @@ python3 -m venv .venv
 ```
 
 Avec `pipx`, une seule commande suffit : `pipx install ./outil`.
+
+Pour mettre à jour l'outil et le registre : `git pull`, puis `.venv/bin/pip install ./outil`.
 
 Lancez `libroubli` depuis le dossier du dépôt : la commande y lit le registre `./registre`. Ailleurs, indiquez le registre avec `--registre DIR` ou la variable `LIBROUBLI_REGISTRE`.
 
@@ -238,7 +240,7 @@ La migration n'accepte aucune catégorie à votre place. Ajoutez celles de votre
 ## Feuille de route
 
 - **v0.1** : registre, lettres RGPD, CCPA et volontaires, envoi par votre messagerie, relances, suivi.
-- **v0.2 (actuelle)** : lettres limitées au nom et à l'adresse de contact, demande d'accès après effacement, plafond horaire, courtiers fermés signalés, `marquer` par référence. Détail dans le [CHANGELOG](CHANGELOG.md).
+- **v0.2 (actuelle, v0.2.1)** : lettres limitées au nom et à l'adresse de contact, demande d'accès après effacement, plafond horaire, courtiers fermés signalés, `marquer` par référence. Détail dans le [CHANGELOG](CHANGELOG.md).
 - **v0.3** : suivi des demandes par formulaire, lecture et classement des réponses, préparation des plaintes auprès de l'autorité.
 - **v0.4** : détection de vos données en ligne, score d'exposition, envoi planifié.
 - **v1.0** : interface web locale et guide d'installation pour les personnes qui n'utilisent pas le terminal.

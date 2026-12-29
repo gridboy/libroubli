@@ -26,4 +26,4 @@ body:
     id: environnement
     attributes:
       label: Version de Libroubli, de Python et système
-      placeholder: Libroubli 0.2.0, Python 3.13, macOS 15
+      placeholder: Libroubli 0.2.1, Python 3.13, macOS 15
