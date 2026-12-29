@@ -1,0 +1,11 @@
+id: zeotap
+nom: Zeotap
+domaines: [zeotap.com]
+pays: DE
+categorie: marketing
+methode: email
+email: privacy@zeotap.com
+source_url: https://zeotap.com/privacy-policy/
+verifie_le: "2026-12-29"
+vise_ue: true
+notes: "Adresse de l'équipe confidentialité de zeotap GmbH, à Berlin, citée par la politique de confidentialité. Identifie surtout les personnes par cookie ou identifiant publicitaire : une demande par nom et email peut rester sans effet."

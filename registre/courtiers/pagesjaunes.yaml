@@ -1,0 +1,12 @@
+id: pagesjaunes
+nom: PagesJaunes (Solocal)
+domaines: [pagesjaunes.fr, solocal.com]
+pays: FR
+categorie: people_search
+methode: email
+email: dpo@solocal.com
+formulaire_url: https://www.pagesjaunes.fr/plusdeservices/nouscontacter/mescoordonnees
+source_url: https://www.pagesjaunes.fr/infoslegales/vieprivee-protection/
+verifie_le: "2026-12-29"
+vise_ue: true
+notes: "Adresse du délégué à la protection des données de Solocal, réservée à l'exercice des droits. La page demande de préciser le support (pagesjaunes) et propose aussi un formulaire pour les particuliers. Solocal peut demander un justificatif."

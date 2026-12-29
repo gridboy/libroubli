@@ -1,0 +1,12 @@
+id: signalhire
+nom: SignalHire
+domaines: [signalhire.com]
+pays: PL
+categorie: b2b_contacts
+methode: email
+email: support@signalhire.com
+formulaire_url: https://www.signalhire.com/opt-out
+source_url: https://www.signalhire.com/privacy
+verifie_le: "2026-12-29"
+vise_ue: true
+notes: "Adresse citée par la politique de confidentialité pour les demandes d'accès et pour joindre le délégué à la protection des données. La page renvoie les professionnels fichés vers le formulaire de retrait de profil. Éditeur : SignalHire Sp. z o. o., à Varsovie."
