@@ -1,0 +1,10 @@
+id: recruitbot-com
+nom: "RecruitBot, Inc."
+domaines: [recruitbot.com]
+pays: US
+categorie: b2b_contacts
+methode: email
+email: privacy@recruitbot.com
+source_url: https://www.recruitbot.com/privacy-policy/
+verifie_le: "2026-12-29"
+notes: "Adresse que la page de confidentialité du courtier donne pour exercer ses droits, dont l'effacement ou le retrait. Courtier inscrit au registre californien des courtiers en données (CPPA, 2025)."
