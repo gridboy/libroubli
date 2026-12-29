@@ -18,6 +18,12 @@
 
 ### Registre
 
+- Dix-neuf fiches corrigées après lecture de la page de confidentialité de chaque courtier (#49). Le registre leur prêtait une adresse d'un autre domaine que le leur.
+  - Cinq adresses changent pour celle que le courtier publie : `transparentnevada-com`, `recordsquarry-com`, `pointcom-com`, `radaris-de`, `publicrecordssearcher-com`.
+  - Quatre courtiers passent au formulaire, le seul moyen que leur site propose : `floridaparcels-com`, `bayparcels-com`, `datacloudoptout-oracle-com`, `searchbug-com`.
+  - Quatre fiches passent à `dead` (domaine en vente, en attente ou transféré par un tribunal) : `rain-street-org`, `number-com`, `callername-com`, `courtrecordfinder-com`. `instantcheckspy-com` passe à `blocked` : son site ne donne aucun contact.
+  - Quatre adresses confirmées gardent leur valeur et citent leur source : `getemail-io`, `merkle-com`, `alliantinsight-com`, `govqa-us`. `corelogic-com` l'était déjà.
+  - Dix anciennes adresses ne figurent pas sur le site du courtier : rien ne prouve que votre lettre lui soit parvenue. Relancez `libroubli envoyer`, qui prépare une nouvelle demande pour les cinq courtiers dont l'adresse change. Pour les quatre passés au formulaire, suivez l'étape du GUIDE sur les formulaires.
 - Chaque lundi, un contrôle cherche les domaines de contact sans serveur de messagerie auprès de deux résolveurs DNS, et ouvre une issue s'il en trouve.
 
 ### Assistants IA

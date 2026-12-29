@@ -5,8 +5,9 @@ domaines:
 pays: US
 categorie: people_search
 methode: email
-email: help@truthfinder.com
+email: support@recordsquarry.com
 formulaire_url: https://www.truthfinder.com/opt-out/v2/submit/
-source_url: https://www.truthfinder.com/opt-out/v2/submit/
-verifie_le: '2026-12-15'
+source_url: https://recordsquarry.com/privacy-policy/
+verifie_le: '2026-12-29'
 licence_source: Persprotect, CC BY 4.0
+notes: "Adresse donnée par la politique de confidentialité pour exercer ses droits. Elle remplace help@truthfinder.com, absente du site. Vérifié le 2026-12-29."

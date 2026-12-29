@@ -4,9 +4,9 @@ domaines:
 - datacloudoptout.oracle.com
 pays: US
 categorie: people_search
-methode: email
-email: privacy_ww@oracle.com
-formulaire_url: https://datacloudoptout.oracle.com/
-source_url: https://datacloudoptout.oracle.com/
-verifie_le: '2026-12-15'
+methode: formulaire
+formulaire_url: https://www.oracle.com/legal/data-privacy-inquiry-form/
+source_url: https://www.oracle.com/legal/privacy/privacy-policy/
+verifie_le: '2026-12-29'
 licence_source: Persprotect, CC BY 4.0
+notes: "La politique de confidentialité renvoie vers un formulaire. L'ancienne adresse privacy_ww@oracle.com n'y figure pas. Vérifié le 2026-12-29."

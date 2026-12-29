@@ -4,9 +4,9 @@ domaines:
 - floridaparcels.com
 pays: US
 categorie: people_search
-methode: email
-email: info@areaplot.com
+methode: formulaire
 formulaire_url: https://floridaparcels.com/redaction/
 source_url: https://floridaparcels.com/redaction/
-verifie_le: '2026-12-15'
+verifie_le: '2026-12-29'
 licence_source: Persprotect, CC BY 4.0
+notes: "La page de retrait n'accepte que son formulaire. L'ancienne adresse info@areaplot.com n'y figure pas. Vérifié le 2026-12-29."
