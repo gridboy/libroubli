@@ -1,0 +1,11 @@
+id: skrapp
+nom: Skrapp
+domaines: [skrapp.io]
+pays: SG
+categorie: b2b_contacts
+methode: email
+email: support@skrapp.io
+source_url: https://skrapp.io/privacy
+verifie_le: "2026-12-29"
+vise_ue: true
+notes: "Adresse citée par la politique de données pour les droits de rectification et d'effacement, avec renvoi aux articles 16 et 17 du RGPD. Éditeur : Skrapp PTE. LTD, à Singapour."

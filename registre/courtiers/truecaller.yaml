@@ -1,0 +1,12 @@
+id: truecaller
+nom: Truecaller
+domaines: [truecaller.com]
+pays: SE
+categorie: people_search
+methode: email
+email: dpo.eu@truecaller.com
+formulaire_url: https://www.truecaller.com/unlisting
+source_url: https://www.truecaller.com/privacy-policy-eu
+verifie_le: "2026-12-29"
+vise_ue: true
+notes: "Adresse du délégué à la protection des données, citée par la politique de confidentialité européenne. La page renvoie aussi vers le formulaire qui retire un numéro de l'annuaire. Éditeur : True Software Scandinavia AB, à Stockholm. L'annuaire repose sur le numéro de téléphone : une demande par nom et email peut rester sans effet."

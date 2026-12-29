@@ -1,0 +1,12 @@
+id: pimeyes
+nom: PimEyes
+domaines: [pimeyes.com]
+pays: AE
+categorie: people_search
+methode: email
+email: dpo@pimeyes.com
+formulaire_url: https://pimeyes.com/en/opt-out-request-form
+source_url: https://pimeyes.com/en/privacy-policy
+verifie_le: "2026-12-29"
+vise_ue: true
+notes: "Adresse du délégué à la protection des données, citée par la politique de confidentialité, qui traite à part les utilisateurs de l'Union européenne. Éditeur : EMEA Robotics LTD, à Dubaï. PimEyes recherche des visages : le retrait passe par le formulaire, qui demande une photo, et une demande par nom et email peut rester sans effet."
