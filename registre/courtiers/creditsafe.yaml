@@ -1,0 +1,11 @@
+id: creditsafe
+nom: Creditsafe
+domaines: [creditsafe.com, creditsafeuk.com]
+pays: GB
+categorie: b2b_contacts
+methode: email
+email: help@creditsafeuk.com
+source_url: https://www.creditsafe.com/gb/en/legal/privacy-policy.html
+verifie_le: "2026-12-29"
+vise_ue: true
+notes: "Adresse donnée par la politique de confidentialité pour toute demande (section 8). Responsable : Creditsafe Business Solutions Limited, à Cardiff. La section 9 nomme un représentant dans l'UE au titre de l'article 27 du RGPD : Creditsafe Ireland Limited, eudpo@creditsafe.com."

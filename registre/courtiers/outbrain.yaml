@@ -1,0 +1,11 @@
+id: outbrain
+nom: Outbrain (Teads)
+domaines: [outbrain.com]
+pays: US
+categorie: marketing
+methode: email
+email: ob-privacy@teads.com
+source_url: https://www.outbrain.com/privacy/
+verifie_le: "2026-12-29"
+vise_ue: true
+notes: "Adresse donnée par la politique de confidentialité pour exercer ses droits, dont ceux du RGPD (section 9). Responsable : Teads Holding Co., anciennement Outbrain Inc., à New York. Délégué à la protection des données : ob-dpo@teads.com. Identifie surtout les personnes par cookie ou identifiant publicitaire : une demande par nom et email peut rester sans effet."

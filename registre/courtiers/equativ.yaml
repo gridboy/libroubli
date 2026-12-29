@@ -1,0 +1,12 @@
+id: equativ
+nom: Equativ (Smart AdServer)
+domaines: [equativ.com]
+pays: FR
+categorie: marketing
+methode: email
+email: privacy@equativ.com
+formulaire_url: https://privacy.equativ.com/user-rights-hub/
+source_url: https://privacy.equativ.com/end-users-privacy-policy/
+verifie_le: "2026-12-29"
+vise_ue: true
+notes: "La politique de confidentialité demande d'adresser les demandes à cette adresse et promet une réponse sous un mois. La page « User Rights Hub » propose aussi un formulaire RGPD. Éditeur : Equativ, à Paris. Le courtier demande l'identifiant publicitaire de l'appareil pour retrouver les données. Identifie surtout les personnes par cookie ou identifiant publicitaire : une demande par nom et email peut rester sans effet."
