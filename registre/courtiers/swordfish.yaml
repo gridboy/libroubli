@@ -1,0 +1,10 @@
+id: swordfish
+nom: Swordfish AI
+domaines: [swordfish.ai]
+pays: US
+categorie: b2b_contacts
+methode: formulaire
+formulaire_url: https://swordfish.ai/Optout
+source_url: https://www.swordfish.ai/policy-ccpa
+verifie_le: "2026-12-29"
+notes: "Formulaire de retrait cité par la notice CCPA. Swordfish vérifie l'identité avec deux informations déjà présentes dans le profil professionnel. Courtier inscrit au registre californien des courtiers en données (CPPA, 2025)."

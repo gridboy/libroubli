@@ -1,0 +1,11 @@
+id: pacificeast
+nom: PacificEast
+domaines: [pacificeast.com]
+pays: US
+categorie: marketing
+methode: email
+email: privacy@pacificeast.com
+formulaire_url: https://www.pacificeast.com/contact-us-privacy/
+source_url: https://www.pacificeast.com/contact-us-privacy/
+verifie_le: "2026-12-29"
+notes: "Adresse que la page donne aux consommateurs pour retirer leurs données des systèmes de PacificEast, à côté d'un formulaire sur la même page. PacificEast vérifie l'identité et le droit du demandeur avant de traiter. Courtier inscrit au registre californien des courtiers en données (CPPA, 2025)."

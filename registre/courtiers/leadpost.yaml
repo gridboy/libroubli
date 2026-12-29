@@ -1,0 +1,11 @@
+id: leadpost
+nom: LeadPost
+domaines: [leadpost.com]
+pays: US
+categorie: marketing
+methode: email
+email: privacy@leadpost.com
+formulaire_url: https://leadpost.com/PrivacyRequest
+source_url: https://www.leadpost.com/privacy-policy/
+verifie_le: "2026-12-29"
+notes: "Adresse du bureau de la confidentialité de LeadPost, LLC, à Saint-Louis, citée par la politique de confidentialité. La page demande de déposer les demandes sur le portail en ligne. Courtier inscrit au registre californien des courtiers en données (CPPA, 2025)."
